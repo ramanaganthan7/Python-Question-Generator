@@ -1,0 +1,1062 @@
+topic,subtopic,description,example_question,expected_output,solution,test_cases,note,test_result
+JavaScript Basics,Comments,Comments allow developers to annotate code without affecting its execution. JavaScript supports single-line comments with // and multi-line comments with /* */. Proper commenting improves readability and maintainability.,"Write a program that reads two integers from standard input, computes their sum, and prints the result. Include both single-line and multi-line comments in your code to explain each step.",The sum of the two input integers printed on a single line.,"import fs from 'fs';
+
+// Read input from stdin. Expected format: two integers separated by space.
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+/* Split the input into an array, convert each part to a number */
+const numbers = input.split(/\s+/).map(Number);
+const a = numbers[0] || 0;
+const b = numbers[1] || 0;
+
+// Compute the sum
+const sum = a + b;
+
+// Output the result
+console.log(sum);
+","[{""input"":""3 5"",""output"":""8"",""explanation"":""3 + 5 equals 8, which is printed.""},{""input"":""10 -4"",""output"":""6"",""explanation"":""10 + (-4) equals 6, which is printed.""}]","Comments are ignored by the JavaScript engine but are essential for documenting logic, assumptions, and usage.",true
+JavaScript Basics,"Variables (var, let, const)","In JavaScript, variables can be declared with var, let, or const. var is function‑scoped and can be redeclared, while let is block‑scoped and cannot be redeclared in the same scope. const creates a read‑only binding; the identifier cannot be reassigned, though objects it references can still be mutated.","What will be printed to the console when the following code is executed?
+javascript
+var a = 1;
+if (true) {
+  var a = 2;
+}
+console.log('var:', a);
+
+let b = 1;
+if (true) {
+  let b = 3;
+  console.log('inner let:', b);
+}
+console.log('let:', b);
+
+const c = { value: 5 };
+c.value = 10;
+console.log('const object value:', c.value);
+","var: 2
+inner let: 3
+let: 1
+const object value: 10","var a = 1;
+if (true) {
+  var a = 2; // same variable, function scoped
+}
+console.log('var:', a); // 2
+
+let b = 1;
+if (true) {
+  let b = 3; // block‑scoped, different variable
+  console.log('inner let:', b); // 3
+}
+console.log('let:', b); // 1
+
+const c = { value: 5 };
+c.value = 10; // mutation allowed
+console.log('const object value:', c.value); // 10","[{""input"":"""",""output"":""var: 2\ninner let: 3\nlet: 1\nconst object value: 10"",""explanation"":""The program demonstrates var being function scoped (value becomes 2), let being block scoped (inner value 3, outer remains 1), and const allowing mutation of object properties.""},{""input"":"""",""output"":""var: 2\ninner let: 3\nlet: 1\nconst object value: 10"",""explanation"":""Even without any external input, the same output is produced, confirming the scoping rules of var, let, and const.""}]","Use var for function‑scoped variables (rarely needed), let for block‑scoped mutable variables, and const for values that should never be reassigned.",true
+JavaScript Basics,"Data Types (Number, String, Boolean, Null, Undefined, Symbol, BigInt)","JavaScript has seven primitive data types: Number, String, Boolean, Null, Undefined, Symbol, and BigInt. Each type represents a different kind of value and can be inspected using the typeof operator, except for null which returns ""object"". Understanding these types is fundamental for writing correct and predictable code.","Declare a variable of each primitive data type (Number, String, Boolean, Null, Undefined, Symbol, BigInt) and print their types. For null, print the string ""null"" instead of the typeof result.","Number
+String
+Boolean
+null
+undefined
+symbol
+bigint","const num = 42;
+const str = ""Hello, World!"";
+const bool = true;
+const nul = null;
+let undef;
+const sym = Symbol('example');
+const big = 12345678901234567890n;
+
+console.log(typeof num);
+console.log(typeof str);
+console.log(typeof bool);
+console.log(nul === null ? 'null' : typeof nul);
+console.log(typeof undef);
+console.log(typeof sym);
+console.log(typeof big);","[{""input"":"""",""output"":""Number\nString\nBoolean\nnull\nundefined\nsymbol\nbigint"",""explanation"":""The program creates variables of each primitive type and logs their type names, handling null specially.""},{""input"":"""",""output"":""Number\nString\nBoolean\nnull\nundefined\nsymbol\nbigint"",""explanation"":""Even without any input, the program consistently outputs the correct type identifiers for all primitives.""}]","typeof returns ""object"" for null, so you need a special check. BigInt literals end with an ""n"" and Symbol values are unique and not convertible to strings directly.",false
+JavaScript Basics,"Type Conversion (Implicit, Explicit)","Type conversion in JavaScript can happen implicitly (coercion) or explicitly using built‑in functions. Implicit conversion occurs automatically during operations like concatenation, while explicit conversion uses Number(), String(), Boolean(), etc., to control the result.","Read a numeric string from standard input, convert it to a number explicitly and add 10. Then concatenate the original string with 10 using implicit conversion. Output the explicit result on the first line and the implicit result on the second line.","35
+2510","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const str = input;
+const explicit = Number(str) + 10;
+const implicit = str + 10;
+console.log(explicit);
+console.log(implicit);","[{""input"":""25"",""output"":""35\n2510"",""explanation"":""Number('25') yields 25, adding 10 gives 35 (explicit). The string '25' concatenated with 10 is '2510' (implicit).""},{""input"":""0"",""output"":""10\n010"",""explanation"":""Number('0') yields 0, adding 10 gives 10 (explicit). The string '0' concatenated with 10 becomes '010' (implicit).""}]",Use Number() (or parseInt/parseFloat) for explicit conversion; rely on implicit coercion only when its behavior is well‑understood to avoid bugs.,true
+JavaScript Basics,"Input and Output (console.log, prompt - optional)","Input and output are fundamental for interacting with users. In Node.js you read data from stdin (e.g., using the fs module) and display results with console.log. In browsers, prompt() can be used for simple input, but console.log remains the primary way to show output.","Write a program that reads a name from standard input and prints a greeting in the format ""Hello, <name>!"".","Hello, <name>!","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+console.log(`Hello, ${input}!`);","[{""input"":""Alice"",""output"":""Hello, Alice!"",""explanation"":""The program reads \""Alice\"" and outputs the greeting \""Hello, Alice!\"".""},{""input"":""Bob"",""output"":""Hello, Bob!"",""explanation"":""The program reads \""Bob\"" and outputs the greeting \""Hello, Bob!\"".""}]",Use console.log for output in Node.js environments; prompt() is only available in browsers and not suitable for typical coding‑challenge platforms.,true
+Operators,Arithmetic Operators,"Arithmetic operators perform basic mathematical calculations on numeric values. JavaScript provides + for addition, - for subtraction, * for multiplication, / for division, and % for the remainder (modulus). They follow standard operator precedence.","Write a program that reads two numbers and prints their sum, difference, product, quotient, and remainder, each on a separate line with a label.","Sum: 19
+Difference: 11
+Product: 60
+Quotient: 3.75
+Remainder: 3","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const [aStr, bStr] = input.split(/\s+/);
+const a = Number(aStr);
+const b = Number(bStr);
+const sum = a + b;
+const diff = a - b;
+const prod = a * b;
+const quot = a / b;
+const rem = a % b;
+console.log(`Sum: ${sum}`);
+console.log(`Difference: ${diff}`);
+console.log(`Product: ${prod}`);
+console.log(`Quotient: ${quot}`);
+console.log(`Remainder: ${rem}`);","[{""input"":""15 4"",""output"":""Sum: 19\nDifference: 11\nProduct: 60\nQuotient: 3.75\nRemainder: 3"",""explanation"":""15 + 4 = 19, 15 - 4 = 11, 15 * 4 = 60, 15 / 4 = 3.75, 15 % 4 = 3.""},{""input"":""20 5"",""output"":""Sum: 25\nDifference: 15\nProduct: 100\nQuotient: 4\nRemainder: 0"",""explanation"":""20 + 5 = 25, 20 - 5 = 15, 20 * 5 = 100, 20 / 5 = 4, 20 % 5 = 0.""}]","Use +, -, *, /, and % for addition, subtraction, multiplication, division, and remainder. Operator precedence follows standard mathematical rules.",true
+Operators,Relational (Comparison) Operators,"Relational (comparison) operators compare two values and return a Boolean result. JavaScript provides >, <, >=, <=, ==, ===, !=, and !== for these comparisons, which are essential for decision‑making in code.","Read two integers from standard input and print a statement showing whether the first number is greater than, less than, or equal to the second number.","For input ""7 5"" the program should output ""7 > 5"".","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const [aStr, bStr] = input.split(/\s+/);
+const a = Number(aStr);
+const b = Number(bStr);
+let result;
+if (a > b) {
+  result = `${a} > ${b}`;
+} else if (a < b) {
+  result = `${a} < ${b}`;
+} else {
+  result = `${a} == ${b}`;
+}
+console.log(result);","[{""input"":""10 20"",""output"":""10 < 20"",""explanation"":""10 is less than 20, so the program prints \""10 < 20\"".""},{""input"":""15 15"",""output"":""15 == 15"",""explanation"":""Both numbers are equal, resulting in the equality output.""}]","Use === for strict equality (no type coercion) and !== for strict inequality. Remember that >, <, >=, <= also perform type coercion when comparing non‑numeric values.",true
+Operators,Logical Operators,"Logical operators (&&, ||, !) allow you to combine or invert boolean expressions in JavaScript. They follow short‑circuit evaluation, meaning evaluation stops as soon as the result is known. These operators are essential for flow control and condition checking.","Read two integers a and b from standard input. Print ""Both Positive"" if a > 0 && b > 0, otherwise print ""Not Both Positive"".","If both numbers are greater than zero, output ""Both Positive""; otherwise output ""Not Both Positive"".","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+const [a, b] = input.split(/\s+/).map(Number);
+
+const result = (a > 0 && b > 0) ? 'Both Positive' : 'Not Both Positive';
+console.log(result);","[{""input"":""5 10"",""output"":""Both Positive"",""explanation"":""Both a and b are greater than zero, so the && expression is true.""},{""input"":""-3 7"",""output"":""Not Both Positive"",""explanation"":""a is not greater than zero, making the && expression false.""}]","Logical operators short‑circuit: && stops when a falsy value is found, || stops when a truthy value is found, and ! simply inverts a boolean.",true
+Operators,Assignment Operators,"Assignment operators combine an arithmetic operation with assignment, allowing you to update a variable in a concise way. JavaScript provides operators such as +=, -=, *=, /=, %=, **= and their bitwise counterparts.","Read two integers a and b from standard input. First, add b to a using the += operator, then multiply the new a by b using the *= operator, and finally output the resulting value of a.",21,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+if (input.length === 0) process.exit(0);
+const [aStr, bStr] = input.split(/\s+/);
+let a = Number(aStr);
+const b = Number(bStr);
+a += b; // add b to a
+a *= b; // multiply the new a by b
+console.log(a);","[{""input"":""4 3"",""output"":""21"",""explanation"":""a starts as 4, b is 3. After a += b, a becomes 7. Then a *= b makes a 21, which is printed.""},{""input"":""10 5"",""output"":""75"",""explanation"":""a = 10, b = 5. a += b → 15, then a *= b → 75, which is printed.""}]","Assignment operators let you modify a variable while performing an operation, reducing code verbosity and improving readability.",true
+Operators,Increment and Decrement,"The increment (++) and decrement (--) operators modify a numeric variable by one. In prefix form the variable is changed before its value is used, while in postfix form the original value is used first and then the variable is updated.",Read an integer N and print the results of applying the prefix increment and then the postfix increment operators on it.,For input 5 the program should output: 6 6,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+let n = Number(input);
+let pre = ++n;
+let post = n++;
+console.log(pre + ' ' + post);","[{""input"":""5"",""output"":""6 6"",""explanation"":""Prefix ++n increments n to 6, then post-increment n++ returns 6 before n becomes 7.""},{""input"":""0"",""output"":""1 1"",""explanation"":""Prefix ++n changes 0 to 1, then post-increment n++ yields 1 before n becomes 2.""}]",Use ++var for prefix (increment before use) and var++ for postfix (use then increment). The same applies to the decrement operator (--).,true
+Operators,Bitwise Operators,"Bitwise operators perform operations on the binary representation of integers. They include AND (&), OR (|), XOR (^), NOT (~), left shift (<<) and right shift (>>). These operators are useful for low‑level data manipulation, flags, and performance‑critical code.","Given two integers a and b, output the results of a & b, a | b, a ^ b, ~a, a << 2, and b >> 1, each on a new line.","1
+7
+6
+-6
+20
+1","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+if (input.length === 0) process.exit(0);
+const [aStr, bStr] = input.split(/\s+/);
+const a = parseInt(aStr, 10);
+const b = parseInt(bStr, 10);
+const results = [
+  a & b,
+  a | b,
+  a ^ b,
+  ~a,
+  a << 2,
+  b >> 1
+];
+console.log(results.join('\n'));","[{""input"":""5 3"",""output"":""1\n7\n6\n-6\n20\n1"",""explanation"":""5 (0101) AND 3 (0011) = 1; OR = 7; XOR = 6; NOT 5 = -6 (two's complement); 5 left‑shift 2 = 20; 3 right‑shift 1 = 1.""},{""input"":""10 12"",""output"":""8\n14\n6\n-11\n40\n6"",""explanation"":""10 (1010) AND 12 (1100) = 8; OR = 14; XOR = 6; NOT 10 = -11; 10 left‑shift 2 = 40; 12 right‑shift 1 = 6.""}]","Bitwise operators work on 32‑bit signed integers in JavaScript, so results may be negative due to two's complement representation.",true
+Operators,Conditional (Ternary) Operator,"The conditional (ternary) operator provides a concise syntax for an if‑else expression. It evaluates a condition and returns one of two values based on the result, all within a single expression. It is ideal for simple decisions and inline assignments.","Write a program that reads an integer N and prints ""Even"" if N is even, otherwise prints ""Odd"", using the ternary operator.",Odd,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const n = Number(input);
+const result = (n % 2 === 0) ? 'Even' : 'Odd';
+console.log(result);","[{""input"":""7"",""output"":""Odd"",""explanation"":""7 divided by 2 leaves a remainder, so the ternary expression selects \""Odd\"".""},{""input"":""10"",""output"":""Even"",""explanation"":""10 is divisible by 2, so the ternary expression selects \""Even\"".""}]","The ternary operator is an expression, so it can be used anywhere a value is required, such as assignments, function arguments, or template literals.",true
+Operators,typeof and instanceof Operators,"The `typeof` operator returns a string indicating the primitive type of a value, while `instanceof` checks whether an object was created by a specific constructor or inherits from its prototype. Together they help distinguish between primitive types and object instances in JavaScript.","Given a value and a constructor name, output the result of `typeof` on the value and whether the value is an instance of the specified constructor using `instanceof`.",type_of_value isInstance,"import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim().split('\n');
+const valueStr = input[0] ?? '';
+const className = (input[1] ?? '').trim();
+
+let value;
+try {
+  value = JSON.parse(valueStr);
+} catch {
+  // If JSON.parse fails, treat it as a raw string (e.g., ""hello"")
+  value = valueStr;
+}
+
+const Constructor = className ? globalThis[className] : undefined;
+const type = typeof value;
+const isInstance = Constructor ? (value instanceof Constructor) : false;
+
+console.log(`${type} ${isInstance}`);
+","[{""input"":""123\nNumber"",""output"":""number false"",""explanation"":""The parsed value is the primitive number 123. `typeof` returns \""number\"". Primitive numbers are not instances of the `Number` object, so `instanceof` is false.""},{""input"":""[1,2,3]\nArray"",""output"":""object true"",""explanation"":""The parsed value is an array. `typeof` reports \""object\"" for arrays, and arrays are instances of `Array`, so `instanceof` returns true.""}]","`typeof` works on all values (including primitives) and always returns a string. `instanceof` only works with objects and checks the prototype chain, so it returns false for primitive values even if they share a type name.",true
+Control Flow,"if, else if, else","The if‑else statement lets you execute code based on a condition. Use else if for additional mutually exclusive checks, and else as a final fallback when none of the previous conditions are true.","Write a program that reads an integer and prints ""Positive"" if it is greater than zero, ""Negative"" if it is less than zero, and ""Zero"" otherwise.","The program prints one of the strings: Positive, Negative, or Zero, depending on the input value.","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const num = Number(input);
+let result;
+if (num > 0) {
+  result = 'Positive';
+} else if (num < 0) {
+  result = 'Negative';
+} else {
+  result = 'Zero';
+}
+console.log(result);","[{""input"":""10"",""output"":""Positive"",""explanation"":""10 is greater than zero, so the program prints \""Positive\"".""},{""input"":""-5"",""output"":""Negative"",""explanation"":""-5 is less than zero, so the program prints \""Negative\"".""}]","Use if for the first condition, else if for additional checks, and else as a catch‑all when no prior condition matches.",true
+Control Flow,Nested if,"Nested if statements allow you to place an if (or else if) block inside another if block, enabling more granular decision making. They are useful when a condition depends on the result of a previous condition. Proper indentation improves readability.","Read an integer from standard input and print ""Positive"" if it is greater than zero, ""Zero"" if it equals zero, or ""Negative"" if it is less than zero using nested if statements.",Positive,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const n = Number(input);
+let result;
+if (n >= 0) {
+    if (n === 0) {
+        result = 'Zero';
+    } else {
+        result = 'Positive';
+    }
+} else {
+    result = 'Negative';
+}
+console.log(result);","[{""input"":""5"",""output"":""Positive"",""explanation"":""5 is greater than zero, so the outer if is true and the inner else branch sets result to \""Positive\"".""},{""input"":""-3"",""output"":""Negative"",""explanation"":""-3 is less than zero, causing the outer else branch to set result to \""Negative\"".""}]","Remember that each inner if is evaluated only when its outer condition is true, which can simplify complex branching logic.",true
+Control Flow,switch Statement,The switch statement evaluates an expression and executes code blocks based on matching case values. It provides a cleaner alternative to multiple if‑else statements when dealing with discrete values. Remember to include a break statement to prevent fall‑through.,Write a program that reads an integer (1‑7) and prints the corresponding day of the week using a switch statement.,"For input 3, the program should output: Wednesday","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const day = parseInt(input, 10);
+let result;
+switch (day) {
+  case 1:
+    result = 'Monday';
+    break;
+  case 2:
+    result = 'Tuesday';
+    break;
+  case 3:
+    result = 'Wednesday';
+    break;
+  case 4:
+    result = 'Thursday';
+    break;
+  case 5:
+    result = 'Friday';
+    break;
+  case 6:
+    result = 'Saturday';
+    break;
+  case 7:
+    result = 'Sunday';
+    break;
+  default:
+    result = 'Invalid';
+}
+console.log(result);","[{""input"":""1"",""output"":""Monday"",""explanation"":""Input 1 matches case 1, so the program prints Monday.""},{""input"":""5"",""output"":""Friday"",""explanation"":""Input 5 matches case 5, resulting in the output Friday.""}]",Each case should end with a break unless intentional fall‑through is desired. Use a default case to handle unexpected values.,true
+Control Flow,"Loops (for, while, do-while, for...in, for...of)","Loops allow repeated execution of a block of code. JavaScript provides several loop constructs such as for, while, do-while, for...in, and for...of, each suited for different iteration scenarios.","Read an integer N from standard input. Use a for loop to print the numbers from 1 to N (space‑separated). Then, using a while loop, compute the sum of numbers from 1 to N and print the sum on the next line.","For N = 5 the program should output:
+1 2 3 4 5
+15","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+const N = Number(input);
+
+// for loop: generate and print numbers 1..N
+let nums = [];
+for (let i = 1; i <= N; i++) {
+  nums.push(i);
+}
+console.log(nums.join(' '));
+
+// while loop: compute sum of 1..N
+let sum = 0;
+let i = 1;
+while (i <= N) {
+  sum += i;
+  i++;
+}
+console.log(sum);
+
+// Additional loop examples (not required for the answer but useful):
+// do-while (factorial)
+let fact = 1;
+let j = N;
+if (j > 0) {
+  do {
+    fact *= j;
+    j--;
+  } while (j > 0);
+  // console.log('Factorial:', fact);
+}
+
+// for...in (iterate over object keys)
+const obj = { a: 1, b: 2, c: 3 };
+for (const key in obj) {
+  // console.log(key, obj[key]);
+}
+
+// for...of (iterate over iterable values)
+const arr = [10, 20, 30];
+for (const val of arr) {
+  // console.log(val);
+}","[{""input"":""5"",""output"":""1 2 3 4 5\n15"",""explanation"":""Numbers 1 through 5 are printed, then their sum (15) is printed on the next line.""},{""input"":""1"",""output"":""1\n1"",""explanation"":""Only the number 1 is printed, and its sum is also 1.""}]","Use for loops for known iteration counts, while/do‑while when the termination condition is evaluated before/after the block, and for...in / for...of for objects and iterable collections respectively.",true
+Control Flow,"Loop Control (break, continue)","Loop control statements allow you to alter the normal iteration of loops. The `break` statement exits the loop immediately, while `continue` skips the current iteration and proceeds with the next one.","Write a program that prints numbers from 1 to 10, but stops printing when it reaches 5 using `break`, and then prints only even numbers from 1 to 10 using `continue`.","1
+2
+3
+4
+5
+2
+4
+6
+8
+10","import fs from 'fs';
+
+// No input needed for this task
+// Part 1: break example
+for (let i = 1; i <= 10; i++) {
+  console.log(i);
+  if (i === 5) {
+    break;
+  }
+}
+// Part 2: continue example
+for (let i = 1; i <= 10; i++) {
+  if (i % 2 !== 0) {
+    continue;
+  }
+  console.log(i);
+}","[{""input"":"""",""output"":""1\n2\n3\n4\n5\n2\n4\n6\n8\n10"",""explanation"":""The first loop prints numbers until 5 then breaks. The second loop skips odd numbers using continue, printing only evens.""},{""input"":"""",""output"":""1\n2\n3\n4\n5\n2\n4\n6\n8\n10"",""explanation"":""Repeated execution yields the same result because the program does not depend on external input.""}]",Use `break` to exit a loop early and `continue` to skip to the next iteration without terminating the loop.,true
+Functions,Defining and Calling Functions,"In JavaScript, functions are defined using the function keyword (or arrow syntax) and can accept parameters and return values. This subtopic explains how to declare a function, pass arguments, and invoke the function to perform a task. Understanding function definition and calling is essential for reusable code.","Write a function named add that takes two numbers and returns their sum. Read two integers from standard input, call add with them, and print the result.",11,"import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim().split(/\s+/).map(Number);
+
+function add(a, b) {
+  return a + b;
+}
+
+const result = add(input[0] ?? 0, input[1] ?? 0);
+console.log(result);
+","[{""input"":""3 5"",""output"":""8"",""explanation"":""add(3, 5) returns 8, which is printed.""},{""input"":""10 -2"",""output"":""8"",""explanation"":""add(10, -2) returns 8, which is printed.""}]","Functions can be declared before or after they are called (function declarations are hoisted). Arrow functions are not hoisted, so define them before use.",true
+Functions,Function Expressions,"Function expressions are functions defined as part of an expression and can be assigned to variables, passed as arguments, or returned from other functions. They are created at runtime, unlike function declarations which are hoisted. This allows more flexible and dynamic usage of functions.","Write a program that reads a non‑negative integer from standard input, defines a function expression to compute its factorial, and prints the factorial value.",120,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const n = Number(input);
+
+// Function expression for factorial
+const factorial = function (num) {
+  if (num === 0) return 1;
+  let result = 1;
+  for (let i = 2; i <= num; i++) {
+    result *= i;
+  }
+  return result;
+};
+
+console.log(factorial(n));","[{""input"":""5"",""output"":""120"",""explanation"":""5! = 5 × 4 × 3 × 2 × 1 = 120""},{""input"":""0"",""output"":""1"",""explanation"":""By definition, 0! = 1""}]","Function expressions are not hoisted, so they must be defined before they are used. They are useful for callbacks and creating closures.",true
+Functions,Arrow Functions,Arrow functions provide a concise syntax for writing function expressions and inherit the surrounding lexical this. They are especially handy for one‑liner callbacks such as Array.map or filter.,"Read a line of space‑separated integers, use an arrow function with Array.map to double each number, and print the resulting numbers separated by spaces.","For input ""1 2 3 4"" the program should output ""2 4 6 8"".","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+if (input.length === 0) {
+  console.log('');
+} else {
+  const numbers = input.split(/\s+/).map(Number);
+  const doubled = numbers.map(n => n * 2);
+  console.log(doubled.join(' '));
+}","[{""input"":""1 2 3 4"",""output"":""2 4 6 8"",""explanation"":""Each number is multiplied by 2 using an arrow function inside map.""},{""input"":""5 0 -3"",""output"":""10 0 -6"",""explanation"":""The arrow function correctly handles positive, zero, and negative values.""}]","Arrow functions have an implicit return when written without braces, and they do not have their own this, arguments, super, or new.target.",true
+Functions,Default Parameters,"Default parameters let you specify fallback values for function arguments, which are used when no value or undefined is passed. This feature simplifies code by removing the need for manual checks inside the function body. It works with any expression, not just literals.","Write a program that reads one or two integers from standard input. Create a function `add(x, y = 10)` that returns the sum of its arguments, using 10 as the default for `y`. Output the result of calling `add` with the provided numbers.",15,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+let parts = input.split(/\s+/).filter(Boolean);
+let a = Number(parts[0] ?? 0);
+let b = parts.length > 1 ? Number(parts[1]) : undefined;
+
+function add(x, y = 10) {
+  return x + y;
+}
+
+const result = add(a, b);
+console.log(result);","[{""input"":""5"",""output"":""15"",""explanation"":""Only one number is provided, so `y` defaults to 10. 5 + 10 = 15.""},{""input"":""5 7"",""output"":""12"",""explanation"":""Both numbers are supplied, overriding the default. 5 + 7 = 12.""}]","Default parameters are evaluated at call time, allowing them to depend on other arguments or external variables.",true
+Functions,Rest and Spread Operators,"The rest operator (...) lets a function gather an arbitrary number of arguments into an array, while the spread operator expands an iterable into individual elements. Both simplify handling variable arguments and passing arrays to functions that expect separate parameters.","Write a program that reads a line of space‑separated integers, uses a rest‑parameter function to compute their sum, and prints the result. Demonstrate the spread operator by passing the array of numbers to that function.","The sum of the provided integers, printed as a single number (e.g., for input `1 2 3` the output is `6`).","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+function sum(...nums) {
+  return nums.reduce((acc, cur) => acc + cur, 0);
+}
+
+// Convert the input line into an array of numbers
+const numbers = input.split(/\s+/).filter(Boolean).map(Number);
+
+// Use the spread operator to pass the array as separate arguments
+const result = sum(...numbers);
+
+console.log(result);","[{""input"":""3 7 2"",""output"":""12"",""explanation"":""The numbers 3, 7, and 2 are summed: 3+7+2 = 12.""},{""input"":""10 -5 0 5"",""output"":""10"",""explanation"":""The sum of 10, -5, 0, and 5 is 10.""}]",Rest collects arguments into an array; spread expands an array (or any iterable) into separate values. They are often used together for flexible function calls.,true
+Functions,"Recursion (Factorial, Fibonacci, GCD)","Recursion allows a function to call itself to solve a problem by breaking it into smaller sub‑problems. Common examples include computing factorials, Fibonacci numbers, and the greatest common divisor (GCD). Implementing these with recursion reinforces base‑case handling and the call stack behavior.","Read two integers n and m from standard input. Using recursive functions, compute the factorial of n, the m‑th Fibonacci number (0‑indexed), and the greatest common divisor of n and m. Print the three results separated by a single space.","For input ""5 7"" the program should output: 120 13 1","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+const [nStr, mStr] = input.split(/\s+/);
+const n = Number(nStr);
+const m = Number(mStr);
+
+function factorial(x) {
+  if (x === 0 || x === 1) return 1;
+  return x * factorial(x - 1);
+}
+
+function fibonacci(k) {
+  if (k === 0) return 0;
+  if (k === 1) return 1;
+  return fibonacci(k - 1) + fibonacci(k - 2);
+}
+
+function gcd(a, b) {
+  if (b === 0) return a;
+  return gcd(b, a % b);
+}
+
+const fact = factorial(n);
+const fib = fibonacci(m);
+const commonDivisor = gcd(n, m);
+
+console.log(`${fact} ${fib} ${commonDivisor}`);","[{""input"":""5 7"",""output"":""120 13 1"",""explanation"":""factorial(5)=120, fibonacci(7)=13, gcd(5,7)=1""},{""input"":""6 10"",""output"":""720 55 2"",""explanation"":""factorial(6)=720, fibonacci(10)=55, gcd(6,10)=2""}]",Recursive solutions are clear but can be inefficient for large inputs; consider memoization for Fibonacci or tail‑recursion for factorial to avoid stack overflow.,true
+Functions,Callback Functions,"Callback functions are functions passed as arguments to other functions to be executed later. They enable flexible and reusable code, such as customizing how array elements are processed or handling asynchronous events.",Write a program that reads an operation name ('square' or 'double') on the first line and a list of space‑separated integers on the second line. Use a callback function to apply the chosen operation to each number and print the transformed numbers separated by spaces.,1 4 9 16,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim().split('\n');
+const operation = input[0].trim();
+const numbers = input[1].trim().split(/\s+/).map(Number);
+const callbacks = {
+  square: x => x * x,
+  double: x => x * 2
+};
+const fn = callbacks[operation] || (x => x);
+const result = numbers.map(fn);
+console.log(result.join(' '));","[{""input"":""square\n1 2 3 4"",""output"":""1 4 9 16"",""explanation"":""The operation is 'square', so each number is squared.""},{""input"":""double\n5 10 0"",""output"":""10 20 0"",""explanation"":""The operation is 'double', so each number is multiplied by 2.""}]","Callbacks let you pass behavior into other functions, making code more modular and enabling patterns like map, filter, and asynchronous event handling.",true
+Objects and OOP,Objects and Properties,"Objects are collections of key-value pairs that model real‑world entities. Their properties can be accessed, added, or modified using dot or bracket notation.","Write a program that reads a person's name and age (each on a separate line) from standard input, creates an object with properties `name` and `age`, and prints: ""Hello, <name>! You are <age> years old.""","Hello, Alice! You are 30 years old.","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const lines = input.split(/\s+/);
+const person = {
+  name: lines[0],
+  age: Number(lines[1])
+};
+console.log(`Hello, ${person.name}! You are ${person.age} years old.`);","[{""input"":""Alice\n30"",""output"":""Hello, Alice! You are 30 years old."",""explanation"":""The program creates an object {name: 'Alice', age: 30} and outputs the formatted greeting.""},{""input"":""Bob\n45"",""output"":""Hello, Bob! You are 45 years old."",""explanation"":""The object is built with name 'Bob' and age 45, producing the corresponding greeting.""}]","Properties can be added, updated, or deleted at runtime, making objects a flexible way to store and manipulate data.",true
+Objects and OOP,Object Methods,"Object methods are functions stored as properties of an object. They can operate on the object's own data using the ""this"" keyword, enabling encapsulated behavior. JavaScript provides a concise syntax for defining methods directly within object literals.","Read two integers representing the width and height of a rectangle, create an object with those properties and an ""area"" method, and print the rectangle's area.","The area of the rectangle as a number (e.g., 20).","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim().split(/\s+/).map(Number);
+const [width, height] = input;
+const rectangle = {
+  width,
+  height,
+  area() {
+    return this.width * this.height;
+  }
+};
+console.log(rectangle.area());","[{""input"":""5 4"",""output"":""20"",""explanation"":""5 * 4 = 20""},{""input"":""7 3"",""output"":""21"",""explanation"":""7 * 3 = 21""}]","Object methods can be defined using the concise method syntax and have access to the object's own properties via the ""this"" keyword.",true
+Objects and OOP,this Keyword,"The `this` keyword in JavaScript refers to the object that is executing the current function. Its value is determined by how a function is called, not where it is defined, and differs between regular functions, methods, and arrow functions.","Write a program that reads a name from standard input, creates an object with a `greet` method that logs `Hello, ${this.name}!`, calls the method directly, then calls the same method after assigning it to a separate variable. What is the output?","Hello, Alice!
+Hello, undefined!","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+const person = {
+  name: input,
+  greet() {
+    console.log(`Hello, ${this.name}!`);
+  }
+};
+
+// Direct method call – `this` refers to `person`
+person.greet();
+
+// Detach the method – `this` becomes undefined in strict mode (ES modules are strict)
+const detached = person.greet;
+(detached)();
+","[{""input"":""Alice"",""output"":""Hello, Alice!\nHello, undefined!"",""explanation"":""The first call uses `person.greet()`, so `this.name` is \""Alice\"". After detaching the method, `this` is undefined, resulting in \""undefined\"".""},{""input"":""Bob"",""output"":""Hello, Bob!\nHello, undefined!"",""explanation"":""Same behavior with a different name: direct call prints \""Bob\"", detached call prints \""undefined\"" because `this` is lost.""}]","`this` is bound at call time, not at definition time. In ES modules (strict mode) a plain function call without an explicit receiver results in `this` being undefined.",false
+Objects and OOP,Constructor Functions,"Constructor functions are regular functions used with the 'new' keyword to create object instances. They initialize properties and can have methods added via their prototype, enabling reusable object creation patterns.","Create a constructor function called Person that takes a name and age, then instantiate it using input values and print a greeting in the format: ""Hello, my name is <name> and I am <age> years old.""","Hello, my name is Alice and I am 30 years old.","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim().split('\n');
+const name = input[0];
+const age = input[1];
+
+function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+
+Person.prototype.greet = function() {
+  return `Hello, my name is ${this.name} and I am ${this.age} years old.`;
+};
+
+const person = new Person(name, age);
+console.log(person.greet());","[{""input"":""Alice\n30"",""output"":""Hello, my name is Alice and I am 30 years old."",""explanation"":""The constructor creates a Person with name 'Alice' and age 30, and the greet method formats the required sentence.""},{""input"":""Bob\n45"",""output"":""Hello, my name is Bob and I am 45 years old."",""explanation"":""The same constructor works for different input values, producing a correctly personalized greeting.""}]",Constructor functions must be called with 'new' to set up the prototype chain; otherwise 'this' will refer to the global object.,true
+Objects and OOP,Prototypes,"In JavaScript, every object has an internal prototype that links to another object, forming a prototype chain. Methods and properties defined on a prototype are shared by all instances created from the constructor.","Read an animal type from standard input, create an Animal object using a constructor function, add a 'speak' method on Animal.prototype that returns the appropriate sound, and print the result in the format ""The <type> says: <sound>"". Use 'dog' → 'Woof', 'cat' → 'Meow', 'cow' → 'Moo'; for any other type use '...'.",The dog says: Woof!,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+function Animal(type) {
+  this.type = type;
+}
+
+Animal.prototype.speak = function() {
+  const sounds = { dog: 'Woof', cat: 'Meow', cow: 'Moo' };
+  const sound = sounds[this.type] || '...';
+  return `The ${this.type} says: ${sound}`;
+};
+
+const animalType = input || 'dog';
+const myAnimal = new Animal(animalType);
+console.log(myAnimal.speak());","[{""input"":""dog"",""output"":""The dog says: Woof!"",""explanation"":""The input 'dog' maps to the sound 'Woof', and the prototype method formats the output accordingly.""},{""input"":""cat"",""output"":""The cat says: Meow!"",""explanation"":""The input 'cat' maps to the sound 'Meow', demonstrating that the prototype method works for different instances.""}]","Prototype methods are shared across all instances, saving memory compared to defining functions inside the constructor.",false
+Objects and OOP,Classes (ES6),"ES6 introduced a clear class syntax for defining objects and handling inheritance. Classes encapsulate data and behavior, support constructors, instance methods, static methods, and the extends keyword for inheritance.","Create a class `Rectangle` that takes width and height. Add an instance method `area()` returning the rectangle's area and a static method `description()` returning the string ""Rectangle: width x height"". Read width and height from input, instantiate the class, and print the area followed by the description.","15
+Rectangle: width x height","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim().split(/\s+/).map(Number);
+const [width, height] = input;
+
+class Rectangle {
+  constructor(width, height) {
+    this.width = width;
+    this.height = height;
+  }
+  area() {
+    return this.width * this.height;
+  }
+  static description() {
+    return 'Rectangle: width x height';
+  }
+}
+
+const rect = new Rectangle(width, height);
+console.log(rect.area());
+console.log(Rectangle.description());","[{""input"":""5 3"",""output"":""15\nRectangle: width x height"",""explanation"":""Area of a 5x3 rectangle is 15; the static description is printed next.""},{""input"":""7 4"",""output"":""28\nRectangle: width x height"",""explanation"":""Area of a 7x4 rectangle is 28; the same static description is printed.""}]","Use the `class` keyword for blueprints, `constructor` for initialization, and `static` for methods that belong to the class itself rather than instances.",true
+Objects and OOP,"Inheritance (extends, super)","Inheritance lets a class acquire properties and methods from another class using the `extends` keyword. The `super` keyword calls the parent class constructor or methods, enabling method overriding while preserving base functionality. This promotes code reuse and hierarchical relationships between objects.","Create a base class `Animal` with a method `speak` that returns a generic sound. Define subclasses `Dog` and `Cat` that extend `Animal` and override `speak` by calling `super.speak()` and appending their own sound. Read a class name (""Dog"" or ""Cat"") from standard input, instantiate the corresponding class, and print the result of its `speak` method.","For input ""Dog"" the program should output:
+Generic animal sound Woof!
+For input ""Cat"" the program should output:
+Generic animal sound Meow!","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+class Animal {
+  speak() {
+    return 'Generic animal sound';
+  }
+}
+
+class Dog extends Animal {
+  speak() {
+    // Call the parent method and add Dog's sound
+    return super.speak() + ' Woof!';
+  }
+}
+
+class Cat extends Animal {
+  speak() {
+    // Call the parent method and add Cat's sound
+    return super.speak() + ' Meow!';
+  }
+}
+
+let instance;
+if (input === 'Dog') {
+  instance = new Dog();
+} else if (input === 'Cat') {
+  instance = new Cat();
+} else {
+  // Fallback to generic Animal if unknown input
+  instance = new Animal();
+}
+
+console.log(instance.speak());","[{""input"":""Dog"",""output"":""Generic animal sound Woof!"",""explanation"":""The input selects the `Dog` subclass, which calls `super.speak()` from `Animal` and appends \"" Woof!\"".""},{""input"":""Cat"",""output"":""Generic animal sound Meow!"",""explanation"":""The input selects the `Cat` subclass, which calls `super.speak()` from `Animal` and appends \"" Meow!\"".""}]",Use `extends` to set up the prototype chain and `super` to access the parent class's constructor or methods when overriding.,true
+Advanced Function Concepts,Closures,Closures allow a function to retain access to its lexical scope even after the outer function has finished execution. They enable data encapsulation and the creation of function factories that preserve private state.,"Write a program that defines a counter using a closure. The program should read an integer N from standard input and output the first N values produced by the counter, each on a new line.","1
+2
+3","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const n = Number(input);
+function makeCounter() {
+  let count = 0;
+  return function() {
+    count += 1;
+    return count;
+  };
+}
+const counter = makeCounter();
+let results = [];
+for (let i = 0; i < n; i++) {
+  results.push(counter());
+}
+console.log(results.join('\n'));","[{""input"":""3"",""output"":""1\n2\n3"",""explanation"":""The counter is invoked three times, producing 1, 2, and 3.""},{""input"":""5"",""output"":""1\n2\n3\n4\n5"",""explanation"":""The counter is invoked five times, producing the sequence from 1 to 5.""}]","A closure captures variables by reference, so the inner function sees the latest value of the outer variables each time it runs.",true
+Advanced Function Concepts,Lexical Scope,"Lexical scope determines the visibility of variables based on where they are declared in the source code. In JavaScript, a function can access variables from its own scope as well as any outer (parent) scopes that were in effect when the function was defined.","Write a program that reads an integer n, creates an outer function that captures n, returns an inner function that logs n multiplied by 2, and then invokes the inner function. What is printed for a given input?",10,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const n = Number(input);
+
+function outer() {
+  const x = n; // x is captured from the outer (module) scope
+  return function inner() {
+    console.log(x * 2);
+  };
+}
+
+const fn = outer(); // outer finishes, but its lexical environment is kept
+fn(); // logs the result based on the captured value
+","[{""input"":""5"",""output"":""10"",""explanation"":""The outer function captures n = 5; the inner function logs 5 * 2 = 10.""},{""input"":""7"",""output"":""14"",""explanation"":""The outer function captures n = 7; the inner function logs 7 * 2 = 14.""}]","Lexical scope allows a function to retain access to variables from the environment where it was defined, even after that environment has finished executing.",true
+Advanced Function Concepts,Hoisting,"Hoisting moves declarations to the top of their containing scope before code execution. Function declarations are fully hoisted, while variables declared with `var` are hoisted as undefined and `let`/`const` remain in a temporal dead zone. Function expressions behave like normal variable assignments.","What will be printed when the following code runs?
+js
+console.log(foo()); // ?
+try {
+  console.log(bar()); // ?
+} catch (e) {
+  console.log(e.message);
+}
+
+function foo() {
+  return 'Function Declaration Hoisted';
+}
+
+var bar = function() {
+  return 'Function Expression';
+};
+","Function Declaration Hoisted
+bar is not a function","import fs from 'fs';
+
+console.log(foo()); // Function Declaration Hoisted
+try {
+  console.log(bar());
+} catch (e) {
+  console.log(e.message);
+}
+
+function foo() {
+  return 'Function Declaration Hoisted';
+}
+
+var bar = function() {
+  return 'Function Expression';
+};","[{""input"":"""",""output"":""Function Declaration Hoisted\nbar is not a function"",""explanation"":""The function declaration `foo` is hoisted with its definition, so it can be called before it appears in the source. The variable `bar` is hoisted as `undefined`; invoking it throws a TypeError, whose message is printed.""},{""input"":""   "",""output"":""Function Declaration Hoisted\nbar is not a function"",""explanation"":""Even with extra whitespace as stdin, the program does not read input, so the output remains the same.""}]","Function declarations are fully hoisted, whereas `var` variables are hoisted as undefined and function expressions are only available after their assignment.",true
+Advanced Function Concepts,IIFE (Immediately Invoked Function Expressions),"An IIFE (Immediately Invoked Function Expression) is a function that is defined and executed in a single step. It creates a private scope, preventing variables from leaking into the global environment. IIFEs are often wrapped in parentheses and followed by () to trigger execution.","Read an integer n from standard input and use an IIFE to compute the factorial of n, then print the result.",For input 5 the program should output 120.,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const n = Number(input);
+(function() {
+  const factorial = (num) => {
+    if (num <= 1) return 1;
+    return num * factorial(num - 1);
+  };
+  console.log(factorial(n));
+})();","[{""input"":""5"",""output"":""120"",""explanation"":""5! = 5 × 4 × 3 × 2 × 1 = 120""},{""input"":""0"",""output"":""1"",""explanation"":""Factorial of 0 is defined as 1""}]","IIFEs provide isolated scopes, useful for module initialization or avoiding global variable collisions, especially before block‑scoped let/const existed.",true
+Advanced Function Concepts,Higher-Order Functions,"Higher-order functions are functions that can accept other functions as arguments or return them. They enable powerful abstractions such as map, filter, and reduce, allowing concise data transformations.","Write a program that reads a line of space‑separated integers and a second line containing either the word ""even"" or ""odd"". Using a higher‑order function, filter the numbers according to the given word and output the resulting numbers separated by a single space.","If the input is:
+1 2 3 4 5 6
+even
+the program should output:
+2 4 6","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim().split(/\n/);
+const numbers = input[0].trim().split(/\s+/).map(Number);
+const criteria = input[1].trim().toLowerCase();
+
+// Higher‑order predicate creator
+const getPredicate = (type) => {
+  if (type === 'even') return (n) => n % 2 === 0;
+  if (type === 'odd') return (n) => n % 2 !== 0;
+  // default: no filtering
+  return () => true;
+};
+
+const predicate = getPredicate(criteria);
+const filtered = numbers.filter(predicate);
+console.log(filtered.join(' '));","[{""input"":""1 2 3 4 5 6\neven"",""output"":""2 4 6"",""explanation"":""The predicate selects numbers divisible by 2, resulting in 2, 4, and 6.""},{""input"":""10 15 20 25 30\nodd"",""output"":""15 25"",""explanation"":""The predicate selects numbers not divisible by 2, so only 15 and 25 remain.""}]","Higher‑order functions let you pass behavior (like a filtering rule) into generic utilities, making code reusable and expressive.",true
+Error Handling,"try, catch, finally","The try...catch...finally construct lets you run code that may throw errors, handle those errors, and execute cleanup code regardless of success or failure. Code in the try block is attempted, any thrown exception is caught in catch, and finally always runs.",Read an integer n from standard input and compute 100 / n. Use try‑catch‑finally to handle division by zero and print a message in the finally block.,"20
+Computation finished","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+const n = Number(input);
+
+let result;
+try {
+  if (n === 0) {
+    throw new Error('Division by zero');
+  }
+  result = 100 / n;
+  console.log(result);
+} catch (err) {
+  console.log('Error:', err.message);
+} finally {
+  console.log('Computation finished');
+}","[{""input"":""0"",""output"":""Error: Division by zero\nComputation finished"",""explanation"":""n is zero, so an error is thrown and caught; the finally block still runs.""},{""input"":""5"",""output"":""20\nComputation finished"",""explanation"":""n is non‑zero, division succeeds, result is printed, and finally block runs.""}]","The finally block executes whether an exception occurs or not, making it ideal for releasing resources or logging completion.",true
+Error Handling,throw Statement,The `throw` statement creates an exception that can be caught by a surrounding `try...catch` block. It allows you to generate custom error objects or any value to signal abnormal conditions. Using `throw` together with `try...catch` helps keep error handling explicit and controlled.,"Read an integer from standard input. If the number is negative, throw an error with the message ""Negative number""; otherwise, print the number. Catch any thrown error and output its message prefixed by ""Error: "".","For input -5 → ""Error: Negative number"". For input 9 → ""9"".","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const num = Number(input);
+
+try {
+  if (num < 0) {
+    throw new Error('Negative number');
+  }
+  console.log(num);
+} catch (e) {
+  console.log('Error: ' + e.message);
+}","[{""input"":""-5"",""output"":""Error: Negative number"",""explanation"":""The input is negative, so the code throws an Error which is caught and its message is printed.""},{""input"":""9"",""output"":""9"",""explanation"":""The input is non‑negative, so no exception is thrown and the number is printed directly.""}]","You can `throw` any value (strings, numbers, objects), but using an `Error` object provides a stack trace and standard `message` property.",true
+Error Handling,Error Object,"The Error object represents runtime errors in JavaScript and provides properties like name, message, and stack. It can be thrown and caught using try…catch blocks. You can create custom errors by extending Error or by using built‑in subclasses such as TypeError and RangeError.","Read an integer from standard input. If the number is negative, throw a RangeError with the message ""Negative numbers are not allowed""; otherwise print the number. Catch any error and output its message prefixed with ""Error:"".","If the input is negative, prints ""Error: Negative numbers are not allowed""; otherwise prints the number itself.","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+const num = Number(input);
+
+try {
+  if (isNaN(num)) {
+    throw new TypeError('Input is not a valid number');
+  }
+  if (num < 0) {
+    throw new RangeError('Negative numbers are not allowed');
+  }
+  console.log(num);
+} catch (err) {
+  console.log(`Error: ${err.message}`);
+}","[{""input"":""-5"",""output"":""Error: Negative numbers are not allowed"",""explanation"":""The program throws a RangeError for a negative value, catches it, and prints the error message.""},{""input"":""42"",""output"":""42"",""explanation"":""The input is a valid positive number, so the program prints it directly.""}]","Error objects have name, message, and stack properties; you can create custom error types by extending Error or by using subclasses like TypeError and RangeError.",true
+Error Handling,Custom Errors,Custom errors let you create domain‑specific error types by extending the built‑in Error class. This makes error handling clearer and enables you to differentiate between various failure conditions in your code.,"Create a program that defines a custom error class `ValidationError`. Read a single line of input, validate that it is a positive integer, and throw `ValidationError` with the message ""Not a positive integer"" if the check fails. Catch the error and print ""Invalid input: <message>"", otherwise print ""Valid input: <number>"".","For input ""-3"" the program should output:
+Invalid input: Not a positive integer","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ValidationError';
+  }
+}
+
+function validateNumber(str) {
+  const num = Number(str);
+  if (!Number.isInteger(num) || num <= 0) {
+    throw new ValidationError('Not a positive integer');
+  }
+  return num;
+}
+
+try {
+  const value = validateNumber(input);
+  console.log(`Valid input: ${value}`);
+} catch (err) {
+  if (err instanceof ValidationError) {
+    console.log(`Invalid input: ${err.message}`);
+  } else {
+    console.log(`Unexpected error: ${err.message}`);
+  }
+}","[{""input"":""42"",""output"":""Valid input: 42"",""explanation"":""42 is a positive integer, so the validation passes and the program prints the valid message.""},{""input"":""-5"",""output"":""Invalid input: Not a positive integer"",""explanation"":""The number is negative; the custom ValidationError is thrown and caught, resulting in the error message.""}]",Defining custom error classes improves readability and allows callers to handle specific error conditions without inspecting generic error messages.,true
+Asynchronous JavaScript (Core),setTimeout and setInterval,"setTimeout schedules a function to run once after a specified delay, while setInterval repeatedly invokes a function at fixed intervals. Both are fundamental for handling timed asynchronous operations in JavaScript.","Write a program that reads a single word from stdin. If the word is ""interval"", log the numbers 1 to 5, one per second, using setInterval and stop after the fifth number. If the word is ""timeout"", wait 2 seconds and then log ""Hello after 2 seconds"" using setTimeout.","1
+2
+3
+4
+5","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+if (input === 'interval') {
+  let count = 1;
+  const id = setInterval(() => {
+    console.log(count);
+    if (count === 5) {
+      clearInterval(id);
+    }
+    count++;
+  }, 1000);
+} else {
+  setTimeout(() => {
+    console.log('Hello after 2 seconds');
+  }, 2000);
+}","[{""input"":""interval"",""output"":""1\n2\n3\n4\n5"",""explanation"":""The program uses setInterval to print numbers 1‑5 at 1‑second intervals, then clears the interval.""},{""input"":""timeout"",""output"":""Hello after 2 seconds"",""explanation"":""The program uses setTimeout to delay a single message by 2 seconds.""}]",setTimeout runs once after the delay; setInterval repeats until cleared. Remember to clearInterval to avoid infinite loops.,true
+Asynchronous JavaScript (Core),Callbacks,"Callbacks are functions passed as arguments to other functions to be invoked later, often after an asynchronous operation completes. They enable non‑blocking code execution by allowing you to specify what should happen once a task finishes.","Write a program that reads a line from standard input, uses a callback‑based asynchronous function to convert the string to uppercase after a short delay, and prints the resulting uppercase string.",The uppercase version of the input string.,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+function toUpperCaseAsync(str, callback) {
+  setTimeout(() => {
+    callback(str.toUpperCase());
+  }, 100);
+}
+
+toUpperCaseAsync(input, (result) => {
+  console.log(result);
+});","[{""input"":""hello world"",""output"":""HELLO WORLD"",""explanation"":""The callback receives the original string, converts it to uppercase after 100 ms, and logs the result.""},{""input"":""JavaScript"",""output"":""JAVASCRIPT"",""explanation"":""Even with a different input, the asynchronous callback correctly transforms the text to uppercase before printing.""}]","Callbacks are a foundational pattern for handling async work in JavaScript; remember to handle errors by convention (e.g., first argument as an error) when designing real‑world APIs.",true
+Asynchronous JavaScript (Core),Promises,"Promises are objects representing the eventual completion or failure of an asynchronous operation. They provide a cleaner way to handle async results compared to callbacks, allowing chaining with .then() and error handling with .catch().","Read an integer N from stdin, wait N seconds using a Promise, then output ""Result: X"" where X is N multiplied by 2.",Result: 6,"import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+const n = Number(input);
+
+function delayMultiply(num) {
+  return new Promise((resolve) => {
+    setTimeout(() => resolve(num * 2), num * 1000);
+  });
+}
+
+delayMultiply(n).then((result) => {
+  console.log(`Result: ${result}`);
+});","[{""input"":""3"",""output"":""Result: 6"",""explanation"":""The program waits 3 seconds, then resolves with 3*2 = 6.""},{""input"":""5"",""output"":""Result: 10"",""explanation"":""The program waits 5 seconds, then resolves with 5*2 = 10.""}]","A Promise is always in one of three states: pending, fulfilled, or rejected. Use .then() for success and .catch() for errors.",true
+Asynchronous JavaScript (Core),async/await,"Async/await provides a syntactic sugar over promises, allowing asynchronous code to be written in a synchronous style. It uses the `async` keyword to declare a function that returns a promise and the `await` keyword to pause execution until a promise resolves.","Write a program that reads an integer n from stdin, computes n! using an async function that introduces a 100 ms delay per multiplication, and prints the factorial.",120,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+function delay(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function multiplyWithDelay(a, b) {
+  await delay(100);
+  return a * b;
+}
+
+async function factorial(n) {
+  let result = 1;
+  for (let i = 2; i <= n; i++) {
+    result = await multiplyWithDelay(result, i);
+  }
+  return result;
+}
+
+(async () => {
+  const n = Number(input);
+  const res = await factorial(n);
+  console.log(res);
+})();","[{""input"":""5"",""output"":""120"",""explanation"":""5! = 5×4×3×2×1 = 120.""},{""input"":""0"",""output"":""1"",""explanation"":""By definition, 0! equals 1.""}]",An async function always returns a promise; use `await` only inside async functions to pause until the promise resolves.,true
+Asynchronous JavaScript (Core),Event Loop and Task Queue,The event loop processes synchronous code and then handles tasks from the macro‑task and micro‑task queues. Understanding its order lets you predict when callbacks like setTimeout and Promise handlers execute.,What is the order of the console.log statements in the following program?,"Start
+End
+Promise 1
+Promise 2
+Timeout 1
+Timeout 2","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+console.log('Start');
+
+setTimeout(() => {
+  console.log('Timeout 1');
+}, 0);
+
+Promise.resolve()
+  .then(() => {
+    console.log('Promise 1');
+  })
+  .then(() => {
+    console.log('Promise 2');
+  });
+
+setTimeout(() => {
+  console.log('Timeout 2');
+}, 0);
+
+console.log('End');","[{""input"":"""",""output"":""Start\nEnd\nPromise 1\nPromise 2\nTimeout 1\nTimeout 2"",""explanation"":""Synchronous logs run first (Start, End). Micro‑tasks from the Promise run next, followed by macro‑tasks from setTimeout.""},{""input"":"""",""output"":""Start\nEnd\nPromise 1\nPromise 2\nTimeout 1\nTimeout 2"",""explanation"":""Even with multiple setTimeout calls, all micro‑tasks complete before any macro‑task, preserving the same order.""}]","Micro‑tasks (e.g., Promise callbacks) are processed before macro‑tasks (e.g., setTimeout) after the current call stack clears.",true
+JavaScript Collections,"Arrays (push, pop, shift, unshift, splice, slice)","Arrays in JavaScript provide many mutable methods. push/pop add or remove elements at the end, shift/unshift work at the beginning, splice can add/remove anywhere, and slice returns a shallow copy of a portion.","Given a line of space‑separated integers, perform the following operations in order: push 100, pop, shift, unshift -1, splice to remove one element starting at index 2, then slice from index 1 up to (but not including) index 3. Output the resulting array as space‑separated numbers.",1 1,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+let arr = input ? input.split(/\s+/).map(Number) : [];
+
+// 1. push 100
+arr.push(100);
+// 2. pop (remove the 100 we just added)
+arr.pop();
+// 3. shift (remove first element)
+arr.shift();
+// 4. unshift -1 (add at the beginning)
+arr.unshift(-1);
+// 5. splice to remove one element at index 2
+arr.splice(2, 1);
+// 6. slice from index 1 to 3 (exclusive)
+const result = arr.slice(1, 3);
+console.log(result.join(' '));","[{""input"":""3 1 4 1 5"",""output"":""1 1"",""explanation"":""Start [3,1,4,1,5] → push 100 → pop → shift removes 3 → unshift -1 → splice removes element at index 2 (value 4) → slice(1,3) yields [1,1].""},{""input"":""10 20 30 40"",""output"":""20 40"",""explanation"":""Start [10,20,30,40] → push 100 → pop → shift removes 10 → unshift -1 → splice removes element at index 2 (value 30) → slice(1,3) yields [20,40].""}]","push/pop affect the tail, shift/unshift affect the head; splice mutates the original array, while slice returns a new array without changing the source.",true
+JavaScript Collections,"Array Iteration (forEach, map, filter, reduce, find, some, every)","Array iteration methods such as forEach, map, filter, reduce, find, some, and every provide expressive ways to work with collections. They enable you to traverse arrays, create new arrays, aggregate values, and test conditions without explicit index management.","Given a space‑separated list of integers, use appropriate array iteration methods to output the squares of all numbers, the even numbers, the sum of the list, the first number greater than 10 (or -1 if none), whether any number is negative, and whether all numbers are positive.","9 49 144 25 64
+12 8
+25
+12
+true
+false","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+if (!input) {
+  process.exit(0);
+}
+const numbers = input.split(/\s+/).map(Number);
+
+// forEach example (demonstrates traversal)
+let squares = [];
+numbers.forEach(n => squares.push(n * n));
+
+// map: create array of squares
+const squaresMap = numbers.map(n => n * n);
+// filter: keep only even numbers
+const evens = numbers.filter(n => n % 2 === 0);
+// reduce: sum of all numbers
+const sum = numbers.reduce((acc, n) => acc + n, 0);
+// find: first number greater than 10
+const firstGT10 = numbers.find(n => n > 10);
+const firstGT10Val = firstGT10 !== undefined ? firstGT10 : -1;
+// some: any negative number?
+const anyNegative = numbers.some(n => n < 0);
+// every: all numbers positive?
+const allPositive = numbers.every(n => n > 0);
+
+console.log(squaresMap.join(' '));
+console.log(evens.join(' '));
+console.log(sum);
+console.log(firstGT10Val);
+console.log(anyNegative);
+console.log(allPositive);","[{""input"":""3 7 12 -5 8"",""output"":""9 49 144 25 64\n12 8\n25\n12\ntrue\nfalse"",""explanation"":""Squares of each number, evens are 12 and 8, sum is 25, first number >10 is 12, there is a negative (-5), not all numbers are positive.""},{""input"":""1 2 3 4"",""output"":""1 4 9 16\n2 4\n10\n-1\nfalse\ntrue"",""explanation"":""Squares, evens are 2 and 4, sum is 10, no number >10 so -1, no negatives, all numbers are positive.""}]","These iteration helpers let you express common data‑processing tasks declaratively, reducing boilerplate loops and improving code readability.",true
+JavaScript Collections,Set,"A Set is a collection of unique values. It automatically discards duplicate entries and provides fast lookup, addition, and deletion. Sets also preserve the insertion order of elements.","Given a space‑separated list of integers, output the numbers in the order they first appear, but without any duplicates, using a Set.",Unique numbers: 3 5 2 9,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const numbers = input.split(/\s+/).filter(Boolean).map(Number);
+const uniqueSet = new Set();
+for (const num of numbers) {
+  uniqueSet.add(num);
+}
+const result = Array.from(uniqueSet).join(' ');
+console.log('Unique numbers: ' + result);","[{""input"":""3 5 2 3 9 5 2"",""output"":""Unique numbers: 3 5 2 9"",""explanation"":""The Set keeps the first occurrence of each number, discarding later duplicates.""},{""input"":""1 1 1 1"",""output"":""Unique numbers: 1"",""explanation"":""All duplicates are removed, leaving only the single unique value.""}]","Sets preserve insertion order, making them ideal for deduplication while maintaining the original sequence of elements.",true
+JavaScript Collections,Map,"The Map object stores key‑value pairs and remembers the original insertion order of the keys. It allows any value (objects, primitives) to be used as a key, making it ideal for look‑ups like associating names with scores.","Given a list of student names and their scores, output the name of the student with the highest score using a Map.",Bob,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+if (input.length === 0) process.exit();
+const lines = input.split(/\n/);
+const n = parseInt(lines[0]);
+const map = new Map();
+let maxScore = -Infinity;
+let topStudent = '';
+for (let i = 1; i <= n; i++) {
+  const [name, scoreStr] = lines[i].trim().split(/\s+/);
+  const score = Number(scoreStr);
+  map.set(name, score);
+  if (score > maxScore) {
+    maxScore = score;
+    topStudent = name;
+  }
+}
+console.log(topStudent);","[{""input"":""3\nAlice 85\nBob 92\nCharlie 78"",""output"":""Bob"",""explanation"":""Bob has the highest score (92) among the three students.""},{""input"":""4\nDave 70\nEve 70\nFrank 65\nGrace 80"",""output"":""Grace"",""explanation"":""Grace's score (80) is the maximum; ties are resolved by the first occurrence of the highest value.""}]","Map preserves insertion order and provides O(1) average lookup time; use map.set(key, value) and map.get(key) for efficient data retrieval.",true
+Strings,"String Methods (length, substring, slice, indexOf, includes, etc.)","String methods let you inspect and manipulate text. You can retrieve a string's length, extract parts with substring or slice, locate substrings with indexOf, and check for existence with includes.","Given a line of text, output its length, the index of the word ""JavaScript"", the first five characters, and whether it contains the word ""code"".","Length: 36
+Index of 'JavaScript': 7
+First 5 chars: I lov
+Contains 'code': true","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+const str = input;
+
+// length of the string
+const len = str.length;
+// position of the word ""JavaScript""
+const idx = str.indexOf('JavaScript');
+// first five characters using slice
+const firstFive = str.slice(0, 5);
+// check if the string includes ""code""
+const hasCode = str.includes('code');
+
+console.log(`Length: ${len}`);
+console.log(`Index of 'JavaScript': ${idx}`);
+console.log(`First 5 chars: ${firstFive}`);
+console.log(`Contains 'code': ${hasCode}`);","[{""input"":""I love JavaScript and code challenges"",""output"":""Length: 36\nIndex of 'JavaScript': 7\nFirst 5 chars: I lov\nContains 'code': true"",""explanation"":""The string length is 36, 'JavaScript' starts at index 7, the first five characters are 'I lov', and the word 'code' is present.""},{""input"":""Hello world"",""output"":""Length: 11\nIndex of 'JavaScript': -1\nFirst 5 chars: Hello\nContains 'code': false"",""explanation"":""Length is 11, 'JavaScript' is not found (-1), first five chars are 'Hello', and 'code' does not appear.""}]","Use .length for size, .slice(start,end) for flexible extraction, .indexOf returns -1 when not found, and .includes returns a boolean.",false
+Strings,Template Literals,"Template literals allow embedding expressions inside string literals using backticks (`) and ${...} placeholders. They support multi‑line strings and string interpolation, making code more readable and concise.",Write a program that reads a person's name and age from standard input and prints a greeting using a template literal.,"Hello, Alice! You are 30 years old.","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim().split(/\s+/);
+const name = input[0] || '';
+const age = input[1] || '';
+console.log(`Hello, ${name}! You are ${age} years old.`);","[{""input"":""Alice 30"",""output"":""Hello, Alice! You are 30 years old."",""explanation"":""The program reads \""Alice\"" as the name and \""30\"" as the age, then interpolates them into the template literal.""},{""input"":""Bob 45"",""output"":""Hello, Bob! You are 45 years old."",""explanation"":""The program reads \""Bob\"" and \""45\"", producing the corresponding greeting via the template literal.""}]","Template literals use backticks instead of quotes, and any JavaScript expression can be placed inside ${...} for dynamic string creation.",true
+Strings,String Comparison,"String comparison in JavaScript uses relational operators (===, !==, <, >, <=, >=) that compare strings based on Unicode code points. The comparison is case‑sensitive and follows lexical ordering, which is useful for sorting or equality checks.","Given two strings A and B (each on its own line), output ""Equal"" if they are exactly the same, ""Less"" if A comes before B lexicographically, otherwise output ""Greater"".",Less,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim().split('\n');
+const a = input[0] ?? '';
+const b = input[1] ?? '';
+let result;
+if (a === b) {
+  result = 'Equal';
+} else if (a < b) {
+  result = 'Less';
+} else {
+  result = 'Greater';
+}
+console.log(result);","[{""input"":""apple\nbanana"",""output"":""Less"",""explanation"":""\""apple\"" comes before \""banana\"" in Unicode order, so the program prints Less.""},{""input"":""zebra\napple"",""output"":""Greater"",""explanation"":""\""zebra\"" follows \""apple\"" lexicographically, therefore the result is Greater.""}]",String comparison is case‑sensitive and follows Unicode code point order; use localeCompare() for locale‑aware comparisons.,true
+Strings,String Conversion,"String conversion transforms values between strings and other data types, such as numbers. In JavaScript you can use String(), Number(), parseInt(), and parseFloat() for these conversions. Proper conversion is essential when reading input or preparing output.","Read a numeric string from standard input, convert it to a number, add 5, and print the result as a string.",17,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const num = Number(input);
+const result = num + 5;
+console.log(String(result));","[{""input"":""12"",""output"":""17"",""explanation"":""Converted \""12\"" to number 12, added 5 to get 17, then converted back to string.""},{""input"":""0"",""output"":""5"",""explanation"":""Converted \""0\"" to number 0, added 5 to get 5, then converted back to string.""}]","Use Number() or parseInt() to convert strings to numbers, and String() or .toString() to convert numbers back to strings.",true
+ES6+ Features,"Destructuring (Array, Object)","Destructuring lets you unpack values from arrays or properties from objects into distinct variables using a concise syntax. It works for both arrays and objects, making code more readable and reducing boilerplate. You can also provide default values and rename variables during extraction.","Given a line of three space‑separated integers and a JSON string representing a person (with fields name, age, city) on the next line, use array and object destructuring to compute the sum of the integers and output a greeting that includes the person's name and city.","Sum: 60, Hello Alice from Wonderland!","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+const [numbersLine, jsonLine] = input.split('\n');
+
+// Array destructuring
+const [a, b, c] = numbersLine.split(' ').map(Number);
+
+// Object destructuring
+const { name, city } = JSON.parse(jsonLine);
+
+const sum = a + b + c;
+console.log(`Sum: ${sum}, Hello ${name} from ${city}!`);","[{""input"":""10 20 30\n{\""name\"":\""Alice\"",\""age\"":25,\""city\"":\""Wonderland\""}"",""output"":""Sum: 60, Hello Alice from Wonderland!"",""explanation"":""The three numbers are destructured into a=10, b=20, c=30; their sum is 60. The object provides name='Alice' and city='Wonderland', which are used in the greeting.""},{""input"":""5 7 9\n{\""name\"":\""Bob\"",\""age\"":30,\""city\"":\""Atlantis\""}"",""output"":""Sum: 21, Hello Bob from Atlantis!"",""explanation"":""Array destructuring yields 5,7,9 whose sum is 21. Object destructuring extracts name='Bob' and city='Atlantis' for the output.""}]",Destructuring works for nested structures as well; you can combine default values and rest elements to handle missing data gracefully.,true
+ES6+ Features,Spread and Rest Operators,"The spread operator (...) expands iterable elements like arrays into individual values, while the rest operator collects multiple function arguments into an array. Both provide concise ways to handle variable numbers of items in ES6+.","Read a line of space-separated integers, then output the sum of the numbers and the largest number using spread and rest operators.","Sum: 23
+Max: 9","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const numbers = input.split(/\s+/).map(Number);
+
+function sum(...nums) {
+  return nums.reduce((a, b) => a + b, 0);
+}
+
+const total = sum(...numbers);
+const max = Math.max(...numbers);
+
+console.log(`Sum: ${total}`);
+console.log(`Max: ${max}`);
+","[{""input"":""1 2 3 4 5"",""output"":""Sum: 15\nMax: 5"",""explanation"":""The numbers add up to 15 and the greatest value is 5.""},{""input"":""-10 0 10 20"",""output"":""Sum: 20\nMax: 20"",""explanation"":""Sum of -10, 0, 10, 20 is 20 and the maximum number is 20.""}]","Spread can be used to copy, merge, or pass array elements as separate arguments; rest must be the last parameter and gathers remaining arguments into an array.",true
+ES6+ Features,"Modules (import, export - Node.js/ESM)","Modules let you split code into reusable files using import and export. ES6 introduced native module syntax, and Node.js now supports ESM, enabling clean separation of concerns.","Write a program that reads a line of space‑separated integers, uses a separate module to compute their sum, and prints the result.","The sum of the provided integers, e.g., for input `3 4 5` the output is `12`.","// mathUtils.mjs
+export function sumArray(arr) {
+  return arr.reduce((a, b) => a + b, 0);
+}
+
+// main.mjs
+import { sumArray } from './mathUtils.mjs';
+import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const numbers = input.split(/\s+/).filter(Boolean).map(Number);
+console.log(sumArray(numbers));","[{""input"":""1 2 3 4"",""output"":""10"",""explanation"":""The numbers sum to 1+2+3+4 = 10.""},{""input"":""10 -2 7"",""output"":""15"",""explanation"":""The numbers sum to 10+(-2)+7 = 15.""}]","When using ES modules in Node.js, file extensions must be .mjs or package.json must set ""type"": ""module""; imports are static and must appear at the top level.",false
+ES6+ Features,Optional Chaining (?.),"Optional chaining (?.) lets you safely access nested object properties, methods, or array items without worrying about null or undefined values. If any part of the chain is nullish, the expression short‑circuits and returns undefined instead of throwing an error.","Read a JSON object representing a user from standard input and print the user's city if it exists; otherwise print ""City not available"". Use optional chaining to access the nested property.",New York,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+let user = {};
+if (input) {
+  try {
+    user = JSON.parse(input);
+  } catch (e) {
+    // Invalid JSON – keep user as empty object
+  }
+}
+const city = user?.address?.city;
+console.log(city ?? 'City not available');","[{""input"":""{ \""name\"": \""Alice\"", \""address\"": { \""city\"": \""New York\"", \""zip\"": \""10001\"" } }"",""output"":""New York"",""explanation"":""The object contains address and city, so optional chaining returns \""New York\"".""},{""input"":""{ \""name\"": \""Bob\"" }"",""output"":""City not available"",""explanation"":""The address property is missing; optional chaining yields undefined, so the fallback string is printed.""}]","Optional chaining works with property access (obj?.prop), method calls (obj?.method()), and array indexing (arr?.[index]). It never throws when encountering null or undefined.",true
+ES6+ Features,Nullish Coalescing Operator (??),"The Nullish Coalescing Operator (??) returns the right-hand operand when the left-hand operand is null or undefined, otherwise it returns the left-hand operand. It differs from the logical OR (||) which treats falsy values like 0, '' or false as triggers for the fallback. This operator is useful for providing default values without overriding legitimate falsy data.","Read a single line from standard input. If the input is the string ""null"" or an empty line, treat it as nullish; otherwise keep the value (parse it as a number when possible). Output the value, but use the Nullish Coalescing Operator to fall back to the string ""No value provided"" when the input is nullish.",For an empty input the program prints: No value provided,"import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+let value;
+if (input === '' || input === 'null') {
+  // Explicitly treat empty string or the literal ""null"" as nullish
+  value = null;
+} else {
+  const num = Number(input);
+  value = isNaN(num) ? input : num;
+}
+
+const result = value ?? 'No value provided';
+console.log(result);
+","[{""input"":"""",""output"":""No value provided"",""explanation"":""The input is empty, so value becomes null; the ?? operator selects the default string.""},{""input"":""0"",""output"":""0"",""explanation"":""Zero is a valid number and not nullish, so the original value is printed.""}]","?? only checks for null or undefined, leaving other falsy values (0, '', false) untouched, which makes it ideal for defaulting truly missing data.",true
+Regular Expressions,RegExp Basics,Regular expressions (RegExp) in JavaScript allow pattern matching within strings. They are created using literals (/pattern/flags) or the RegExp constructor and provide methods like test() and exec() to work with matches. Understanding basic syntax and flags is essential for validating input and extracting data.,"Write a program that reads a single line from standard input and prints ""Valid"" if it is a correctly formatted email address, otherwise prints ""Invalid"".",Valid,"import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+console.log(emailPattern.test(input) ? 'Valid' : 'Invalid');","[{""input"":""test@example.com"",""output"":""Valid"",""explanation"":""The string matches the email regular expression.""},{""input"":""invalid-email@"",""output"":""Invalid"",""explanation"":""Missing domain part after the '@', so the pattern does not match.""}]","RegExp literals are written between slashes, e.g., /abc/. Flags like i, g, m modify matching behavior. Use the test() method to quickly check if a pattern matches a string.",true
+Regular Expressions,Pattern Matching,"Pattern matching with regular expressions allows you to search, validate, and extract parts of strings. In JavaScript, the RegExp object and methods like test, match, and replace provide powerful tools for pattern matching.","Write a program that reads multiple lines, each containing an email address, and prints only those that are valid according to the pattern /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.","john.doe@example.com
+alice@sub.domain.org","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim().split(/\r?\n/);
+const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+const validEmails = input.filter(line => emailRegex.test(line));
+console.log(validEmails.join('\n'));","[{""input"":""john.doe@example.com\ninvalid-email\nalice@sub.domain.org\nbob@site"",""output"":""john.doe@example.com\nalice@sub.domain.org"",""explanation"":""The first and third lines match the email pattern; the second lacks a proper format and the fourth misses a top‑level domain.""},{""input"":""test@domain.co.uk\nuser@domain\n@nouser.com\nname.surname@company.com"",""output"":""test@domain.co.uk\nname.surname@company.com"",""explanation"":""Lines 1 and 4 are valid emails. Line 2 lacks a TLD, and line 3 is missing the local part before '@'.""}]","RegExp matching is case‑sensitive by default; add the 'i' flag to make it case‑insensitive, e.g., /pattern/i.",true
+Regular Expressions,"Flags (g, i, m, u, y)","In JavaScript regular expressions, flags are optional modifiers that change how the pattern is interpreted. Common flags include g for global search, i for case‑insensitive matching, m for multiline anchors, u for full Unicode support, and y for sticky matching. They are appended after the closing slash of a literal regex or passed as the second argument to the RegExp constructor.",Read a text from standard input and output all occurrences of the word “JavaScript” regardless of case as a JSON array.,"[""JavaScript"",""javascript""]","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf-8').trim();
+const regex = /javascript/gi;
+const matches = input.match(regex) || [];
+console.log(JSON.stringify(matches));","[{""input"":""JavaScript is great. I love javascript!"",""output"":""[\""JavaScript\"",\""javascript\""]"",""explanation"":""Both \""JavaScript\"" and \""javascript\"" match the pattern /javascript/gi, so they are returned in the array.""},{""input"":""No matches here."",""output"":""[]"",""explanation"":""The pattern does not occur in the input, so an empty array is printed.""}]","Flags g, i, m, u, and y let you control search scope, case sensitivity, multiline behavior, Unicode handling, and sticky position matching respectively.",true
+Regular Expressions,"RegExp Methods (test, exec, match, replace, search, split)","JavaScript provides several RegExp methods to work with patterns: test() checks for a match, exec() returns detailed match info, match() extracts matches from strings, replace() substitutes matched parts, search() finds the index of a match, and split() divides a string using a pattern. These methods enable powerful text processing in concise code.","Given a line of text, use RegExp methods to determine if it contains an email address, extract the username, list all tokens, replace spaces with hyphens, find the first digit's position, and count how many comma‑separated parts exist.","test: true
+exec username: john.doe
+match tokens: john.doe@example.com,has,2,cats,,and,3,dogs
+replace spaces: john.doe@example.com-has-2-cats,-and-3-dogs
+search digit index: 25
+split parts: 2","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf-8').trim();
+
+// 1. Test for an email address
+const emailPattern = /([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/;
+const testResult = emailPattern.test(input);
+
+// 2. Exec to capture username and domain of the first email
+const execResult = emailPattern.exec(input);
+const username = execResult ? execResult[1] : null;
+
+// 3. Match all non‑whitespace tokens
+const matchResult = input.match(/\S+/g);
+
+// 4. Replace all whitespace with hyphens
+const replaceResult = input.replace(/\s+/g, '-');
+
+// 5. Search for the first digit
+const searchResult = input.search(/\d/);
+
+// 6. Split by commas
+const splitResult = input.split(',');
+
+console.log(`test: ${testResult}`);
+console.log(`exec username: ${username !== null ? username : 'null'}`);
+console.log(`match tokens: ${matchResult ? matchResult.join(',') : 'null'}`);
+console.log(`replace spaces: ${replaceResult}`);
+console.log(`search digit index: ${searchResult}`);
+console.log(`split parts: ${splitResult.length}`);","[{""input"":""john.doe@example.com has 2 cats, and 3 dogs"",""output"":""test: true\nexec username: john.doe\nmatch tokens: john.doe@example.com,has,2,cats,,and,3,dogs\nreplace spaces: john.doe@example.com-has-2-cats,-and-3-dogs\nsearch digit index: 25\nsplit parts: 2"",""explanation"":""The string contains a valid email, so test() returns true and exec() captures \""john.doe\"". Tokens are split on whitespace, spaces are replaced by hyphens, the first digit ('2') is at index 25, and splitting on commas yields two parts.""},{""input"":""Hello world this is a test"",""output"":""test: false\nexec username: null\nmatch tokens: Hello,world,this,is,a,test\nreplace spaces: Hello-world-this-is-a-test\nsearch digit index: -1\nsplit parts: 1"",""explanation"":""No email pattern is found, so test() is false and exec() returns null. Tokens are the words, spaces become hyphens, there is no digit (search returns -1), and without commas split() returns a single element array.""}]","Use test() for boolean checks, exec() for capture groups, match() for arrays of matches, replace() for substitutions, search() for index positions, and split() to tokenize strings based on patterns.",true

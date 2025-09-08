@@ -1,0 +1,1765 @@
+"topic","subtopic","description","question","code_snippet","expected_output","solution","explanation","note"
+"HTML Basics","Introduction to HTML","HTML is the markup language used to structure web pages. This subtopic introduces fundamental tags such as headings, paragraphs, and links, showing how they combine to create a simple page.","Create a basic webpage that displays a heading ""Welcome to My Site"", a short paragraph describing the site, and a link labeled ""Visit Example"" that points to https://example.com.","<!DOCTYPE html>
+<html>
+<head>
+  <title>My Site</title>
+</head>
+<body>
+  <h1>Welcome to My Site</h1>
+  <p>This is a simple example page demonstrating basic HTML elements.</p>
+  <a href=""https://example.com"">Visit Example</a>
+</body>
+</html>","A web page showing a large heading ""Welcome to My Site"" at the top, followed by a paragraph of descriptive text, and a clickable link ""Visit Example"" that opens https://example.com.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>My Site</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 2rem;}
+    h1 {color: #2c3e50;}
+    a {color: #2980b9; text-decoration: none;}
+    a:hover {text-decoration: underline;}
+  </style>
+</head>
+<body>
+  <h1>Welcome to My Site</h1>
+  <p>This is a simple example page demonstrating basic HTML elements.</p>
+  <a href=""https://example.com"" target=""_blank"">Visit Example</a>
+</body>
+</html>","The solution uses <h1> for the main heading, <p> for the paragraph, and <a> for the hyperlink. A small CSS block adds basic styling and improves readability.","HTML tags are case‑insensitive, but the convention is to write them in lowercase and to close every tag properly."
+"HTML Basics","HTML Structure (doctype, html, head, body)","Every HTML document starts with a doctype declaration followed by the <html> root element. Inside <html> you place a <head> section for metadata and a <body> section for visible content. Proper structure ensures browsers render the page consistently.","Write the minimal HTML structure needed for a valid webpage that displays the text ""Hello, World!"".","<!DOCTYPE html>
+<html>
+<head>
+  <title>My Page</title>
+</head>
+<body>
+  Hello, World!
+</body>
+</html>","A blank webpage showing the text: Hello, World!","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <meta http-equiv=""X-UA-Compatible"" content=""IE=edge"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>My Page</title>
+</head>
+<body>
+  Hello, World!
+</body>
+</html>","The <!DOCTYPE html> tells the browser to use HTML5 standards. The <html> tag wraps the entire document, <head> contains meta information and the title, and <body> holds the content that users see.","Always include the charset meta tag (<meta charset=""UTF-8"">) to avoid character encoding issues, and declare the language with lang=""en"" (or appropriate language) on the <html> element."
+"HTML Basics","Headings and Paragraphs","Headings (h1–h6) define the hierarchy of content on a page, while paragraph tags (p) group blocks of text. Proper use of headings improves accessibility and SEO, and paragraphs ensure readable text flow. CSS can style these elements for visual emphasis.","Create a simple HTML page that displays a main title, a subtitle, and two paragraphs of text, and style the titles with different colors using CSS.","<!DOCTYPE html>
+<html>
+<head>
+  <title>Headings and Paragraphs Example</title>
+  <style>
+    h1 { color: #2c3e50; }
+    h2 { color: #16a085; }
+    p { font-family: Arial, sans-serif; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to My Website</h1>
+  <h2>About This Page</h2>
+  <p>This is the first paragraph. It introduces the topic and provides some background information.</p>
+  <p>This is the second paragraph. It continues the discussion and concludes the section.</p>
+</body>
+</html>","A web page showing a dark‑blue main heading ""Welcome to My Website"", a teal subtitle ""About This Page"", followed by two blocks of regular paragraph text.","<!DOCTYPE html>
+<html>
+<head>
+  <title>Headings and Paragraphs Example</title>
+  <style>
+    h1 { color: #2c3e50; }
+    h2 { color: #16a085; }
+    p { font-family: Arial, sans-serif; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to My Website</h1>
+  <h2>About This Page</h2>
+  <p>This is the first paragraph. It introduces the topic and provides some background information.</p>
+  <p>This is the second paragraph. It continues the discussion and concludes the section.</p>
+</body>
+</html>","The <h1> and <h2> tags create hierarchical headings, while <p> tags wrap the text into separate paragraphs. Inline CSS inside the <style> block assigns distinct colors to each heading and sets a readable font for the paragraphs.","Always start with <h1> for the page’s primary title; subsequent sections should use <h2>–<h6> in order to maintain a logical document outline."
+"HTML Basics","Formatting Text (bold, italic, underline)","Learn how to emphasize text using HTML tags and CSS. This subtopic covers the standard tags for bold, italic, and underline, as well as how to apply these styles with CSS for more control.","How would you make the word ""important"" bold, the phrase ""emphasized"" italic, and the word ""underlined"" underlined within a single paragraph?","<!DOCTYPE html>
+<html>
+<head>
+  <title>Formatting Text Example</title>
+</head>
+<body>
+  <p>
+    This is <strong>important</strong>, this is <em>emphasized</em>, and this is <span class=""underline"">underlined</span>.
+  </p>
+</body>
+</html>","This is important, this is emphasized, and this is underlined. (The word ""important"" appears bold, ""emphasized"" appears italic, and ""underlined"" appears with an underline.)","<!DOCTYPE html>
+<html>
+<head>
+  <title>Formatting Text Example</title>
+  <style>
+    .underline {
+      text-decoration: underline; /* CSS way to underline */
+    }
+  </style>
+</head>
+<body>
+  <p>
+    This is <strong>important</strong>, this is <em>emphasized</em>, and this is <span class=""underline"">underlined</span>.
+  </p>
+</body>
+</html>","The <strong> tag makes text bold, <em> makes it italic, and a span with a CSS class applying text-decoration: underline adds an underline. Using CSS gives you flexibility for styling beyond the default tags.","While <b> and <i> also work for bold and italic, <strong> and <em> convey semantic meaning, which is better for accessibility and SEO."
+"HTML Basics","Lists (Ordered and Unordered)","Lists let you present a collection of items in a clear, structured format. Use `<ol>` for ordered (numbered) lists and `<ul>` for unordered (bulleted) lists, each containing `<li>` elements.","Create a simple webpage that displays a grocery list as an unordered list and the steps to bake a cake as an ordered list.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Lists Example</title>
+</head>
+<body>
+  <h2>Grocery List</h2>
+  <ul>
+    <li>Milk</li>
+    <li>Bread</li>
+    <li>Eggs</li>
+    <li>Apples</li>
+  </ul>
+
+  <h2>How to Bake a Cake</h2>
+  <ol>
+    <li>Preheat the oven to 350°F (175°C).</li>
+    <li>Mix dry ingredients together.</li>
+    <li>Add wet ingredients and stir.</li>
+    <li>Pour batter into a pan and bake for 30 minutes.</li>
+  </ol>
+</body>
+</html>","A webpage showing a heading ""Grocery List"" followed by a bulleted list of items (Milk, Bread, Eggs, Apples). Below that, a heading ""How to Bake a Cake"" with a numbered list of four steps.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Lists Example</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 20px;}
+    h2 {color: #333;}
+    ul, ol {margin-left: 20px;}
+  </style>
+</head>
+<body>
+  <h2>Grocery List</h2>
+  <ul>
+    <li>Milk</li>
+    <li>Bread</li>
+    <li>Eggs</li>
+    <li>Apples</li>
+  </ul>
+
+  <h2>How to Bake a Cake</h2>
+  <ol>
+    <li>Preheat the oven to 350°F (175°C).</li>
+    <li>Mix dry ingredients together.</li>
+    <li>Add wet ingredients and stir.</li>
+    <li>Pour batter into a pan and bake for 30 minutes.</li>
+  </ol>
+</body>
+</html>","The `<ul>` element creates a bulleted list, while `<ol>` generates a numbered list. Each item is wrapped in `<li>`. Simple CSS adds basic spacing and typography.","Lists can be nested inside one another to create sub‑lists, and you can customize bullet styles or numbers using CSS `list-style-type`."
+"HTML Basics","Links (anchor tag, target attribute)","Links are created using the <a> (anchor) tag, which defines a hyperlink to another resource. The href attribute specifies the destination URL, while the target attribute determines where the linked document will open (e.g., the same tab, a new tab, or a specific frame).","Write HTML that displays a link labeled ""Visit Example"" which opens https://www.example.com in a new browser tab when clicked.","<!DOCTYPE html>
+<html>
+<head>
+  <title>Link Example</title>
+</head>
+<body>
+  <!-- Insert your anchor tag here -->
+</body>
+</html>","A clickable text ""Visit Example"" appears on the page; clicking it opens https://www.example.com in a new browser tab.","<!DOCTYPE html>
+<html>
+<head>
+  <title>Link Example</title>
+</head>
+<body>
+  <a href=""https://www.example.com"" target=""_blank"" rel=""noopener noreferrer"">Visit Example</a>
+</body>
+</html>","The href attribute points to the destination URL. target=""_blank"" tells the browser to open the link in a new tab, and rel=""noopener noreferrer"" adds security by preventing the new page from accessing the original page's window object.","When using target=""_blank"", always include rel=""noopener noreferrer"" to protect against reverse tabnabbing attacks."
+"HTML Basics","Images and Image Attributes","The `<img>` element is used to embed images in an HTML page. Key attributes such as `src`, `alt`, `width`, `height`, and `title` control the image source, accessibility text, dimensions, and hover information. Proper use of these attributes improves page load performance and accessibility.","Write the HTML to display an image located at ""images/sunrise.jpg"" with an alt text of ""Sunrise over mountains"", a width of 300 pixels, and a tooltip that says ""Morning view"".","<!-- Incomplete example -->
+<img src="""" alt="""" width="""" title="""">","The browser shows the sunrise picture at a width of 300 px. If the image cannot load, the text ""Sunrise over mountains"" appears, and hovering over the image displays the tooltip ""Morning view"".","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Image Example</title>
+</head>
+<body>
+  <img src=""images/sunrise.jpg"" alt=""Sunrise over mountains"" width=""300"" title=""Morning view"">
+</body>
+</html>","The `src` attribute points to the image file, `alt` provides descriptive text for accessibility, `width` sets the display width (height scales automatically), and `title` creates a hover tooltip.","Always include a meaningful `alt` attribute; it is essential for screen readers and when the image fails to load. Use relative URLs for images within your project and consider adding `height` or CSS for responsive designs."
+"HTML Basics","Tables (rows, columns, headers)","HTML tables organize data in rows and columns, using <table>, <tr>, <th>, and <td> elements. Table headers (<th>) define column titles and can be grouped in a <thead> for better semantics and styling.","Create a table with three columns labeled ""Name"", ""Age"", and ""City"", and add two rows of data. Apply a thin border to the table and alternate row background colors.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    table { border-collapse: collapse; width: 60%; }
+    th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+    tbody tr:nth-child(even) { background-color: #f2f2f2; }
+  </style>
+</head>
+<body>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>City</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Alice</td>
+        <td>28</td>
+        <td>New York</td>
+      </tr>
+      <tr>
+        <td>Bob</td>
+        <td>34</td>
+        <td>Chicago</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>","A neatly formatted table with three column headers (Name, Age, City). Two rows of data appear beneath the headers, each cell bordered, and the second row has a light gray background.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    table { border-collapse: collapse; width: 60%; }
+    th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+    tbody tr:nth-child(even) { background-color: #f2f2f2; }
+  </style>
+</head>
+<body>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>City</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Alice</td>
+        <td>28</td>
+        <td>New York</td>
+      </tr>
+      <tr>
+        <td>Bob</td>
+        <td>34</td>
+        <td>Chicago</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>","The <thead> section holds the header row with <th> cells, while <tbody> contains data rows with <td>. CSS adds borders, collapses them for a clean look, and uses :nth-child(even) to color alternate rows.","Always use <th> for header cells; they are bold and centered by default and improve accessibility when paired with <thead>."
+"HTML Basics","Forms and Input Types","Forms allow users to submit data to a server, and HTML5 provides many specialized input types that improve usability and validation. By using the appropriate input type (e.g., email, date, password), browsers can offer built‑in keyboards, validation, and UI widgets. Styling forms with CSS makes them more accessible and visually appealing.","Create a simple contact form that includes fields for Name, Email, Password, Birthdate, and a Submit button, using the correct HTML5 input types and basic CSS styling.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Contact Form</title>
+  <!-- CSS will go here -->
+</head>
+<body>
+  <form>
+    <!-- form fields -->
+  </form>
+</body>
+</html>","A centered form with labeled fields: a text box for Name, an email field that validates email format, a password field that masks input, a date picker for Birthdate, and a styled Submit button.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Contact Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    form {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #218838; }
+  </style>
+</head>
+<body>
+  <form action=""#"" method=""post"">
+    <label for=""name"">Name</label>
+    <input type=""text"" id=""name"" name=""name"" placeholder=""Your full name"" required>
+
+    <label for=""email"">Email</label>
+    <input type=""email"" id=""email"" name=""email"" placeholder=""you@example.com"" required>
+
+    <label for=""password"">Password</label>
+    <input type=""password"" id=""password"" name=""password"" required>
+
+    <label for=""birthdate"">Birthdate</label>
+    <input type=""date"" id=""birthdate"" name=""birthdate"" required>
+
+    <button type=""submit"">Submit</button>
+  </form>
+</body>
+</html>","The form uses HTML5 input types (text, email, password, date) to trigger native validation and UI controls. CSS centers the form, adds padding, and styles inputs and the button for a clean appearance. Required attributes ensure fields cannot be left empty.","Always pair each input with a <label> and use the 'for' attribute to improve accessibility; browsers will focus the associated input when the label is clicked."
+"HTML Basics","Semantic Elements (header, nav, section, article, footer)","Semantic elements give meaning to the structure of a web page, helping both developers and browsers understand the role of each part. Elements like <header>, <nav>, <section>, <article>, and <footer> replace generic <div> tags for clearer, more accessible markup.","Create a simple webpage layout using semantic elements that includes a header with a site title, a navigation bar with three links, a main content area with two sections (one containing an article), and a footer with copyright text.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Semantic Layout Example</title>
+  <link rel=""stylesheet"" href=""styles.css"" />
+</head>
+<body>
+  <header>
+    <h1>My Awesome Site</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href=""#"">Home</a></li>
+      <li><a href=""#"">About</a></li>
+      <li><a href=""#"">Contact</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section>
+      <h2>Welcome</h2>
+      <p>This is the introductory section of the page.</p>
+    </section>
+    <section>
+      <article>
+        <h2>Latest News</h2>
+        <p>Here is an article about the latest updates.</p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 My Awesome Site</p>
+  </footer>
+</body>
+</html>","A page showing a top header with the text ""My Awesome Site"", a horizontal navigation bar with links ""Home"", ""About"", ""Contact"", a main area with two sections (one with a welcome paragraph and another containing an article titled ""Latest News""), and a bottom footer displaying the copyright notice.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Semantic Layout Example</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin:0;}
+    header, footer {background:#333; color:#fff; text-align:center; padding:1rem;}
+    nav ul {list-style:none; display:flex; justify-content:center; background:#444; margin:0; padding:0;}
+    nav li {margin:0 1rem;}
+    nav a {color:#fff; text-decoration:none;}
+    main {padding:1rem;}
+    section {margin-bottom:1.5rem;}
+    article {background:#f9f9f9; padding:1rem; border:1px solid #ddd;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Awesome Site</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href=""#"">Home</a></li>
+      <li><a href=""#"">About</a></li>
+      <li><a href=""#"">Contact</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section>
+      <h2>Welcome</h2>
+      <p>This is the introductory section of the page.</p>
+    </section>
+    <section>
+      <article>
+        <h2>Latest News</h2>
+        <p>Here is an article about the latest updates.</p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 My Awesome Site</p>
+  </footer>
+</body>
+</html>","The solution uses <header>, <nav>, <section>, <article>, and <footer> to give each part of the page a clear purpose. CSS styles are added inline for quick visual distinction, but the HTML structure remains semantic and accessible.","Semantic elements improve SEO and accessibility; screen readers can navigate directly to <nav> or <main> sections, and search engines better understand the hierarchy of your content."
+"HTML Basics","HTML Entities & Symbols","HTML entities allow you to display characters that would otherwise be interpreted as HTML markup or are not available on a keyboard. They are written using an ampersand, a name or number, and a semicolon. Common symbols like <, >, &, ©, and non‑breaking spaces are represented with entities.","How can you display the less‑than sign (<) and an ampersand (&) in a paragraph without them being treated as HTML tags or special characters?","<!DOCTYPE html>
+<html>
+<head>
+  <title>HTML Entities Demo</title>
+</head>
+<body>
+  <p>Use &lt; to show a less‑than sign and &amp; to show an ampersand.</p>
+</body>
+</html>","Use < to show a less‑than sign and & to show an ampersand.","<!DOCTYPE html>
+<html>
+<head>
+  <meta charset=""UTF-8"">
+  <title>HTML Entities Demo</title>
+</head>
+<body>
+  <p>Use &lt; to show a less‑than sign and &amp; to show an ampersand.</p>
+  <p>Other useful symbols: &copy; 2025, &euro; 10, and a non‑breaking space&nbsp;here.</p>
+</body>
+</html>","The ampersand starts an entity, followed by the entity name (e.g., lt for <, amp for &) and a semicolon. Browsers render the corresponding character while keeping the markup valid.","Always end an entity with a semicolon; omitting it can cause unexpected rendering or break accessibility tools."
+"HTML Basics","Multimedia (audio, video, iframe)","The Multimedia subtopic covers how to embed audio, video, and external web pages using the <audio>, <video>, and <iframe> elements. These tags let you integrate rich media directly into your HTML documents with optional controls and fallback content.","Create a simple webpage that plays an MP3 file with controls, shows an MP4 video that autoplays muted, and embeds a YouTube video using an iframe that maintains a 16:9 aspect ratio.","<!-- Your HTML goes here -->","A page displaying an audio player with play/pause controls, a video player that starts automatically without sound, and a responsive YouTube video embedded below the other media.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>Multimedia Demo</title>
+  <style>
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      padding-top: 56.25%; /* 16:9 aspect ratio */
+    }
+    .video-wrapper iframe,
+    .video-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h2>Audio Example</h2>
+  <audio controls>
+    <source src=""audio/sample.mp3"" type=""audio/mpeg"">
+    Your browser does not support the audio element.
+  </audio>
+
+  <h2>Video Example (Autoplay, Muted)</h2>
+  <video src=""video/sample.mp4"" autoplay muted controls width=""640""></video>
+
+  <h2>YouTube Embed (Responsive)</h2>
+  <div class=""video-wrapper"">
+    <iframe src=""https://www.youtube.com/embed/dQw4w9WgXcQ"" title=""YouTube video player"" frameborder=""0"" allow=""accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"" allowfullscreen></iframe>
+  </div>
+</body>
+</html>","The <audio> tag includes controls for user interaction, while the <video> tag uses autoplay and muted attributes to start playback silently. The iframe is wrapped in a responsive container that preserves a 16:9 ratio using padding-top technique.","Always provide fallback text inside <audio> and <video> tags for browsers that do not support these elements, and consider adding the ""playsinline"" attribute on mobile devices to prevent full‑screen takeover."
+"HTML Basics","HTML Attributes (id, class, title, alt)","HTML attributes add extra information to elements. The `id` attribute uniquely identifies an element, `class` groups elements for styling, `title` provides tooltip text, and `alt` supplies alternative text for images.","Create a paragraph that has an id of ""intro"", a class of ""highlight"", and a title of ""Intro Paragraph"". Also add an image with a src of ""logo.png"" and an alt text of ""Company Logo"".","<!DOCTYPE html>
+<html>
+<head>
+  <title>Attribute Example</title>
+</head>
+<body>
+  <!-- Your code goes here -->
+</body>
+</html>","The page shows a paragraph of text (styled via the class) with a tooltip that appears on hover, and the image displays; if the image fails to load, the alt text ""Company Logo"" is shown.","<!DOCTYPE html>
+<html>
+<head>
+  <title>Attribute Example</title>
+  <style>
+    .highlight { color: #2a9d8f; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <p id=""intro"" class=""highlight"" title=""Intro Paragraph"">
+    Welcome to our website! This paragraph is identified by an id, grouped by a class, and shows a tooltip on hover.
+  </p>
+  <img src=""logo.png"" alt=""Company Logo"" />
+</body>
+</html>","The `<p>` element uses `id=""intro""` for unique identification, `class=""highlight""` to apply CSS styling, and `title=""Intro Paragraph""` to show a tooltip. The `<img>` element includes `alt=""Company Logo""` for accessibility and fallback text.","An element should have only one `id` value, but can have multiple classes separated by spaces (e.g., class=""class1 class2""). The `title` attribute is optional but helpful for usability, while `alt` is required for meaningful images."
+"CSS Basics","Introduction to CSS","CSS (Cascading Style Sheets) adds visual styling to HTML documents. This subtopic introduces the basic syntax, selectors, and how to attach an external stylesheet to a page.","How can you change the color of all paragraph text to blue and center‑align headings using an external CSS file?","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+    <meta charset=""UTF-8"">
+    <title>Intro to CSS</title>
+    <link rel=""stylesheet"" href=""styles.css"">
+</head>
+<body>
+    <h1>Welcome</h1>
+    <p>This is a paragraph.</p>
+    <p>Another paragraph.</p>
+</body>
+</html>","The heading ""Welcome"" is centered on the page, and both paragraphs are displayed in blue text.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+    <meta charset=""UTF-8"">
+    <title>Intro to CSS</title>
+    <link rel=""stylesheet"" href=""styles.css"">
+</head>
+<body>
+    <h1>Welcome</h1>
+    <p>This is a paragraph.</p>
+    <p>Another paragraph.</p>
+</body>
+</html>
+
+/* styles.css */
+
+h1 {
+    text-align: center;   /* center‑align the heading */
+}
+
+p {
+    color: blue;          /* make paragraph text blue */
+}","The <link> element loads the external stylesheet. In the CSS file, the h1 selector centers the heading, while the p selector changes all paragraph text to blue.","CSS rules cascade: if multiple rules target the same element, the one defined later (or with higher specificity) takes precedence."
+"CSS Basics","Inline, Internal, External CSS","CSS can be applied to HTML in three different ways: inline, internal, and external. Each method has its own scope and use‑case, allowing you to choose the most appropriate approach for a project.","How would you change the text color of a paragraph using inline, internal, and external CSS methods respectively?","<!DOCTYPE html>\n<html lang=\""en\"">\n<head>\n    <title>CSS Demo</title>\n    <!-- internal CSS will go here -->\n    <!-- external CSS link will go here -->\n</head>\n<body>\n    <!-- heading (internal) -->\n    <h1>Heading</h1>\n    <!-- paragraph (inline) -->\n    <p>Paragraph</p>\n    <!-- div (external) -->\n    <div class=\""external\"">External styled div</div>\n</body>\n</html>","The heading appears in green (styled by internal CSS), the paragraph text appears in blue (styled by inline CSS), and the div text appears in red and bold (styled by external CSS).","<!DOCTYPE html>\n<html lang=\""en\"">\n<head>\n    <meta charset=\""UTF-8\"">\n    <title>Inline, Internal, External CSS Demo</title>\n    <!-- Internal CSS -->\n    <style>\n        h1 { color: green; }\n    </style>\n    <!-- External CSS -->\n    <link rel=\""stylesheet\"" href=\""styles.css\"">\n</head>\n<body>\n    <h1>Heading styled with internal CSS</h1>\n    <p style=\""color: blue;\"">Paragraph styled with inline CSS</p>\n    <div class=\""external\"">Div styled with external CSS</div>\n</body>\n</html>\n\n/* styles.css */\n.external {\n    color: red;\n    font-weight: bold;\n}","The <style> block in the head applies green color to the <h1> (internal CSS). The <p> uses a style attribute to set blue color (inline CSS). The external stylesheet ""styles.css"" defines the .external class, giving the div red, bold text.","Use inline CSS for quick, one‑off tweaks, internal CSS for page‑specific styles, and external CSS for reusable styles across multiple pages."
+"CSS Basics","Selectors (element, class, id, universal, group)","CSS selectors determine which HTML elements a set of style rules applies to. They can target elements by tag name, class, ID, the universal selector, or groups of selectors.","Create a simple page that uses an element selector for <h1>, a class selector for paragraphs, an ID selector for a special div, the universal selector to set a base font, and a group selector to style both <ul> and <ol> lists.","<!DOCTYPE html>
+<html>
+<head>
+  <title>Selector Demo</title>
+</head>
+<body>
+  <h1>Welcome</h1>
+  <p class=""text"">This is a paragraph.</p>
+  <div id=""highlight"">Important content here.</div>
+  <ul>
+    <li>Item A</li>
+    <li>Item B</li>
+  </ul>
+  <ol>
+    <li>First</li>
+    <li>Second</li>
+  </ol>
+</body>
+</html>","A page with a large blue heading, a paragraph in green, a red box with white text for the highlighted div, and both unordered and ordered lists displayed with a light gray background and a left padding.","<!DOCTYPE html>
+<html>
+<head>
+  <title>Selector Demo</title>
+  <style>
+    /* Universal selector */
+    * {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    /* Element selector */
+    h1 {
+      color: #0066cc;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    /* Class selector */
+    .text {
+      color: #228822;
+      margin-bottom: 1rem;
+    }
+    /* ID selector */
+    #highlight {
+      background-color: #cc0000;
+      color: #ffffff;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    /* Group selector */
+    ul, ol {
+      background-color: #f0f0f0;
+      padding-left: 2rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome</h1>
+  <p class=""text"">This is a paragraph.</p>
+  <div id=""highlight"">Important content here.</div>
+  <ul>
+    <li>Item A</li>
+    <li>Item B</li>
+  </ul>
+  <ol>
+    <li>First</li>
+    <li>Second</li>
+  </ol>
+</body>
+</html>","The universal selector (*) sets a base font for all elements. Specific selectors (h1, .text, #highlight) style the heading, paragraph, and highlighted div respectively. The group selector (ul, ol) applies the same list styling to both unordered and ordered lists.","When combining selectors, the more specific selector (ID) overrides less specific ones (class or element) if they conflict."
+"CSS Basics","Colors (hex, rgb, hsl)","Colors in CSS can be defined using hexadecimal, RGB, or HSL notation. Each format offers a different way to specify hue, saturation, lightness, and opacity, allowing precise control over the appearance of elements.","Create three squares side‑by‑side: one using a hex color, one using an rgb color, and one using an hsl color, each with a size of 100 px.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* Add your CSS here */
+  </style>
+</head>
+<body>
+  <div class=""hex""></div>
+  <div class=""rgb""></div>
+  <div class=""hsl""></div>
+</body>
+</html>","Three equal 100 px squares displayed horizontally: the first filled with a hex‑defined color (e.g., #4CAF50), the second with an rgb‑defined color (e.g., rgb(255, 99, 71)), and the third with an hsl‑defined color (e.g., hsl(200, 70%, 50%)).","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      display: flex;                /* arrange squares side‑by‑side */
+      gap: 10px;                    /* spacing between squares */
+      padding: 20px;
+    }
+    .hex, .rgb, .hsl {
+      width: 100px;
+      height: 100px;
+    }
+    .hex { background-color: #4CAF50; }               /* hex */
+    .rgb { background-color: rgb(255, 99, 71); }       /* rgb */
+    .hsl { background-color: hsl(200, 70%, 50%); }    /* hsl */
+  </style>
+</head>
+<body>
+  <div class=""hex""></div>
+  <div class=""rgb""></div>
+  <div class=""hsl""></div>
+</body>
+</html>","The CSS sets each div to 100 px square and assigns a background color using the three different notations. Flexbox on the body lines them up horizontally.","Hex values are base‑16 (0‑9, A‑F), rgb accepts numeric red‑green‑blue values (0‑255), and hsl defines hue (0‑360°), saturation, and lightness percentages, which can be easier for creating harmonious palettes."
+"CSS Basics","Backgrounds (color, image, repeat, position)","Background properties let you set solid colors, images, and control how those images repeat and where they are placed within an element. Using `background-color`, `background-image`, `background-repeat`, and `background-position` you can create rich visual designs.","Create a 300 px square `<div>` that has a light gray background color, displays a background image centered without repeating, and shows the image at its original size.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .box {
+      width: 300px;
+      height: 300px;
+      /* background properties go here */
+    }
+  </style>
+</head>
+<body>
+  <div class=""box""></div>
+</body>
+</html>","A 300 px by 300 px square with a light gray background; the specified image appears centered inside the square at its natural dimensions, with no tiling.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .box {
+      width: 300px;
+      height: 300px;
+      background-color: #f0f0f0;               /* light gray */
+      background-image: url('https://via.placeholder.com/150');
+      background-repeat: no-repeat;            /* do not tile */
+      background-position: center center;      /* center horizontally and vertically */
+    }
+  </style>
+</head>
+<body>
+  <div class=""box""></div>
+</body>
+</html>","The `.box` class sets a fixed size, a fallback background color, and a background image. `background-repeat: no-repeat` stops tiling, while `background-position: center center` places the image in the middle of the div.","If the image is larger than the element, it will be clipped; use `background-size: contain` or `cover` to scale it as needed."
+"CSS Basics","Fonts and Text Styling","Fonts and text styling let you control the typeface, size, weight, spacing, and alignment of text on a web page. By using CSS properties like font-family, font-size, font-weight, line-height, and text-align, you can create readable and visually appealing typography.","How can you style a paragraph so that it uses the 'Roboto' font, is 18px tall, bold, centered, and has a line height of 1.6?","<!DOCTYPE html>
+<html>
+<head>
+  <title>Fonts and Text Styling Example</title>
+</head>
+<body>
+  <p class=""styled-text"">The quick brown fox jumps over the lazy dog.</p>
+</body>
+</html>","A centered paragraph reading ""The quick brown fox jumps over the lazy dog."" displayed in the Roboto font, 18px size, bold weight, with comfortable line spacing.","<!DOCTYPE html>
+<html>
+<head>
+  <title>Fonts and Text Styling Example</title>
+  <link href=""https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"" rel=""stylesheet"">
+  <style>
+    .styled-text {
+      font-family: 'Roboto', sans-serif; /* use Roboto */
+      font-size: 18px;               /* size */
+      font-weight: 700;              /* bold */
+      line-height: 1.6;              /* line spacing */
+      text-align: center;            /* center alignment */
+      color: #333;                   /* optional dark text color */
+    }
+  </style>
+</head>
+<body>
+  <p class=""styled-text"">The quick brown fox jumps over the lazy dog.</p>
+</body>
+</html>","The solution imports the Roboto font from Google Fonts, then applies it to the paragraph via the .styled-text class. Font-size, weight, line-height, and text-align are set to meet the requirements.","Always load external fonts (e.g., from Google Fonts) before using them, and provide a generic fallback family like sans-serif in case the font fails to load."
+"CSS Basics","Box Model (margin, border, padding, content)","The CSS box model describes how the size of an element is calculated from its content, padding, border, and margin. Understanding each part lets you control spacing and layout precisely.","Create a red box that has 20 px padding, a 5 px solid black border, and a 30 px margin around it.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .box {
+      /* Add your CSS here */
+    }
+  </style>
+</head>
+<body>
+  <div class=""box"">Box Model Example</div>
+</body>
+</html>","A red rectangle containing the text “Box Model Example”. The rectangle has 20 px space between the text and the border, a 5 px black border, and 30 px empty space (margin) separating it from the page edges.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .box {
+      background-color: red;
+      color: white;
+      padding: 20px;          /* space inside the border */
+      border: 5px solid black; /* border thickness and style */
+      margin: 30px;           /* space outside the border */
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class=""box"">Box Model Example</div>
+</body>
+</html>","The CSS sets a red background for the content area, adds 20 px of padding inside the border, draws a 5 px solid black border, and creates 30 px of margin outside the border. This demonstrates each layer of the box model.","Margin collapses with adjacent vertical margins, but padding and border never collapse; they always add to the element’s total width and height."
+"CSS Basics","Display and Visibility","The CSS properties `display` and `visibility` control how elements are rendered on the page. `display:none` removes an element from the document flow, while `visibility:hidden` hides it but still occupies space. Understanding these differences helps you manage layout and conditional UI states.","How would you hide a paragraph so that it still takes up space, and hide another paragraph so that it disappears completely from the layout?","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .hidden-space { visibility: hidden; }
+    .removed { display: none; }
+    .box { width: 200px; height: 50px; background: #8bc34a; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class=""box hidden-space"">I am hidden but keep my space</div>
+  <div class=""box removed"">I am removed from the layout</div>
+  <div class=""box"">I am visible</div>
+</body>
+</html>","Three green boxes appear stacked vertically. The first box is invisible but still leaves a blank space where it would be. The second box is completely absent, so there is no blank space for it. The third box is fully visible.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .hidden-space {
+      visibility: hidden; /* hides content but preserves layout space */
+    }
+    .removed {
+      display: none; /* removes element from the document flow */
+    }
+    .box {
+      width: 200px;
+      height: 50px;
+      background: #8bc34a;
+      margin: 10px 0;
+      line-height: 50px;
+      text-align: center;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class=""box hidden-space"">Hidden but space kept</div>
+  <div class=""box removed"">Removed from layout</div>
+  <div class=""box"">Visible box</div>
+</body>
+</html>","The `.hidden-space` class uses `visibility: hidden` to make the element invisible while still occupying its original space. The `.removed` class applies `display: none`, which eliminates the element from the flow, so no space remains.","`visibility:hidden` retains the element's dimensions and affects layout, whereas `display:none` collapses the element completely, also affecting any descendant elements."
+"CSS Basics","Positioning (static, relative, absolute, fixed, sticky)","Positioning controls how an element is placed in the document flow and relative to other elements. CSS provides five positioning schemes—static, relative, absolute, fixed, and sticky—each with distinct behavior.","Create a simple page that shows five colored boxes, each using a different positioning type (static, relative, absolute, fixed, sticky) so the differences are visible when scrolling.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .container { height: 2000px; padding: 20px; }
+    .box { width: 150px; height: 100px; margin-bottom: 20px; line-height: 100px; text-align: center; color: white; }
+    .static  { background: teal; }
+    .relative{ background: orange; position: relative; top: 30px; left: 30px; }
+    .absolute{ background: purple; position: absolute; top: 150px; left: 200px; }
+    .fixed   { background: green; position: fixed; top: 10px; right: 10px; }
+    .sticky  { background: crimson; position: sticky; top: 0; }
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""box static"">Static</div>
+    <div class=""box relative"">Relative</div>
+    <div class=""box absolute"">Absolute</div>
+    <div class=""box sticky"">Sticky</div>
+    <p>Scroll down to see the sticky box stick to the top and the fixed box stay in the corner.</p>
+  </div>
+</body>
+</html>","Five colored rectangles appear: a teal box in normal flow (static), an orange box shifted down/right (relative), a purple box positioned at a fixed spot on the page (absolute), a green box that stays in the top‑right corner while scrolling (fixed), and a crimson box that sticks to the top of the viewport when you scroll past it (sticky).","<!DOCTYPE html>
+<html>
+<head>
+  <meta charset=""UTF-8"">
+  <title>Positioning Demo</title>
+  <style>
+    body { margin:0; font-family:sans-serif; }
+    .container { height:2000px; padding:20px; }
+    .box { width:150px; height:100px; margin-bottom:20px; line-height:100px; text-align:center; color:#fff; }
+    .static  { background:#008080; }
+    .relative{ background:#ff8800; position:relative; top:30px; left:30px; }
+    .absolute{ background:#800080; position:absolute; top:150px; left:200px; }
+    .fixed   { background:#006400; position:fixed; top:10px; right:10px; }
+    .sticky  { background:#dc143c; position:sticky; top:0; }
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""box static"">Static</div>
+    <div class=""box relative"">Relative</div>
+    <div class=""box absolute"">Absolute</div>
+    <div class=""box sticky"">Sticky</div>
+    <p>Scroll down to see the sticky box stick to the top and the fixed box stay in the corner.</p>
+  </div>
+</body>
+</html>","Each box is given a class that sets its position property. Static is the default flow, relative shifts the element without affecting others, absolute removes it from flow and places it at specific coordinates, fixed pins it to the viewport, and sticky behaves like static until the scroll reaches its top offset, then it becomes fixed.","If you omit the 'position' property, the element defaults to static, which cannot be offset with top/right/bottom/left. Only relative, absolute, fixed, and sticky respond to those offset properties."
+"CSS Basics","Overflow (visible, hidden, scroll, auto)","The CSS overflow property controls how content that exceeds an element's box is handled. It can be set to visible, hidden, scroll, or auto, each providing a different way to display or clip overflowing content.","How does the appearance of a box change when its overflow property is switched from 'visible' to 'hidden'?","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .container {
+      width: 200px;
+      height: 100px;
+      border: 2px solid #333;
+      overflow: visible; /* change this to hidden, scroll, or auto */
+    }
+    .content {
+      width: 300px;
+      height: 150px;
+      background: linear-gradient(45deg, #ff9, #f90);
+    }
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""content""></div>
+  </div>
+</body>
+</html>","A 200 × 100 px bordered box containing a larger colored rectangle. With overflow: visible the extra part of the rectangle spills outside the border; with overflow: hidden the excess is clipped; with overflow: scroll a scrollbar appears; with overflow: auto a scrollbar appears only if needed.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .container {
+      width: 200px;
+      height: 100px;
+      border: 2px solid #333;
+      overflow: hidden; /* set to hidden to clip overflow */
+    }
+    .content {
+      width: 300px;
+      height: 150px;
+      background: linear-gradient(45deg, #ff9, #f90);
+    }
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""content""></div>
+  </div>
+</body>
+</html>","The .container is limited to 200 × 100 px. Setting overflow: hidden tells the browser to cut off any part of .content that extends beyond those dimensions, preventing it from spilling out.","Use overflow: auto when you want scrollbars only when the content actually exceeds the container size; overflow: scroll always shows scrollbars, even if they aren't needed."
+"CSS Basics","Z-Index","The z-index property controls the stacking order of positioned elements that overlap each other. Elements with a higher z-index appear on top of those with lower values, but it only works on elements with a position other than static.","Create three overlapping squares (red, green, blue) where the blue square appears on top, the red square in the middle, and the green square at the bottom using z-index.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Z-Index Example</title>
+  <style>
+    .box { width: 150px; height: 150px; position: absolute; }
+    .green { background: green; top: 30px; left: 30px; z-index: 1; }
+    .red   { background: red;   top: 60px; left: 60px; z-index: 2; }
+    .blue  { background: blue;  top: 90px; left: 90px; z-index: 3; }
+  </style>
+</head>
+<body>
+  <div class=""box green""></div>
+  <div class=""box red""></div>
+  <div class=""box blue""></div>
+</body>
+</html>","Three partially overlapping squares: the green square at the back, the red square in the middle, and the blue square on top, each offset so you can see the stacking order.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Z-Index Solution</title>
+  <style>
+    .box {
+      width: 150px;
+      height: 150px;
+      position: absolute; /* needed for z-index */
+    }
+    .green { background: green; top: 30px; left: 30px; z-index: 1; }
+    .red   { background: red;   top: 60px; left: 60px; z-index: 2; }
+    .blue  { background: blue;  top: 90px; left: 90px; z-index: 3; }
+  </style>
+</head>
+<body>
+  <div class=""box green""></div>
+  <div class=""box red""></div>
+  <div class=""box blue""></div>
+</body>
+</html>","Each square is positioned absolutely, allowing the z-index property to take effect. Higher z-index values bring the element forward in the stacking context, so blue (z-index:3) sits on top of red (2), which sits above green (1).","z-index only works on elements with a positioning context (position: relative, absolute, fixed, or sticky). Without a positioned ancestor, the property has no effect."
+"CSS Layouts","Flexbox Basics","Flexbox is a one‑dimensional layout model that makes it easy to align and distribute space among items in a container, even when their size is unknown. By setting a parent element to `display: flex`, its direct children become flex items that can be arranged in rows or columns. Basic properties like `justify-content` and `align-items` control horizontal and vertical alignment.","Create a horizontal navigation bar with three links (Home, About, Contact) that are evenly spaced across the full width of the page using Flexbox.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Flexbox Nav</title>
+  <style>
+    /* Your CSS will go here */
+  </style>
+</head>
+<body>
+  <nav class=""navbar"">
+    <a href=""#"">Home</a>
+    <a href=""#"">About</a>
+    <a href=""#"">Contact</a>
+  </nav>
+</body>
+</html>","A full‑width horizontal bar at the top of the page with the three links spaced evenly from left to right, each centered vertically within the bar.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Flexbox Nav</title>
+  <style>
+    .navbar {
+      display: flex;                 /* enable Flexbox */
+      justify-content: space-between; /* distribute items evenly */
+      align-items: center;           /* vertical centering */
+      background-color: #2c3e50;
+      padding: 1rem;
+    }
+    .navbar a {
+      color: #ecf0f1;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <nav class=""navbar"">
+    <a href=""#"">Home</a>
+    <a href=""#"">About</a>
+    <a href=""#"">Contact</a>
+  </nav>
+</body>
+</html>","The `.navbar` container is set to `display: flex`, turning its child links into flex items. `justify-content: space-between` pushes the first and last items to the edges and evenly distributes the middle one, while `align-items: center` vertically centers the links within the bar.","Flexbox works only on the direct children of a flex container; nested elements need their own `display: flex` if you want to apply Flexbox rules to them as well."
+"CSS Layouts","Flexbox Alignment and Justify Content","Flexbox provides powerful alignment controls for both the main and cross axes. Using `justify-content` you can distribute space along the main axis, while `align-items` and `align-self` handle cross‑axis alignment.","How would you create a flex container where the items are centered vertically and spaced evenly with space‑between horizontally?","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Flexbox Alignment Demo</title>
+  <style>
+    .nav {
+      display: flex;
+      justify-content: space-between; /* main‑axis distribution */
+      align-items: center;           /* cross‑axis centering */
+      background: #2c3e50;
+      padding: 1rem;
+      color: white;
+    }
+    .nav a {
+      text-decoration: none;
+      color: inherit;
+      padding: 0.5rem 1rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class=""nav"">
+    <a href=""#"">Home</a>
+    <a href=""#"">About</a>
+    <a href=""#"">Services</a>
+    <a href=""#"">Contact</a>
+  </nav>
+</body>
+</html>","A horizontal navigation bar with a dark background. The four links are spread across the full width: the first link is at the far left, the last at the far right, and the middle links are evenly spaced between them. All links are vertically centered within the bar.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Flexbox Alignment Solution</title>
+  <style>
+    .flex-container {
+      display: flex;
+      justify-content: space-between; /* distributes free space between items */
+      align-items: center;           /* centers items on the cross‑axis (vertical) */
+      height: 80px;
+      background: #4a90e2;
+      padding: 0 20px;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    .flex-container div {
+      background: rgba(255,255,255,0.2);
+      padding: 10px 20px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class=""flex-container"">
+    <div>Logo</div>
+    <div>Menu</div>
+    <div>Profile</div>
+    <div>Logout</div>
+  </div>
+</body>
+</html>","The container is set to `display: flex`. `justify-content: space-between` pushes the first and last items to the edges while evenly spacing the inner items. `align-items: center` vertically centers all items within the container's height.","Remember that `justify-content` works on the main axis (horizontal by default), and `align-items` works on the cross axis. Changing `flex-direction` to `column` swaps their roles."
+"CSS Layouts","CSS Grid Basics","CSS Grid Basics introduces the grid container, tracks, and item placement. It lets you define rows and columns and automatically positions child elements.","Create a simple 2‑by‑2 grid where each cell contains a numbered box (1, 2, 3, 4).","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* Add your grid CSS here */
+  </style>
+</head>
+<body>
+  <div class=""grid-container"">
+    <div class=""box"">1</div>
+    <div class=""box"">2</div>
+    <div class=""box"">3</div>
+    <div class=""box"">4</div>
+  </div>
+</body>
+</html>","A 2×2 grid of equal‑sized squares, each displaying the numbers 1, 2, 3, and 4 in order, with a small gap between the squares.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 200px;
+      margin: 20px auto;
+    }
+    .box {
+      background: #4CAF50;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 80px;
+    }
+  </style>
+</head>
+<body>
+  <div class=""grid-container"">
+    <div class=""box"">1</div>
+    <div class=""box"">2</div>
+    <div class=""box"">3</div>
+    <div class=""box"">4</div>
+  </div>
+</body>
+</html>","The container is set to `display: grid` with two equal columns using `repeat(2, 1fr)`. The `gap` creates space between cells, and each `.box` is styled to be centered within its grid area.","Use `fr` units to distribute available space proportionally; `repeat()` helps keep the syntax concise when creating multiple identical tracks."
+"CSS Layouts","Grid Template Areas","Grid Template Areas lets you name sections of a CSS Grid and place items by referencing those names, making complex layouts easier to read and maintain. You define the layout with the `grid-template-areas` property on the container and assign each child to an area with `grid-area`.","Build a page with a header spanning the full width, a left sidebar, a main content area, and a footer that also spans the full width using `grid-template-areas`.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Grid Template Areas Example</title>
+  <style>
+    /* your CSS will go here */
+  </style>
+</head>
+<body>
+  <div class=""grid-container"">
+    <header>Header</header>
+    <aside>Sidebar</aside>
+    <main>Main Content</main>
+    <footer>Footer</footer>
+  </div>
+</body>
+</html>","A page where the header appears at the top across the whole width, the sidebar on the left, the main content to the right of the sidebar, and the footer at the bottom spanning the full width.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Grid Template Areas Example</title>
+  <style>
+    .grid-container {
+      display: grid;
+      grid-template-columns: 200px 1fr; /* sidebar width + main area */
+      grid-template-rows: auto 1fr auto; /* header, content, footer */
+      grid-template-areas:
+        ""header header""
+        ""sidebar main""
+        ""footer footer"";
+      height: 100vh;
+      gap: 10px;
+    }
+    header { grid-area: header; background: #4CAF50; color: white; padding: 1rem; }
+    aside { grid-area: sidebar; background: #f4f4f4; padding: 1rem; }
+    main { grid-area: main; background: #fff; padding: 1rem; }
+    footer { grid-area: footer; background: #333; color: white; padding: 1rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class=""grid-container"">
+    <header>Header</header>
+    <aside>Sidebar</aside>
+    <main>Main Content</main>
+    <footer>Footer</footer>
+  </div>
+</body>
+</html>","The container defines a 2‑column, 3‑row grid and names each cell region with `grid-template-areas`. Each child element is assigned to its region via `grid-area`, so the layout is dictated by the named template rather than explicit row/column numbers.","When using `grid-template-areas`, keep the area names consistent and avoid spaces inside a name; you can use a dot (.) to represent an empty cell."
+"CSS Layouts","Responsive Layout with Media Queries","Media queries let you apply different CSS rules based on the viewport size, enabling layouts that adapt to phones, tablets, and desktops. By defining breakpoints, you can rearrange, resize, or hide elements to create a fluid, responsive design.","How can you make a three‑column layout collapse into a single column on screens narrower than 600 px using media queries?","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"" />
+  <title>Responsive Layout Demo</title>
+  <style>
+    /* base styles */
+    .container { display: flex; gap: 1rem; }
+    .box { flex: 1; padding: 1rem; background: #e0e0e0; }
+    
+    /* media query for narrow screens */
+    @media (max-width: 600px) {
+      .container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""box"">Column 1</div>
+    <div class=""box"">Column 2</div>
+    <div class=""box"">Column 3</div>
+  </div>
+</body>
+</html>","On a wide screen (≥ 600 px) the three gray boxes appear side‑by‑side in a row. When the viewport width drops below 600 px, the boxes stack vertically, one on top of the other.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"" />
+  <title>Responsive Layout with Media Queries</title>
+  <style>
+    /* Base layout – three columns */
+    .container {
+      display: flex;
+      gap: 1rem;
+    }
+    .box {
+      flex: 1;
+      padding: 1rem;
+      background: #f0f4c3;
+      border: 1px solid #cddc39;
+      text-align: center;
+    }
+
+    /* Breakpoint: switch to single‑column layout on small screens */
+    @media (max-width: 600px) {
+      .container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""box"">Header</div>
+    <div class=""box"">Main Content</div>
+    <div class=""box"">Sidebar</div>
+  </div>
+</body>
+</html>","The CSS uses a flex container for the three columns. A media query with `max-width: 600px` changes `flex-direction` to `column`, causing the items to stack vertically on narrow viewports.","Choose breakpoints based on your design’s content, not device names; testing on real devices ensures the layout behaves as expected."
+"CSS Layouts","Float and Clear","The float property allows an element to be taken out of the normal flow and positioned to the left or right, allowing surrounding content to wrap around it. The clear property is used to prevent elements from wrapping around floated elements, forcing them to start below the float. Together they enable simple column layouts without using flexbox or grid.","How can you create a two‑column layout where the left column floats left with a width of 30% and the right column appears beside it, but starts below the floated column on narrow screens?","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .container { width: 80%; margin: 0 auto; }
+    .left { float: left; width: 30%; background: #f0f0f0; padding: 10px; }
+    .right { /* your CSS here */ }
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""left"">Left column content</div>
+    <div class=""right"">Right column content</div>
+  </div>
+</body>
+</html>","A page where the left column (light gray background) occupies about 30% of the container width on the left, and the right column sits to its right taking the remaining space. When the viewport becomes narrow enough (e.g., <600px), the right column drops below the left column, each taking full width.","<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .container {
+      width: 80%;
+      margin: 0 auto;
+    }
+    .left {
+      float: left;
+      width: 30%;
+      background: #f0f0f0;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .right {
+      overflow: hidden; /* creates a new block formatting context */
+      margin-left: 30%; /* aligns with the floated column */
+      background: #e0e0ff;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    @media (max-width: 600px) {
+      .left, .right {
+        float: none;
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""left"">Left column content</div>
+    <div class=""right"">Right column content</div>
+  </div>
+</body>
+</html>","The left div is floated left with a fixed width. The right div uses overflow:hidden to clear the float without extra markup and margin-left to sit beside the floated element. A media query removes the float on small screens, making both divs full‑width.","Using `overflow: hidden` (or `display: flow-root`) on the clearing element is a modern alternative to adding an empty `<div style=""clear: both;""></div>`."
+"CSS Layouts","Multi-column Layouts","Multi-column layouts let you split content into several columns without using floats or flexbox. CSS provides the `column-count` and `column-gap` properties to control the number of columns and the spacing between them. The columns automatically balance the content for a newspaper‑like appearance.","Create a block of text that is displayed in three equally‑wide columns with a 20px gap between columns using only CSS.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Multi‑column Example</title>
+  <style>
+    .multi-column {
+      /* CSS will go here */
+    }
+  </style>
+</head>
+<body>
+  <div class=""multi-column"">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi.
+  </div>
+</body>
+</html>","The paragraph of text is split into three vertical columns of equal width, each separated by a 20 px gap. The content flows from the top of the left column to the bottom, then continues in the middle column, and finally in the right column.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Multi‑column Layout</title>
+  <style>
+    .multi-column {
+      column-count: 3;        /* number of columns */
+      column-gap: 20px;       /* space between columns */
+      column-rule: 1px solid #ccc; /* optional visual separator */
+      padding: 10px;
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class=""multi-column"">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat. Duis semper. Duis arcu massa, scelerisque vitae, consequat in, pretium a, enim. Pellentesque congue.
+  </div>
+</body>
+</html>","The `column-count` property defines how many columns the element should be divided into, while `column-gap` sets the spacing between them. Adding `column-rule` gives a subtle line that visually separates the columns.","All modern browsers support CSS multi‑column properties, but older versions of IE (pre‑10) require the `-ms-` prefix. For graceful degradation, you can provide a single‑column fallback by placing the same content without the column styles."
+"Advanced CSS","Pseudo-classes (:hover, :focus, :nth-child)","Pseudo-classes let you style elements based on their state or position in the DOM. Common ones like :hover, :focus, and :nth-child enable interactive and pattern‑based designs without JavaScript.","Create a navigation bar where each link changes color on hover, the focused link gets an underline, and every even list item has a different background color.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Pseudo‑class Demo</title>
+  <link rel=""stylesheet"" href=""styles.css"" />
+</head>
+<body>
+  <nav>
+    <ul class=""menu"">
+      <li><a href=""#"">Home</a></li>
+      <li><a href=""#"">About</a></li>
+      <li><a href=""#"">Services</a></li>
+      <li><a href=""#"">Contact</a></li>
+    </ul>
+  </nav>
+</body>
+</html>","A horizontal menu with four links. When the mouse hovers over a link, its text turns orange. The link that receives keyboard focus shows an underline. The 2nd and 4th list items have a light gray background, while the 1st and 3rd remain white.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Pseudo‑class Demo</title>
+  <style>
+    .menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 20px;
+    }
+    .menu li {
+      padding: 8px 12px;
+    }
+    .menu a {
+      text-decoration: none;
+      color: #333;
+      font-family: Arial, sans-serif;
+    }
+    /* Hover state */
+    .menu a:hover {
+      color: orange;
+    }
+    /* Focus state (keyboard navigation) */
+    .menu a:focus {
+      outline: none;
+      text-decoration: underline;
+    }
+    /* Every even list item */
+    .menu li:nth-child(even) {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul class=""menu"">
+      <li><a href=""#"">Home</a></li>
+      <li><a href=""#"">About</a></li>
+      <li><a href=""#"">Services</a></li>
+      <li><a href=""#"">Contact</a></li>
+    </ul>
+  </nav>
+</body>
+</html>","The CSS uses :hover to change link color on mouse over, :focus to underline the element when it receives keyboard focus, and :nth-child(even) to style every second <li>. No JavaScript is required.","Pseudo-classes are evaluated in the browser's rendering engine, so they work even when JavaScript is disabled. Combine them with transitions for smoother visual effects."
+"Advanced CSS","Pseudo-elements (::before, ::after)","Pseudo‑elements (::before and ::after) let you insert generated content before or after an element without adding extra markup. They are ideal for decorative effects, icons, or extra text that is purely presentational.","Use ::before to add an opening quotation mark before each <blockquote> and ::after to add a closing quotation mark after it, styling the quotes with a larger font size and a muted color.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Pseudo‑element Exercise</title>
+  <link rel=""stylesheet"" href=""styles.css"" />
+</head>
+<body>
+  <blockquote>
+    The only limit to our realization of tomorrow is our doubts of today.
+  </blockquote>
+</body>
+</html>","A blockquote displayed with a large opening quotation mark (❝) at the beginning and a large closing quotation mark (❞) at the end, both in a subtle gray color, while the quoted text remains normal.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Pseudo‑element Solution</title>
+  <style>
+    blockquote {
+      position: relative;
+      margin: 2rem auto;
+      padding: 1rem 2rem;
+      max-width: 600px;
+      font-style: italic;
+      background: #f9f9f9;
+      border-left: 4px solid #ccc;
+    }
+    blockquote::before,
+    blockquote::after {
+      content: ""\275D""; /* heavy double turned comma quotation mark ornament */
+      font-size: 3rem;
+      color: #bbb;
+      position: absolute;
+    }
+    blockquote::before {
+      top: -0.5rem;
+      left: -0.8rem;
+    }
+    blockquote::after {
+      content: ""\275E""; /* heavy double comma quotation mark ornament */
+      bottom: -0.5rem;
+      right: -0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <blockquote>
+    The only limit to our realization of tomorrow is our doubts of today.
+  </blockquote>
+</body>
+</html>","The CSS sets a ::before and ::after pseudo‑element on the blockquote, each with a Unicode quote character via the content property. Positioning them absolutely relative to the blockquote places the opening quote at the top‑left and the closing quote at the bottom‑right, while styling gives them a larger size and muted color.","Pseudo‑elements work only on elements that can contain generated content; they require the 'content' property (even if empty) and are affected by the parent’s positioning context."
+"Advanced CSS","Transitions","CSS transitions let you smoothly animate property changes, such as colors, sizes, or positions, over a specified duration. They are defined with the `transition` shorthand or its long‑hand properties and work without JavaScript.","Create a button that changes its background color from teal to orange over 0.4 seconds when the user hovers over it.","<html>
+<head>
+  <style>
+    button {
+      background-color: teal;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.4s ease;
+    }
+    button:hover {
+      background-color: orange;
+    }
+  </style>
+</head>
+<body>
+  <button>Hover me</button>
+</body>
+</html>","A teal button labeled “Hover me” that smoothly fades to orange over 0.4 seconds when the mouse pointer is placed on it, then fades back when the pointer leaves.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Transition Example</title>
+  <style>
+    button {
+      background-color: teal;
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      /* Transition definition */
+      transition: background-color 0.4s ease;
+    }
+    button:hover {
+      background-color: orange;
+    }
+  </style>
+</head>
+<body>
+  <button>Hover me</button>
+</body>
+</html>","The `transition` property on the button tells the browser to animate changes to `background-color` over 0.4 seconds with an easing function. When `:hover` changes the color, the defined transition creates the smooth effect.","Only properties that can be interpolated (e.g., colors, opacity, transform) can be transitioned; non‑animatable properties like `display` will change instantly."
+"Advanced CSS","Animations (keyframes)","CSS keyframe animations let you define intermediate styles for an element over time, creating complex motion and visual effects. By pairing @keyframes with the animation property, you can control duration, timing, and iteration of the animation.","Create a red circle that bounces up and down continuously using CSS keyframes.","<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    /* Your animation will go here */\n  </style>\n</head>\n<body>\n  <div class=""ball""></div>\n</body>\n</html>","A red circular ball moves smoothly from the top to a lower point and back, repeating forever, resembling a bouncing motion.","<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .ball {\n      width: 50px;\n      height: 50px;\n      background: crimson;\n      border-radius: 50%;\n      position: relative;\n      animation: bounce 2s infinite ease-in-out;\n    }\n    @keyframes bounce {\n      0%, 100% { top: 0; }\n      50% { top: 200px; }\n    }\n  </style>\n</head>\n<body>\n  <div class=""ball""></div>\n</body>\n</html>","The @keyframes rule defines the vertical positions at 0%, 50%, and 100% of the animation timeline. The .ball element uses the animation property to apply this keyframe sequence, with a 2‑second duration and infinite repetitions.","The element must have a positioned context (e.g., position: relative or absolute) for top/left changes to take effect in keyframes."
+"Advanced CSS","Transforms (rotate, scale, translate, skew)","CSS transforms allow you to modify the shape and position of elements without affecting the document flow. Using functions like rotate, scale, translate, and skew, you can create dynamic visual effects such as rotations, enlargements, movements, and angular distortions.","How would you create a square that rotates 45° and scales up 1.2 times when hovered, while also translating 20px to the right and skewing 10° on the X‑axis?","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Transform Demo</title>
+  <style>
+    .box {
+      width: 100px;
+      height: 100px;
+      background: #4caf50;
+      margin: 50px;
+      transition: transform 0.3s ease;
+    }
+    .box:hover {
+      transform: rotate(45deg) scale(1.2) translateX(20px) skewX(10deg);
+    }
+  </style>
+</head>
+<body>
+  <div class=""box""></div>
+</body>
+</html>","A green square appears on the page. When the mouse pointer hovers over it, the square rotates 45°, grows 20% larger, slides 20 px to the right, and tilts 10° along the X‑axis, then returns to its original state when the mouse leaves.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Transform Demo</title>
+  <style>
+    .box {
+      width: 100px;
+      height: 100px;
+      background: #4caf50;
+      margin: 50px;
+      transition: transform 0.3s ease;
+    }
+    .box:hover {
+      transform: rotate(45deg) scale(1.2) translateX(20px) skewX(10deg);
+    }
+  </style>
+</head>
+<body>
+  <div class=""box""></div>
+</body>
+</html>","The .box element is given a size and background color. The transition property smooths changes to the transform property. On hover, multiple transform functions are combined to rotate, scale, translate, and skew the element.","The order of transform functions matters—they are applied from left to right. Also, using transform instead of top/left for movement improves performance because it leverages GPU acceleration."
+"Advanced CSS","Shadows (text-shadow, box-shadow)","Shadows add depth and visual interest to both text and elements. The `text-shadow` property creates a blurred or colored shadow behind characters, while `box-shadow` applies shadows to the outer or inner edges of a box, simulating elevation.","How can you create a heading with a subtle gray text shadow and a card component with a soft, offset, and blurred box shadow?","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Shadow Example</title>
+  <style>
+    h1 {
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .card {
+      width: 300px;
+      padding: 20px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+  <h1>Shadowed Heading</h1>
+  <div class=""card"">
+    <p>This card has a soft box‑shadow that makes it appear lifted.</p>
+  </div>
+</body>
+</html>","A large heading appears with a faint gray shadow offset down‑right behind the text, and a white rectangular card centered on the page with a light gray shadow offset down and slightly blurred, giving the impression that the card is hovering above the background.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <title>Shadow Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+      /* horizontal offset, vertical offset, blur radius, color */
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .card {
+      width: 300px;
+      padding: 20px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 8px;
+      /* x‑offset, y‑offset, blur radius, spread (optional), color */
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <h1>Shadowed Heading</h1>
+  <div class=""card"">
+    <p>This card has a soft box‑shadow that makes it appear lifted.</p>
+  </div>
+</body>
+</html>","The `text-shadow` property uses four values: horizontal offset, vertical offset, blur radius, and color, creating a subtle shadow behind the heading text. The `box-shadow` property similarly takes offsets, blur, optional spread, and color to render a soft shadow around the card, giving it a lifted look.","Both `text-shadow` and `box-shadow` accept multiple comma‑separated shadow definitions, allowing you to layer several shadows for more complex depth effects."
+"Advanced CSS","Gradients (linear, radial)","Gradients allow you to create smooth transitions between colors directly in CSS without using images. Linear gradients transition colors along a straight line, while radial gradients radiate outward from a central point.","How can you create a button with a linear gradient background that transitions from teal to purple, and a circular radial gradient overlay that adds a subtle white highlight at the center?","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Gradient Button Example</title>
+  <link rel=""stylesheet"" href=""styles.css"" />
+</head>
+<body>
+  <button class=""gradient-btn"">Click Me</button>
+</body>
+</html>","A rectangular button with rounded corners, showing a teal‑to‑purple linear gradient as its base color. At the center of the button a faint white circular highlight (radial gradient) gives a subtle 3‑D shine effect.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>Gradient Button Example</title>
+  <style>
+    .gradient-btn {
+      padding: 12px 24px;
+      font-size: 1rem;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-image:
+        /* radial overlay */
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.4), transparent 70%),
+        /* linear base */
+        linear-gradient(to right, #008080, #800080);
+      /* Ensure the radial gradient sits on top */
+      background-blend-mode: overlay;
+    }
+    .gradient-btn:hover {
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.6), transparent 70%),
+        linear-gradient(to right, #009999, #9933ff);
+    }
+  </style>
+</head>
+<body>
+  <button class=""gradient-btn"">Click Me</button>
+</body>
+</html>","The button uses two layered background images: a linear gradient for the main teal‑to‑purple color and a radial gradient that adds a semi‑transparent white center highlight. The `background-blend-mode: overlay` blends them, and the hover state slightly brightens both gradients.","You can stack multiple gradients by separating them with commas in `background-image`. The first gradient listed is drawn on top, so place radial highlights before the linear background for proper layering."
+"Advanced CSS","Clip Path and Shapes","Clip Path and Shapes let you define custom polygonal or geometric outlines for elements, effectively masking parts of the element. By using the CSS `clip-path` property you can create diagonal cuts, circles, stars, and more without images.","How would you create a responsive card that has a diagonal cut on its top edge using `clip-path`?","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"" />
+  <title>Clip‑Path Card</title>
+  <link rel=""stylesheet"" href=""style.css"" />
+</head>
+<body>
+  <div class=""card"">
+    <h2>Clip‑Path Card</h2>
+    <p>Content inside a diagonally clipped container.</p>
+  </div>
+</body>
+</html>","A rectangular card whose top edge is cut diagonally from the left‑top corner down to about 30% of the width, revealing a slanted edge while the rest of the card retains its normal background and text.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"" />
+  <title>Clip‑Path Card</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f0f4f8;
+    }
+    .card {
+      background: #4a90e2;
+      color: #fff;
+      padding: 2rem;
+      width: 90%;
+      max-width: 350px;
+      border-radius: 8px;
+      /* Diagonal cut on the top edge */
+      clip-path: polygon(0 30%, 100% 0, 100% 100%, 0% 100%);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .card h2 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <div class=""card"">
+    <h2>Clip‑Path Card</h2>
+    <p>Content inside a diagonally clipped container.</p>
+  </div>
+</body>
+</html>","The `clip-path: polygon(...)` defines a four‑point shape where the top‑left point is lowered to 30% of the element’s height, creating the diagonal cut. The card remains fully responsive because the polygon uses percentages.","You can preview the shape in Chrome DevTools by toggling the ""Elements"" panel → ""Styles"" → clicking the `clip-path` value, which opens a visual editor for adjusting points."
+"Advanced CSS","Custom Properties (CSS Variables)","Custom properties, also known as CSS variables, let you store reusable values like colors, spacing, or fonts directly in CSS. They can be defined globally or scoped to specific elements and updated at runtime with JavaScript.","Create a button that uses CSS variables for its primary background and hover colors, and change the primary color by redefining the variable on a parent container.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>CSS Variables Demo</title>
+  <style>
+    /* your CSS will go here */
+  </style>
+</head>
+<body>
+  <div class=""theme-light"">
+    <button class=""btn"">Light Theme Button</button>
+  </div>
+  <div class=""theme-dark"" style=""margin-top:20px;"">
+    <button class=""btn"">Dark Theme Button</button>
+  </div>
+</body>
+</html>","Two buttons appear: the first with a light‑theme background (e.g., teal) and the second with a dark‑theme background (e.g., dark slate). Hovering each button changes its background to a slightly lighter shade.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <title>CSS Variables Demo</title>
+  <style>
+    /* Global custom properties */
+    :root {
+      --primary-bg: #008080;        /* teal */
+      --primary-hover: #00a0a0;    /* lighter teal */
+      --text-color: #ffffff;
+    }
+
+    /* Dark theme overrides */
+    .theme-dark {
+      --primary-bg: #2c3e50;        /* dark slate */
+      --primary-hover: #3b4f61;    /* lighter slate */
+    }
+
+    .btn {
+      background-color: var(--primary-bg);
+      color: var(--text-color);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class=""theme-light"">
+    <button class=""btn"">Light Theme Button</button>
+  </div>
+  <div class=""theme-dark"" style=""margin-top:20px;"">
+    <button class=""btn"">Dark Theme Button</button>
+  </div>
+</body>
+</html>","The variables are declared in `:root` for a default theme, then overridden inside `.theme-dark` to create a second theme. The button uses `var(--primary-bg)` for its background and switches to `var(--primary-hover)` on hover, automatically picking up the current scope's values.","Custom properties cascade like any other CSS property, so you can redefine them at any level (e.g., element, class, or media query) and provide fallback values using `var(--name, fallback)`."
+"Responsive Web Design","Media Queries","Media Queries enable CSS to adapt styles based on device characteristics such as screen width, height, orientation, or resolution. They are a core tool for building responsive layouts that work on phones, tablets, and desktops.","How can you change the background color of a div when the viewport width is 600 px or less using a media query?","<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    /* default styles */\n    .box {\n      width: 80%;\n      margin: 20px auto;\n      padding: 40px;\n      background-color: #4CAF50;\n      color: white;\n      text-align: center;\n      font-family: Arial, sans-serif;\n    }\n    /* media query will go here */\n  </style>\n</head>\n<body>\n  <div class=""box"">Responsive Box</div>\n</body>\n</html>","On screens wider than 600 px the box has a green background. When the viewport is narrowed to 600 px or less, the box’s background changes to orange, demonstrating the media query in action.","<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=""UTF-8"">\n  <title>Media Query Example</title>\n  <style>\n    /* Mobile‑first default styles */\n    .box {\n      width: 90%;\n      margin: 20px auto;\n      padding: 30px;\n      background-color: #4CAF50; /* green */\n      color: #fff;\n      text-align: center;\n      font-family: Arial, sans-serif;\n    }\n    /* Tablet/desktop breakpoint */\n    @media (max-width: 600px) {\n      .box {\n        background-color: #FF9800; /* orange */\n      }\n    }\n  </style>\n</head>\n<body>\n  <div class=""box"">Responsive Box</div>\n</body>\n</html>","The default CSS styles apply to all viewports. The @media rule with (max-width: 600px) overrides the .box background color when the viewport width is 600 px or less, creating a responsive visual change.","Start with a mobile‑first approach (default styles for small screens) and then add media queries for larger breakpoints. This ensures a graceful degradation and better performance."
+"Responsive Web Design","Relative Units (em, rem, %, vh, vw)","Relative units such as em, rem, %, vh, and vw scale elements based on font size, parent dimensions, or viewport size, making layouts fluid across devices. Using these units helps maintain proportions without relying heavily on media queries.","How would you build a hero banner that always fills the full viewport height and scales its heading and padding using em, rem, and vw units?","<!DOCTYPE html>\n<html>\n<head>\n  <title>Hero Banner</title>\n  <link rel=\""stylesheet\"" href=\""styles.css\"">\n</head>\n<body>\n  <section class=\""hero\"">\n    <h1>Welcome to My Site</h1>\n    <p>Responsive design with relative units.</p>\n  </section>\n</body>\n</html>","A full‑screen banner with a dark background, a large heading that scales with the viewport width, and padding that adapts to the root font size, staying proportionate on any screen size.","<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\""UTF-8\"">\n  <title>Hero Banner</title>\n  <style>\n    /* Root font size for rem calculations */\n    html { font-size: 16px; }\n    /* Full‑viewport hero */\n    .hero {\n      background: #2c3e50;\n      color: #ecf0f1;\n      height: 100vh;               /* viewport height */\n      display: flex;\n      flex-direction: column;\n      justify-content: center;\n      align-items: center;\n      padding: 2rem;               /* relative to root (rem) */\n      text-align: center;\n    }\n    .hero h1 {\n      font-size: 4vw;              /* scales with viewport width */\n      margin: 0 0 0.5em;\n    }\n    .hero p {\n      font-size: 1.2em;            /* relative to h1's font size */\n      max-width: 80%;\n    }\n  </style>\n</head>\n<body>\n  <section class=\""hero\"">\n    <h1>Welcome to My Site</h1>\n    <p>Responsive design with relative units.</p>\n  </section>\n</body>\n</html>","The hero uses 100vh to fill the viewport height, rem for padding tied to the root font size, vw for the heading so it grows with the screen width, and em for the paragraph relative to the heading size. This keeps the layout fluid without media queries.","Remember that 1rem equals the root (html) font‑size, while 1em inherits from the parent element's computed font‑size; mixing them lets you control hierarchy and overall scaling."
+"Responsive Web Design","Responsive Images","Responsive images adapt to different screen sizes and resolutions using the <code>srcset</code>, <code>sizes</code>, and <code>picture</code> elements. This ensures the optimal image is delivered, improving performance and visual quality across devices.","How can you serve a small, medium, and large version of an image so that browsers choose the appropriate file based on viewport width?","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"" />
+  <title>Responsive Image Demo</title>
+</head>
+<body>
+  <!-- Image placeholder -->
+  <img src=""img-small.jpg"" alt=""Sample"" />
+</body>
+</html>","The browser displays the smallest image on narrow screens, a medium‑sized image on tablets, and the large image on desktop monitors, all without distortion.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"" />
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"" />
+  <title>Responsive Image Demo</title>
+  <style>
+    /* Optional: make the image fill its container while keeping aspect ratio */
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <picture>
+    <!-- WebP fallback for modern browsers -->
+    <source srcset=""img-small.webp 480w, img-medium.webp 800w, img-large.webp 1200w""
+            type=""image/webp""
+            sizes=""(max-width: 600px) 480px, (max-width: 900px) 800px, 1200px"" />
+    <!-- JPEG/PNG fallback -->
+    <source srcset=""img-small.jpg 480w, img-medium.jpg 800w, img-large.jpg 1200w""
+            sizes=""(max-width: 600px) 480px, (max-width: 900px) 800px, 1200px"" />
+    <img src=""img-small.jpg"" alt=""Responsive sample image"" />
+  </picture>
+</body>
+</html>","The <code>picture</code> element provides multiple <code>source</code> tags with <code>srcset</code> and <code>sizes</code> attributes, letting the browser pick the best image based on viewport width and pixel density. The <code>img</code> tag acts as a fallback.","Always include a fallback <code>img</code> element and test with both high‑DPI (retina) and low‑DPI devices to verify the correct image is selected."
+"Responsive Web Design","Mobile-first Design","Mobile‑first design starts with styling for the smallest screens and then adds enhancements for larger viewports. This ensures a solid baseline experience on phones and reduces the amount of CSS overrides needed. Media queries are used to progressively enhance the layout.","How can you create a two‑column layout that stacks vertically on mobile devices and displays side‑by‑side on screens 600px wide or larger using a mobile‑first approach?","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>Mobile‑First Example</title>
+  <style>
+    .container { padding: 1rem; }
+    .box { background: #4caf50; color: white; padding: 1rem; margin-bottom: 1rem; }
+    /* Add your mobile‑first styles and media query here */
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""box"">Box 1</div>
+    <div class=""box"">Box 2</div>
+  </div>
+</body>
+</html>","On a phone (width < 600 px) the two green boxes appear one on top of the other, each taking the full width of the screen. When the viewport is 600 px or wider, the boxes sit side‑by‑side, each occupying roughly 48% of the container width with a small gap between them.","<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>Mobile‑First Design</title>
+  <style>
+    /* Mobile‑first base styles */
+    .container {
+      display: flex;
+      flex-direction: column; /* stack vertically */
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .box {
+      background: #4caf50;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    /* Larger screens – enhance layout */
+    @media (min-width: 600px) {
+      .container {
+        flex-direction: row; /* side‑by‑side */
+        justify-content: space-between;
+      }
+      .box {
+        flex: 0 0 48%; /* roughly half width with margin */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class=""container"">
+    <div class=""box"">Box 1</div>
+    <div class=""box"">Box 2</div>
+  </div>
+</body>
+</html>","The base CSS defines a column flex layout, which naturally stacks the boxes on narrow screens. A media query for screens 600px and up switches the flex direction to row and gives each box a fixed 48% width, creating a responsive two‑column layout without extra overrides. This follows the mobile‑first principle by writing the mobile styles first and then enhancing for larger viewports.","Always place the default (mobile) styles before any @media rules; this keeps the stylesheet simple and ensures that browsers load the smallest‑possible CSS for mobile devices."
+"Responsive Web Design","Viewport Meta Tag","The viewport meta tag tells browsers how to control the page's dimensions and scaling on different devices. It is essential for making layouts adapt fluidly to mobile screens. Without it, responsive CSS may not behave as intended.","How do you set the viewport meta tag to ensure a page scales correctly on mobile devices?","<!DOCTYPE html>\n<html lang=\""en\"">\n<head>\n    <meta charset=\""UTF-8\"">\n    <title>Viewport Demo</title>\n    <!-- Insert viewport meta tag here -->\n</head>\n<body>\n    <h1>Hello, world!</h1>\n    <p>This text should resize appropriately on phones.</p>\n</body>\n</html>","On a mobile device the page fills the screen width, text is legible without horizontal scrolling, and the layout scales proportionally.","<!DOCTYPE html>\n<html lang=\""en\"">\n<head>\n    <meta charset=\""UTF-8\"">\n    <meta name=\""viewport\"" content=\""width=device-width, initial-scale=1\"">\n    <title>Responsive Viewport</title>\n    <style>\n        body {font-family: Arial, sans-serif; margin: 1rem;}\n        h1 {font-size: 2rem;}\n        p {font-size: 1rem;}\n    </style>\n</head>\n<body>\n    <h1>Hello, world!</h1>\n    <p>This text scales correctly on mobile screens.</p>\n</body>\n</html>","The meta tag sets the viewport width to the device’s width and the initial scale to 1, allowing CSS media queries to work as expected. Simple responsive typography demonstrates the effect.","Always place the viewport meta tag inside the <head> and before any CSS that relies on it; using 'width=device-width, initial-scale=1' is the most common configuration."

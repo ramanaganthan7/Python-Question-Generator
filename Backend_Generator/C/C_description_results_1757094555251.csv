@@ -1,0 +1,1253 @@
+topic,subtopic,description,example_question,expected_output,solution,test_cases,note,test_result
+C Basics,"Input and Output (printf, scanf)","The standard I/O functions scanf and printf are used to read formatted data from the console and write formatted data to the console. scanf parses input according to format specifiers, while printf formats and displays output. Mastering these functions is essential for basic C programming.",Write a program that reads two integers from standard input and prints their sum.,The program prints a single integer representing the sum of the two input values.,"#include <stdio.h>
+
+int main(void) {
+    int a, b;
+    if (scanf(""%d %d"", &a, &b) != 2) {
+        return 1; // input error
+    }
+    printf(""%d"", a + b);
+    return 0;
+}
+","[{""input"":""10 20"",""output"":""30"",""explanation"":""10 + 20 equals 30, which is printed without any extra characters.""},{""input"":""-3 8"",""output"":""5"",""explanation"":""The sum of -3 and 8 is 5, which is the program's output.""}]",scanf skips leading whitespace and matches the format string; always ensure the format specifiers correspond to the variable types. printf does not add a newline unless you include '\n' in the format string.,TRUE
+C Basics,Comments,Comments allow programmers to annotate source code without affecting program execution. C supports single-line comments using // and block comments enclosed in /* */. Proper commenting improves code readability and maintenance.,"Write a C program that reads two integers and prints their sum, demonstrating both single-line and multi-line comments in the code.",The program prints the sum of the two input integers as a single number.,"#include <stdio.h>
+
+int main() {
+    // Read two integers from standard input
+    int a, b;
+    /* scanf reads the values separated by whitespace */
+    if (scanf(""%d %d"", &a, &b) != 2) {
+        return 0; // exit if input is invalid
+    }
+    int sum = a + b;
+    printf(""%d"", sum);
+    return 0;
+}
+","[{""input"":""3 5"",""output"":""8"",""explanation"":""3 + 5 equals 8, which the program prints.""},{""input"":""-2 10"",""output"":""8"",""explanation"":""-2 + 10 equals 8, which the program prints.""}]",Comments are ignored by the compiler; use // for single-line comments and /* ... */ for block comments to document your code.,TRUE
+C Basics,"Keywords, Identifiers, Constants","Keywords are reserved words that have special meaning in C, identifiers are names created by the programmer for variables, functions, etc., and constants represent fixed values that cannot be altered during program execution.","Write a program that reads the radius of a circle and prints its area. Use a constant for p, appropriate keywords, and meaningful identifiers.",The program prints the area of the circle with six digits after the decimal point.,"#include <stdio.h>
+
+#define PI 3.141592653589793
+
+int main(void) {
+    double radius, area;
+    if (scanf(""%lf"", &radius) != 1) return 0;
+    area = PI * radius * radius;
+    printf(""%.6f\n"", area);
+    return 0;
+}
+","[{""input"":""5"",""output"":""78.539816"",""explanation"":""Area = p × 5² = 3.141592653589793 × 25 = 78.5398163397448 ? printed as 78.539816""},{""input"":""2.5"",""output"":""19.634954"",""explanation"":""Area = p × 2.5² = 3.141592653589793 × 6.25 = 19.6349540849362 ? printed as 19.634954""}]","Keywords like int, double, return are fixed; identifiers such as radius and area are user-defined; constants can be defined with #define or const to hold immutable values.",TRUE
+C Basics,Variables and Scope,"Variables store data and their visibility is determined by scope. This subtopic covers how global, local, and block-level variables behave in C.","Write a program that reads two integers, uses a function to add them, and prints both the sum and how many times the function was called, demonstrating global and local variable scopes.",8 1,"#include <stdio.h>
+
+int call_count = 0; // global variable
+
+int add(int a, int b) {
+    int sum = a + b; // local variable
+    call_count++;
+    return sum;
+}
+
+int main() {
+    int x, y;
+    if (scanf(""%d %d"", &x, &y) != 2) return 0;
+    int result = add(x, y);
+    printf(""%d %d"", result, call_count);
+    return 0;
+}","[{""input"":""3 5"",""output"":""8 1"",""explanation"":""The function add is called once, incrementing the global counter to 1. The sum of 3 and 5 is 8, so the program prints \""8 1\"".""},{""input"":""7 4"",""output"":""11 1"",""explanation"":""Again add is called once, so the counter remains 1. The sum of 7 and 4 is 11, resulting in the output \""11 1\"".""}]","Global variables are accessible throughout the file, while variables declared inside functions or blocks are limited to that region.",TRUE
+C Basics,"Data Types (int, float, char, double)","In C, variables are declared with specific data types that determine the kind of data they can hold. The primary scalar types include int for integers, float for single-precision floating-point numbers, double for double-precision floating-point numbers, and char for single characters.","Write a program that reads an int, a float, a char, and a double from standard input and prints each value on a separate line with appropriate labels.","int: <int_value>
+float: <float_value>
+char: <char_value>
+double: <double_value>","#include <stdio.h>
+
+int main() {
+    int i;
+    float f;
+    char c;
+    double d;
+
+    // Read values: int, float, char, double
+    if (scanf(""%d %f %c %lf"", &i, &f, &c, &d) != 4) {
+        return 1; // input error
+    }
+
+    printf(""int: %d\n"", i);
+    printf(""float: %f\n"", f);
+    printf(""char: %c\n"", c);
+    printf(""double: %lf\n"", d);
+    return 0;
+}","[{""input"":""25 7.5 B 0.3333"",""output"":""int: 25\nfloat: 7.500000\nchar: B\ndouble: 0.333300\n"",""explanation"":""The program reads the integer 25, float 7.5, character B, and double 0.3333 and prints each with the correct format specifiers.""},{""input"":""-3 -2.0 Z -1.23"",""output"":""int: -3\nfloat: -2.000000\nchar: Z\ndouble: -1.230000\n"",""explanation"":""The program correctly handles negative numbers and prints the values in the required order and format.""}]","Remember that %f prints a float, %lf prints a double, and %c reads a single character (including whitespace handling). Always match the format specifiers with the variable types.",TRUE
+C Basics,Type Conversion and Casting,"Type conversion in C can happen implicitly, where the compiler automatically changes a value's type, or explicitly using casting operators. Understanding how and when values are converted helps avoid unexpected results, especially in arithmetic operations involving different data types.","Write a program that reads an integer and a floating-point number, then prints the sum (as a float) and the result of dividing the integer by the float after explicitly casting the integer to float.","Sum = 7.500000
+Division = 2.000000
+","#include <stdio.h>
+
+int main() {
+    int i;
+    float f;
+    if (scanf(""%d %f"", &i, &f) != 2) {
+        return 0;
+    }
+    float sum = i + f;               // implicit conversion of i to float
+    float division = (float)i / f;   // explicit cast
+    printf(""Sum = %f\n"", sum);
+    printf(""Division = %f\n"", division);
+    return 0;
+}","[{""input"":""5 2.5"",""output"":""Sum = 7.500000\nDivision = 2.000000\n"",""explanation"":""5 is implicitly converted to 5.0 for the addition, giving 7.5. After casting 5 to float, 5.0/2.5 = 2.0.""},{""input"":""3 4.0"",""output"":""Sum = 7.000000\nDivision = 0.750000\n"",""explanation"":""3 becomes 3.0 for the sum, resulting in 7.0. Explicit cast makes 3.0/4.0 = 0.75.""}]","Use explicit casting (e.g., (float)intVar) when you need precise control over conversion; otherwise, C performs implicit conversions based on operand types.",TRUE
+Operators,Arithmetic Operators,"Arithmetic operators in C allow you to perform basic mathematical calculations. They include addition (+), subtraction (-), multiplication (*), division (/), and modulus (%). Understanding their precedence and associativity is essential for writing correct expressions.","Write a C program that reads two integers a and b, computes the value of (a + b) * (a - b) using arithmetic operators, and prints the result.",16,"#include <stdio.h>
+
+int main() {
+    int a, b;
+    if (scanf(""%d %d"", &a, &b) != 2) return 0;
+    int result = (a + b) * (a - b);
+    printf(""%d\n"", result);
+    return 0;
+}
+","[{""input"":""5 3"",""output"":""16"",""explanation"":""(5 + 3) * (5 - 3) = 8 * 2 = 16""},{""input"":""7 2"",""output"":""45"",""explanation"":""(7 + 2) * (7 - 2) = 9 * 5 = 45""}]","Arithmetic operators (+, -, *, /, %) work on integer and floating-point types; with integers, division truncates toward zero.",TRUE
+Operators,Relational Operators,"Relational operators compare two values and yield 1 if the relation is true, otherwise 0. They are used in conditional statements to control program flow.","Read two integers and print 1 if the first integer is greater than the second, otherwise print 0.",Prints 1 when the first integer is greater than the second; otherwise prints 0.,"#include <stdio.h>
+
+int main() {
+    int a, b;
+    if (scanf(""%d %d"", &a, &b) != 2) return 0;
+    int result = a > b;
+    printf(""%d"", result);
+    return 0;
+}","[{""input"":""10 5"",""output"":""1"",""explanation"":""10 is greater than 5, so the relational expression a > b evaluates to true (1).""},{""input"":""3 7"",""output"":""0"",""explanation"":""3 is not greater than 7, so the expression evaluates to false (0).""}]",Relational operators return an int (0 or 1) in C; they can be combined with logical operators for complex conditions.,TRUE
+Operators,Logical Operators,"Logical operators allow combining or negating boolean expressions. In C, && (AND), || (OR), and ! (NOT) are used to evaluate conditions and control program flow.","Write a program that reads two integers and prints ""True"" if both numbers are non-zero, otherwise prints ""False"".",For input "5 0" the program prints "False"; for input "3 4" it prints "True".,"#include <stdio.h>
+
+int main() {
+    int a, b;
+    if (scanf(""%d %d"", &a, &b) != 2) return 0;
+    if (a && b)
+        printf(""True"");
+    else
+        printf(""False"");
+    return 0;
+}","[{""input"":""5 0"",""output"":""False"",""explanation"":""Since the second number is zero, the logical AND (a && b) evaluates to false, so the program prints \""False\"".""},{""input"":""3 4"",""output"":""True"",""explanation"":""Both numbers are non-zero, making (a && b) true, so the program prints \""True\"".""}]","Logical operators in C short-circuit: evaluation stops as soon as the final result is determined, which can improve efficiency and avoid side effects.",TRUE
+Operators,Assignment Operators,"Assignment operators combine an arithmetic operation with assignment, updating the variable in place (e.g., +=, -=, *=, /=, %=). They simplify code by eliminating the need to repeat the variable on both sides of the expression.","Write a program that reads two integers a and b, then uses the assignment operators +=, -=, *=, /=, and %= to compute and display the results of a+b, a-b, a*b, a/b, and a%b, each on a new line.","13
+7
+30
+3
+1","#include <stdio.h>
+
+int main() {
+    int a, b;
+    if (scanf(""%d %d"", &a, &b) != 2) return 0;
+    
+    int sum = a;
+    sum += b;
+    int diff = a;
+    diff -= b;
+    int prod = a;
+    prod *= b;
+    int quot = a;
+    quot /= b; // assume b != 0
+    int rem = a;
+    rem %= b;
+    
+    printf(""%d\n%d\n%d\n%d\n%d\n"", sum, diff, prod, quot, rem);
+    return 0;
+}
+","[{""input"":""10 3"",""output"":""13\n7\n30\n3\n1"",""explanation"":""Using a=10 and b=3: 10+3=13, 10-3=7, 10*3=30, 10/3=3 (integer division), 10%3=1.""},{""input"":""20 5"",""output"":""25\n15\n100\n4\n0"",""explanation"":""Using a=20 and b=5: 20+5=25, 20-5=15, 20*5=100, 20/5=4, 20%5=0.""}]","All assignment operators modify the left-hand variable directly, making code concise and often more efficient.",TRUE
+Operators,Increment and Decrement,"The increment (++) and decrement (--) operators modify a variable by one. Pre-increment (++a) changes the value before it is used, while post-decrement (b--) changes the value after the current value is accessed.","Write a C program that reads two integers a and b, increments a using the pre-increment operator, decrements b using the post-decrement operator, and prints the resulting values separated by a space.","The program prints the incremented value of the first integer and the decremented value of the second integer, separated by a single space.","#include <stdio.h>
+
+int main() {
+    int a, b;
+    if (scanf(""%d %d"", &a, &b) != 2) return 0;
+    ++a;   // pre-increment a
+    b--;   // post-decrement b (value used after decrement)
+    printf(""%d %d"", a, b);
+    return 0;
+}","[{""input"":""7 3"",""output"":""8 2"",""explanation"":""a becomes 8 after ++a; b becomes 2 after b--.""},{""input"":""-2 0"",""output"":""-1 -1"",""explanation"":""a changes from -2 to -1; b changes from 0 to -1.""}]",Use ++var for pre-increment (value changes before use) and var-- for post-decrement (value changes after use).,TRUE
+Operators,Bitwise Operators,"Bitwise operators allow direct manipulation of individual bits of integer values. They include AND (&), OR (|), XOR (^), NOT (~), left shift (<<) and right shift (>>), enabling efficient low-level calculations.","Write a program that reads two integers and prints their bitwise AND, OR, and XOR results.","AND: 1
+OR: 7
+XOR: 6","#include <stdio.h>
+
+int main() {
+    int a, b;
+    if (scanf(""%d %d"", &a, &b) != 2) return 0;
+    printf(""AND: %d\n"", a & b);
+    printf(""OR: %d\n"", a | b);
+    printf(""XOR: %d"", a ^ b);
+    return 0;
+}
+","[{""input"":""5 3"",""output"":""AND: 1\nOR: 7\nXOR: 6"",""explanation"":""5 (0101) & 3 (0011) = 1 (0001); 5 | 3 = 7 (0111); 5 ^ 3 = 6 (0110).""},{""input"":""12 10"",""output"":""AND: 8\nOR: 14\nXOR: 6"",""explanation"":""12 (1100) & 10 (1010) = 8 (1000); 12 | 10 = 14 (1110); 12 ^ 10 = 6 (0110).""}]","Bitwise operations work on the binary representation of integers and are useful for masks, flags, and performance-critical code.",TRUE
+Operators,Conditional (Ternary) Operator,"The conditional (ternary) operator ?: offers a concise way to choose between two expressions based on a condition. It evaluates the condition and yields the first expression if true, otherwise the second.","Write a program that reads an integer and prints ""Even"" if the number is divisible by 2, otherwise prints ""Odd"", using the ternary operator.",Even (for an even input) or Odd (for an odd input),"#include <stdio.h>
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    printf(""%s\n"", (n % 2 == 0) ? ""Even"" : ""Odd"");
+    return 0;
+}","[{""input"":""4"",""output"":""Even\n"",""explanation"":""4 is divisible by 2, so the condition n % 2 == 0 is true and the ternary operator selects \""Even\"".""},{""input"":""7"",""output"":""Odd\n"",""explanation"":""7 is not divisible by 2, so the condition is false and the ternary operator selects \""Odd\"".""}]",Use the ternary operator for simple conditional assignments; avoid overly complex expressions to keep code readable.,TRUE
+Operators,sizeof Operator,"The sizeof operator yields the size in bytes of a data type or variable at compile time. It returns a value of type size_t, which can be printed using the %zu format specifier.","Write a program that reads an integer, a character, and a double, then prints the size (in bytes) of the int, char, and double types using the sizeof operator.","4
+1
+8","#include <stdio.h>
+
+int main() {
+    int i;
+    char c;
+    double d;
+    if (scanf(""%d %c %lf"", &i, &c, &d) != 3) {
+        return 0;
+    }
+    printf(""%zu\n%zu\n%zu"", sizeof(i), sizeof(c), sizeof(d));
+    return 0;
+}
+","[{""input"":""123 x 2.71828"",""output"":""4\n1\n8"",""explanation"":""The program reads the three values and prints the compile-time sizes of int (4 bytes), char (1 byte) and double (8 bytes) on a typical 64-bit gcc system.""},{""input"":""-5 Z -0.0"",""output"":""4\n1\n8"",""explanation"":""Regardless of the actual values entered, sizeof yields the same fixed sizes: 4 bytes for int, 1 byte for char, and 8 bytes for double.""}]",sizeof is evaluated at compile time; it does not depend on the runtime value of the variable. Use the %zu format specifier to print the returned size_t value.,TRUE
+Control Flow,"if, else if, else","The if statement allows a block of code to execute when a condition is true. Using else if and else lets you handle multiple mutually exclusive conditions in a clear, sequential manner.","Write a C program that reads an integer and prints ""Positive"" if it is greater than zero, ""Zero"" if it equals zero, and ""Negative"" if it is less than zero using if, else if, and else.","Prints Positive if the number is greater than zero, Zero if it is zero, and Negative if it is less than zero.","#include <stdio.h>
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    if (n > 0) {
+        printf(""Positive"");
+    } else if (n == 0) {
+        printf(""Zero"");
+    } else {
+        printf(""Negative"");
+    }
+    return 0;
+}","[{""input"":""25"",""output"":""Positive"",""explanation"":""The input 25 is greater than zero, so the first if condition is true and \""Positive\"" is printed.""},{""input"":""0"",""output"":""Zero"",""explanation"":""The input equals zero, the first condition fails, the else-if condition matches, and \""Zero\"" is printed.""}]","Use else if when you have several distinct conditions to test; only the first true block runs, and the final else handles all remaining cases.",TRUE
+Control Flow,Nested if,"Nested if statements allow a decision to be made inside another decision block. They are useful when multiple conditions must be evaluated sequentially, such as finding the maximum of several values.",Write a C program that reads three integers and prints the largest of them using nested if statements.,The program prints the largest integer among the three inputs.,"#include <stdio.h>
+
+int main() {
+    int a, b, c, max;
+    if (scanf(""%d %d %d"", &a, &b, &c) != 3) return 0;
+    if (a > b) {
+        if (a > c) {
+            max = a;
+        } else {
+            max = c;
+        }
+    } else {
+        if (b > c) {
+            max = b;
+        } else {
+            max = c;
+        }
+    }
+    printf(""%d"", max);
+    return 0;
+}","[{""input"":""10 20 15"",""output"":""20"",""explanation"":""Among 10, 20, and 15, the largest value is 20, which the program prints.""},{""input"":""5 5 3"",""output"":""5"",""explanation"":""The maximum value is 5 (appears twice); the program correctly outputs 5.""}]","Nested if improves readability when handling hierarchical conditions, but keep the depth reasonable to maintain clear code.",TRUE
+Control Flow,switch Case,Switch case provides a clean way to branch execution based on the value of an integral expression. It replaces multiple if-else statements when comparing a variable against constant cases.,"Write a program that reads an integer (1-7) and prints the corresponding day of the week (1 ? Monday, …, 7 ? Sunday). If the number is outside this range, print ""Invalid"".","The program prints the name of the day that matches the input number, or ""Invalid"" if the number is not between 1 and 7.","#include <stdio.h>
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    switch (n) {
+        case 1: printf(""Monday""); break;
+        case 2: printf(""Tuesday""); break;
+        case 3: printf(""Wednesday""); break;
+        case 4: printf(""Thursday""); break;
+        case 5: printf(""Friday""); break;
+        case 6: printf(""Saturday""); break;
+        case 7: printf(""Sunday""); break;
+        default: printf(""Invalid"");
+    }
+    return 0;
+}
+","[{""input"":""3"",""output"":""Wednesday"",""explanation"":""3 corresponds to Wednesday in the switch cases.""},{""input"":""9"",""output"":""Invalid"",""explanation"":""9 does not match any case, so the default branch prints \""Invalid\"".""}]","Switch cases work only with integral types (int, char, enum). Remember to include a break statement to avoid fall-through unless it is intentional.",TRUE
+Control Flow,"Loops (for, while, do-while)","Loops enable repeated execution of statements. C offers three loop types— for, while, and do-while— each useful for different repetition patterns such as counting, condition-driven loops, and guaranteed-once execution.","Read a positive integer N. Using a for loop, print the numbers 1 to N on one line separated by a space. Then, using a while loop, compute and print the sum of 1..N. Finally, using a do-while loop, print the numbers from N down to 1, each on a separate line.","1 2 3 4 5
+15
+5
+4
+3
+2
+1","#include <stdio.h>
+
+int main() {
+    int N;
+    if (scanf(""%d"", &N) != 1) return 0;
+
+    // for loop: print 1 to N
+    for (int i = 1; i <= N; ++i) {
+        printf(""%d"", i);
+        if (i < N) printf("" "");
+    }
+    printf(""\n"");
+
+    // while loop: compute sum of 1..N
+    int sum = 0;
+    int i = 1;
+    while (i <= N) {
+        sum += i;
+        ++i;
+    }
+    printf(""%d\n"", sum);
+
+    // do-while loop: print N down to 1, each on a new line
+    i = N;
+    if (N > 0) {
+        do {
+            printf(""%d\n"", i);
+            --i;
+        } while (i > 0);
+    }
+    return 0;
+}
+","[{""input"":""5"",""output"":""1 2 3 4 5\n15\n5\n4\n3\n2\n1\n"",""explanation"":""The program prints numbers 1-5, their sum 15, then counts down from 5 to 1.""},{""input"":""1"",""output"":""1\n1\n1\n"",""explanation"":""With N=1 the for loop prints \""1\"", the sum is 1, and the do-while loop prints \""1\"" again.""}]","Use a for loop when the number of iterations is known, a while loop for condition-driven repetition, and a do-while loop when the body must run at least once.",TRUE
+Control Flow,"Loop Control (break, continue)","Loop control statements allow you to alter the normal flow of loops. The 'break' statement exits the loop immediately, while the 'continue' statement skips the remaining statements in the current iteration and proceeds with the next iteration.","Write a C program that reads an integer N and prints numbers from 1 to N, one per line, but skips numbers that are multiples of 3 (using continue) and stops printing entirely when the number 7 is encountered (using break).","1
+2
+4
+5
+","#include <stdio.h>
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    for (int i = 1; i <= n; ++i) {
+        if (i == 7) {
+            break;
+        }
+        if (i % 3 == 0) {
+            continue;
+        }
+        printf(""%d\n"", i);
+    }
+    return 0;
+}
+","[{""input"":""10"",""output"":""1\n2\n4\n5\n"",""explanation"":""Numbers 3 and 6 are skipped because they are multiples of 3; the loop stops before printing 7.""},{""input"":""5"",""output"":""1\n2\n4\n5\n"",""explanation"":""Only number 3 is skipped (multiple of 3); the break condition is never reached.""}]",Use 'break' to exit a loop early and 'continue' to skip to the next iteration without executing the remaining statements in the current loop body.,TRUE
+Functions,Defining and Calling Functions,"Functions allow you to group statements into reusable blocks. In C you define a function with a return type, name, parameters, and a body, then call it from other parts of the program.",Write a program that reads an integer n and prints the factorial of n using a separate function.,"The program should output the factorial of the given integer (e.g., input 5 ? output 120).","#include <stdio.h>
+
+long long factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    printf(""%lld"", factorial(n));
+    return 0;
+}","[{""input"":""5"",""output"":""120"",""explanation"":""5! = 5×4×3×2×1 = 120""},{""input"":""0"",""output"":""1"",""explanation"":""By definition, 0! = 1""}]",Remember to declare the function prototype before main (or define the function above main) so the compiler knows its signature when you call it.,TRUE
+Functions,Arguments and Parameters,"In C, a function can receive data through parameters, which act as local variables inside the function. The values supplied to these parameters when the function is called are called arguments. This allows code reuse and modular design.","Write a program that reads two integers, passes them as arguments to a function that returns their sum, and prints the result.","The program should output the sum of the two input integers, followed by a newline.","#include <stdio.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    int x, y;
+    if (scanf(""%d %d"", &x, &y) != 2) return 0;
+    int result = add(x, y);
+    printf(""%d\n"", result);
+    return 0;
+}","[{""input"":""3 5"",""output"":""8\n"",""explanation"":""The two arguments 3 and 5 are passed to add(), which returns 3+5 = 8.""},{""input"":""-2 10"",""output"":""8\n"",""explanation"":""The arguments -2 and 10 are summed inside add(), yielding 8.""}]",Arguments are the actual values you pass; parameters are the variables defined in the function prototype that receive those values.,TRUE
+Functions,Return Values,"In C, a function can send a result back to the caller using the return statement. The returned value must match the function’s declared return type and can be stored or used directly. Returning values enables modular code and simplifies complex calculations.",Write a program that reads an integer n and prints its factorial using a function that returns the result.,120,"#include <stdio.h>
+
+long long factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    long long result = factorial(n);
+    printf(""%lld"", result);
+    return 0;
+}","[{""input"":""5"",""output"":""120"",""explanation"":""5! = 5*4*3*2*1 = 120""},{""input"":""0"",""output"":""1"",""explanation"":""By definition, 0! = 1""}]",The return statement ends function execution and provides a value to the caller; ensure the return type matches the function's declaration.,TRUE
+Functions,Call by Value vs Call by Reference,"In C, arguments are passed to functions either by value, where a copy is made, or by reference using pointers, allowing the function to modify the original variable. Demonstrating both methods helps understand how data can be changed inside a function.","Write a program that reads two integers, attempts to swap them using a call-by-value function, prints the values, then swaps them using a call-by-reference function and prints the final values.","After call by value: a = <original_a>, b = <original_b>
+After call by reference: a = <original_b>, b = <original_a>","#include <stdio.h>
+
+void swap_by_value(int x, int y) {
+    int temp = x;
+    x = y;
+    y = temp;
+}
+
+void swap_by_reference(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+int main() {
+    int a, b;
+    if (scanf(""%d %d"", &a, &b) != 2) return 0;
+
+    swap_by_value(a, b);
+    printf(""After call by value: a = %d, b = %d\n"", a, b);
+
+    swap_by_reference(&a, &b);
+    printf(""After call by reference: a = %d, b = %d\n"", a, b);
+    return 0;
+}
+","[{""input"":""5 10"",""output"":""After call by value: a = 5, b = 10\nAfter call by reference: a = 10, b = 5"",""explanation"":""The first function works on copies, so values stay 5 and 10. The second uses pointers, swapping the original variables.""},{""input"":""7 3"",""output"":""After call by value: a = 7, b = 3\nAfter call by reference: a = 3, b = 7"",""explanation"":""Again, call-by-value leaves the numbers unchanged, while call-by-reference swaps them.""}]","Call by value passes a copy, so modifications inside the function do not affect the caller. Call by reference passes the variable's address, allowing the function to alter the original data.",TRUE
+Functions,"Recursion (Factorial, Fibonacci, GCD)","Recursion allows a function to call itself to solve smaller instances of a problem. Using recursion, common mathematical functions such as factorial, Fibonacci numbers, and the greatest common divisor (GCD) can be implemented concisely. This subtopic demonstrates how to write recursive C functions for these three calculations.","Write a C program that reads an integer choice (1 = factorial, 2 = Fibonacci, 3 = GCD) followed by the required number(s), computes the result using recursion, and prints the result.","The program prints only the computed value (e.g., 120 for factorial of 5).","#include <stdio.h>
+
+unsigned long long factorial(int n) {
+    if (n <= 1) return 1ULL;
+    return (unsigned long long)n * factorial(n - 1);
+}
+
+unsigned long long fibonacci(int n) {
+    if (n <= 1) return (unsigned long long)n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int gcd(int a, int b) {
+    if (b == 0) return a;
+    return gcd(b, a % b);
+}
+
+int main() {
+    int choice;
+    if (scanf(""%d"", &choice) != 1) return 0;
+    if (choice == 1) {
+        int n;
+        scanf(""%d"", &n);
+        printf(""%llu"", factorial(n));
+    } else if (choice == 2) {
+        int n;
+        scanf(""%d"", &n);
+        printf(""%llu"", fibonacci(n));
+    } else if (choice == 3) {
+        int a, b;
+        scanf(""%d %d"", &a, &b);
+        printf(""%d"", gcd(a, b));
+    }
+    return 0;
+}","[{""input"":""1 5"",""output"":""120"",""explanation"":""Choice 1 selects factorial; 5! = 120.""},{""input"":""3 48 18"",""output"":""6"",""explanation"":""Choice 3 selects GCD; gcd(48,18) = 6.""}]","Recursive solutions are elegant but may cause stack overflow for large inputs; tail-recursion or iterative versions are safer for production code. For Fibonacci, memoization dramatically improves performance.",TRUE
+Arrays,1D Arrays,"A one-dimensional (1D) array stores a sequence of elements of the same type in contiguous memory locations. In C, array indices start at 0, and the size of the array must be known (or defined at runtime) before accessing its elements.","Read an integer N followed by N integers, store them in a 1D array, and print the sum of all elements.","The program prints a single integer representing the sum of the N input numbers, followed by a newline.","#include <stdio.h>
+
+int main(void) {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int arr[n];
+    for (int i = 0; i < n; ++i) {
+        scanf(""%d"", &arr[i]);
+    }
+    int sum = 0;
+    for (int i = 0; i < n; ++i) {
+        sum += arr[i];
+    }
+    printf(""%d\n"", sum);
+    return 0;
+}","[{""input"":""5\n1 2 3 4 5\n"",""output"":""15\n"",""explanation"":""The five numbers 1,2,3,4,5 sum to 15, which the program prints.""},{""input"":""3\n-1 0 1\n"",""output"":""0\n"",""explanation"":""The numbers -1, 0 and 1 sum to 0, which the program prints.""}]","Remember that array indices run from 0 to N-1. When using variable-length arrays, the size must be known after reading N.",TRUE
+Arrays,2D Arrays (Matrix Problems),"2D array (matrix) problems involve handling data in rows and columns. Common tasks include traversing, modifying, and performing mathematical operations such as transposition, multiplication, or finding sums across rows/columns.","Given an N×M matrix, print its transpose. The transpose of a matrix flips its rows and columns, i.e., the element at position (i, j) becomes the element at (j, i) in the output.","The transposed matrix printed row-wise, with elements of each row separated by a single space and each row on a new line.","#include <stdio.h>
+
+int main() {
+    int n, m;
+    if (scanf(""%d %d"", &n, &m) != 2) return 0;
+    int a[100][100]; // assuming maximum size 100×100
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < m; ++j) {
+            scanf(""%d"", &a[i][j]);
+        }
+    }
+    for (int j = 0; j < m; ++j) {
+        for (int i = 0; i < n; ++i) {
+            printf(""%d"", a[i][j]);
+            if (i < n - 1) printf("" "");
+        }
+        if (j < m - 1) printf(""\n"");
+    }
+    return 0;
+}","[{""input"":""2 3\n1 2 3\n4 5 6\n"",""output"":""1 4\n2 5\n3 6"",""explanation"":""The original 2×3 matrix is transposed to a 3×2 matrix. Row 1 of the output contains the first column of the input, and so on.""},{""input"":""3 3\n1 0 2\n-1 3 4\n5 6 7\n"",""output"":""1 -1 5\n0 3 6\n2 4 7"",""explanation"":""A square 3×3 matrix is transposed; each element (i, j) moves to position (j, i).""}]","When working with matrices, always keep track of row and column indices. Using a fixed-size array (e.g., 100×100) simplifies input handling for typical interview problems.",TRUE
+Arrays,Array Initialization,"Array initialization in C involves assigning values to an array either at compile time or during runtime. This subtopic covers reading values from the user and storing them in an array using a loop, then accessing the stored elements.","Write a program that reads an integer n (1 = n = 100), then reads n integers and stores them in an array. Finally, print the array elements in the order they were entered, separated by a single space.","The program prints the entered array elements in the same order, each separated by a single space.","#include <stdio.h>
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int arr[100]; // maximum size as per constraints
+    for (int i = 0; i < n; ++i) {
+        scanf(""%d"", &arr[i]);
+    }
+    for (int i = 0; i < n; ++i) {
+        printf(""%d"", arr[i]);
+        if (i != n - 1) printf("" "");
+    }
+    return 0;
+}
+","[{""input"":""5\n10 20 30 40 50\n"",""output"":""10 20 30 40 50"",""explanation"":""The program reads n=5 and the five numbers, stores them in the array, and prints them unchanged.""},{""input"":""3\n-1 0 1\n"",""output"":""-1 0 1"",""explanation"":""For n=3 the three values are read and output in the same order.""}]","When initializing an array at runtime, ensure the array size is sufficient for the expected input and use loops with scanf to fill it.",TRUE
+Arrays,Array and Pointer Relationship,"In C, the name of an array evaluates to a pointer to its first element. This allows array elements to be accessed and manipulated through pointer arithmetic, making arrays and pointers closely related.","Write a program that reads an integer n followed by n integers, stores them in an array, and prints the sum of the elements using pointer notation.",The program should output the sum of the entered integers as a single integer.,"#include <stdio.h>
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int arr[1000];
+    for (int i = 0; i < n; ++i) {
+        scanf(""%d"", &arr[i]);
+    }
+    int *ptr = arr; // pointer to first element
+    int sum = 0;
+    for (int i = 0; i < n; ++i) {
+        sum += *(ptr + i); // access via pointer arithmetic
+    }
+    printf(""%d"", sum);
+    return 0;
+}","[{""input"":""5 1 2 3 4 5"",""output"":""15"",""explanation"":""The sum of 1+2+3+4+5 equals 15.""},{""input"":""3 -1 0 1"",""output"":""0"",""explanation"":""The sum of -1+0+1 equals 0.""}]","Array names can be used as pointers, but they are not modifiable; you can move a separate pointer through the array using arithmetic.",TRUE
+Arrays,"Searching (Linear, Binary Search)","Searching is a fundamental operation on arrays to locate a specific element. Linear search scans each element sequentially, while binary search repeatedly halves a sorted array to find the target efficiently.","Given a sorted array of n integers and a target value, output the index of the target using both linear search and binary search (or -1 if not found).","Two integers separated by a space: the index found by linear search and the index found by binary search (both 0-based, -1 if absent).","#include <stdio.h>
+
+int linearSearch(int arr[], int n, int key) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == key) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int binarySearch(int arr[], int n, int key) {
+    int low = 0, high = n - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] == key) {
+            return mid;
+        } else if (arr[mid] < key) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+
+int main() {
+    int n, key;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int arr[1000];
+    for (int i = 0; i < n; i++) {
+        scanf(""%d"", &arr[i]);
+    }
+    scanf(""%d"", &key);
+    int lin = linearSearch(arr, n, key);
+    int bin = binarySearch(arr, n, key);
+    printf(""%d %d"", lin, bin);
+    return 0;
+}","[{""input"":""5\n1 3 5 7 9\n7\n"",""output"":""3 3"",""explanation"":""The target 7 is present at index 3; both linear and binary search locate it correctly.""},{""input"":""6\n2 4 6 8 10 12\n5\n"",""output"":""-1 -1"",""explanation"":""The target 5 does not exist in the array, so both searches return -1.""}]",Binary search requires the array to be sorted; linear search works on any order but is O(n) while binary search is O(log n).,TRUE
+Arrays,"Sorting (Bubble, Selection, Insertion, Quick, Merge Basics)","Sorting is a fundamental operation on arrays that rearranges elements into a specific order, usually ascending. Common introductory algorithms include Bubble Sort, Selection Sort, Insertion Sort, Quick Sort, and Merge Sort, each illustrating different strategies and performance characteristics.","Given an integer N followed by N integers, sort the numbers in non-decreasing order using any basic sorting algorithm (Bubble, Selection, Insertion, Quick, or Merge). Print the sorted array on one line separated by spaces.","The N integers in ascending order, separated by a single space.","#include <stdio.h>
+
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pivot = arr[high];
+        int i = low - 1;
+        for (int j = low; j < high; ++j) {
+            if (arr[j] <= pivot) {
+                ++i;
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+        int pi = i + 1;
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int arr[1000];
+    for (int i = 0; i < n; ++i) {
+        scanf(""%d"", &arr[i]);
+    }
+    quickSort(arr, 0, n - 1);
+    for (int i = 0; i < n; ++i) {
+        printf(""%d"", arr[i]);
+        if (i < n - 1) printf("" "");
+    }
+    return 0;
+}
+","[{""input"":""5\n5 2 9 1 5"",""output"":""1 2 5 5 9"",""explanation"":""The five numbers are sorted into ascending order.""},{""input"":""3\n-1 0 -5"",""output"":""-5 -1 0"",""explanation"":""Negative numbers are correctly ordered before the non-negative values.""}]","All five algorithms share the same goal—ordering data—but differ in time complexity and implementation style; Quick Sort is usually fastest for large arrays, while Bubble, Selection, and Insertion are easier to understand for beginners.",TRUE
+Strings,String Basics (Character Arrays),"In C, strings are represented as arrays of characters terminated by a null character '\0'. You can manipulate them by iterating through the array until this terminator is encountered.",Write a program that reads a single word (no spaces) and prints the number of characters in the word.,The program prints the length of the entered string as an integer.,"#include <stdio.h>
+
+int main() {
+    char str[101];
+    scanf(""%100s"", str);
+    int len = 0;
+    while (str[len] != '\0') {
+        len++;
+    }
+    printf(""%d"", len);
+    return 0;
+}","[{""input"":""hello"",""output"":""5"",""explanation"":""The word \""hello\"" contains 5 characters, so the program outputs 5.""},{""input"":""OpenAI"",""output"":""6"",""explanation"":""The word \""OpenAI\"" contains 6 characters, so the program outputs 6.""}]",Remember that the array must be large enough to hold the string plus the terminating '\0'. Use scanf with a width specifier to avoid buffer overflow.,TRUE
+Strings,"String Input/Output (gets, puts, fgets)","This subtopic explains how to perform string input and output in C using functions such as gets, puts, and fgets. It highlights the safety issues with gets and shows preferred alternatives for reading and printing strings.",Write a program that reads a single word (a string without spaces) from standard input and prints the same word to standard output.,"The program should echo the entered word exactly as it was input, followed by a newline.","#include <stdio.h>
+
+int main(void) {
+    char str[101];
+    if (scanf(""%100s"", str) == 1) {
+        printf(""%s\n"", str);
+    }
+    return 0;
+}
+","[{""input"":""HelloWorld"",""output"":""HelloWorld\n"",""explanation"":""The program reads the word \""HelloWorld\"" and prints it unchanged.""},{""input"":""OpenAI"",""output"":""OpenAI\n"",""explanation"":""The program reads the word \""OpenAI\"" and echoes it back.""}]","gets is deprecated and unsafe; prefer fgets (or scanf with a width limit) for reading strings, and use puts for quick output with an automatic newline.",TRUE
+Strings,"String Functions (strlen, strcpy, strcat, strcmp)","The C standard library provides powerful string handling functions such as strlen, strcpy, strcat, and strcmp. These functions let you determine a string's length, copy one string to another, concatenate strings, and compare them lexicographically.","Write a program that reads two strings (without spaces) and uses strlen, strcpy, strcat, and strcmp to print: the length of the first string, a copy of the second string, the concatenation of the first and second strings, and whether the first string is lexicographically less than, equal to, or greater than the second string.","Four lines are printed: the length of the first string (integer), the copy of the second string, the concatenated string, and the comparison result (""less"", ""equal"", or ""greater"").","#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s1[101], s2[101];
+    if (scanf(""%100s %100s"", s1, s2) != 2) return 0;
+
+    int len = strlen(s1);
+    char copy[101];
+    strcpy(copy, s2);
+    char concat[201];
+    strcpy(concat, s1);
+    strcat(concat, s2);
+
+    int cmp = strcmp(s1, s2);
+    const char *cmpStr;
+    if (cmp == 0) cmpStr = ""equal"";
+    else if (cmp > 0) cmpStr = ""greater"";
+    else cmpStr = ""less"";
+
+    printf(""%d\n%s\n%s\n%s"", len, copy, concat, cmpStr);
+    return 0;
+}","[{""input"":""hello world"",""output"":""5\nworld\nhelloworld\nless"",""explanation"":""The first string \""hello\"" has length 5. The copy of the second string is \""world\"". Concatenating gives \""helloworld\"". \""hello\"" is lexicographically less than \""world\"".""},{""input"":""abc abc"",""output"":""3\nabc\nabcabc\nequal"",""explanation"":""Both strings are identical, so length is 3, copy is \""abc\"", concatenation is \""abcabc\"", and comparison result is \""equal\"".""}]",All functions operate on null-terminated character arrays; ensure the destination buffers are large enough to hold the results to avoid overflow.,TRUE
+Strings,Palindrome and Anagram Problems,This subtopic covers two classic string challenges: checking whether a given string reads the same forwards and backwards (palindrome) and determining if two strings contain exactly the same characters in any order (anagram). Both problems can be solved efficiently using simple array manipulations.,"Given three strings S1, S2 and S3 (each without spaces), first determine if S1 is a palindrome. Then determine whether S2 and S3 are anagrams of each other. Print ""YES"" or ""NO"" for each check on separate lines.","YES\nYES   // for the sample where S1 is a palindrome and S2, S3 are anagrams","#include <stdio.h>
+#include <string.h>
+
+int isPalindrome(const char *s) {
+    int i = 0, j = strlen(s) - 1;
+    while (i < j) {
+        if (s[i] != s[j])
+            return 0;
+        i++;
+        j--;
+    }
+    return 1;
+}
+
+int areAnagrams(const char *a, const char *b) {
+    if (strlen(a) != strlen(b))
+        return 0;
+    int freq[256] = {0};
+    for (int i = 0; a[i]; ++i)
+        freq[(unsigned char)a[i]]++;
+    for (int i = 0; b[i]; ++i) {
+        if (--freq[(unsigned char)b[i]] < 0)
+            return 0;
+    }
+    return 1;
+}
+
+int main() {
+    char s1[101], s2[101], s3[101];
+    if (scanf(""%100s %100s %100s"", s1, s2, s3) != 3)
+        return 0;
+    printf(""%s\n"", isPalindrome(s1) ? ""YES"" : ""NO"");
+    printf(""%s\n"", areAnagrams(s2, s3) ? ""YES"" : ""NO"");
+    return 0;
+}
+","[{""input"":""madam listen silent"",""output"":""YES\nYES"",""explanation"":""\""madam\"" reads the same forward and backward, so it is a palindrome. \""listen\"" and \""silent\"" contain the same letters, thus they are anagrams.""},{""input"":""hello abc def"",""output"":""NO\nNO"",""explanation"":""\""hello\"" is not a palindrome. \""abc\"" and \""def\"" have different character sets, so they are not anagrams.""}]",Both checks are case-sensitive and consider only the exact characters provided; spaces or punctuation would need preprocessing if required.,TRUE
+Strings,String Reversal,"String reversal reads a sequence of characters and prints them in reverse order. It helps practice array indexing, loops, and string handling in C.",Write a program that reads a single word (maximum 100 characters) and prints its reverse.,"If the input is ""hello"", the program should output ""olleh"".","#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[101];
+    if (scanf(""%100s"", str) != 1) return 0;
+    int len = strlen(str);
+    for (int i = len - 1; i >= 0; --i) {
+        putchar(str[i]);
+    }
+    return 0;
+}","[{""input"":""program"",""output"":""margorp"",""explanation"":""The characters of \""program\"" are printed from last to first, producing \""margorp\"".""},{""input"":""OpenAI"",""output"":""IAnepO"",""explanation"":""Reversing \""OpenAI\"" yields \""IAnepO\"".""}]","The program uses scanf(""%s"") which stops at whitespace, so it only handles a single word without spaces.",TRUE
+Pointers,Pointer Basics,"Pointers store memory addresses of variables, allowing indirect access and manipulation of data. By using a pointer, you can read or modify the value of a variable without referring to it directly.","Write a program that reads an integer, uses a pointer to increment the integer by one, and prints the resulting value.",The input integer increased by one.,"#include <stdio.h>
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int *p = &n;
+    (*p)++;
+    printf(""%d"", n);
+    return 0;
+}","[{""input"":""5"",""output"":""6"",""explanation"":""The program reads 5, the pointer increments it to 6, and prints 6.""},{""input"":""-2"",""output"":""-1"",""explanation"":""The program reads -2, the pointer increments it to -1, and prints -1.""}]","Remember that the * operator dereferences a pointer, giving access to the value stored at the addressed location.",TRUE
+Pointers,Pointer Arithmetic,"Pointer arithmetic allows you to navigate through memory by incrementing or decrementing pointers. When a pointer is incremented, it moves by the size of the pointed-to type, enabling efficient array traversal without using index notation.","Write a program that reads an integer n followed by n integers, stores them in an array, and prints the sum of all elements using pointer arithmetic.",The sum of the entered integers.,"#include <stdio.h>
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int arr[1000]; // assuming n <= 1000
+    for (int i = 0; i < n; ++i) {
+        scanf(""%d"", &arr[i]);
+    }
+    int *ptr = arr;
+    int sum = 0;
+    for (int i = 0; i < n; ++i, ++ptr) {
+        sum += *ptr;
+    }
+    printf(""%d"", sum);
+    return 0;
+}","[{""input"":""5\n1 2 3 4 5\n"",""output"":""15"",""explanation"":""The array contains 1,2,3,4,5; their sum is 15.""},{""input"":""3\n10 -2 7\n"",""output"":""15"",""explanation"":""10 + (-2) + 7 equals 15.""}]","When you increment a pointer (e.g., ptr++), it advances by sizeof(*ptr) bytes, making it ideal for iterating over arrays.",TRUE
+Pointers,Pointers and Arrays,"In C, an array name can be treated as a pointer to its first element, enabling pointer arithmetic to access and manipulate array elements. Understanding this relationship allows you to iterate, modify, and process arrays efficiently using pointers.","Write a program that reads an integer N followed by N integers, and then prints the integers in reverse order using pointer arithmetic.","The program prints the N integers in reverse order, separated by a single space.","#include <stdio.h>
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int arr[100];
+    for (int i = 0; i < n; ++i) {
+        scanf(""%d"", &arr[i]);
+    }
+    int *ptr = arr + n - 1; // point to last element
+    for (int i = 0; i < n; ++i) {
+        printf(""%d"", *ptr--);
+        if (i != n - 1) printf("" "");
+    }
+    return 0;
+}","[{""input"":""5\n10 20 30 40 50\n"",""output"":""50 40 30 20 10"",""explanation"":""The array [10,20,30,40,50] is reversed and printed.""},{""input"":""3\n-1 0 1\n"",""output"":""1 0 -1"",""explanation"":""The array [-1,0,1] is reversed and printed.""}]","An array name decays to a pointer to its first element in most expressions, so you can use pointer arithmetic (e.g., ptr+1) to move through the array.",TRUE
+Pointers,Pointers and Functions,"Pointers enable functions to directly access variables defined outside their own scope. By passing the address of a variable to a function, the function can read or modify the original value, which is essential for tasks like swapping values or updating large structures efficiently.","Write a program that reads two integers, swaps their values using a function that receives pointers, and prints the swapped numbers.",10 5,"#include <stdio.h>
+
+void swap(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
+int main() {
+    int a, b;
+    if (scanf(""%d %d"", &a, &b) != 2) return 0;
+    swap(&a, &b);
+    printf(""%d %d"", a, b);
+    return 0;
+}
+","[{""input"":""5 10"",""output"":""10 5"",""explanation"":""The two numbers are swapped using a function that receives pointers to the variables.""},{""input"":""0 -3"",""output"":""-3 0"",""explanation"":""Swapping works for negative and zero values as well.""}]","When a pointer is passed to a function, the function receives the address, so any change inside the function reflects in the caller's variable.",TRUE
+Pointers,Pointers to Pointers,"A pointer to a pointer stores the address of another pointer, allowing indirect access to a variable through two levels of indirection. This concept is useful for dynamic data structures, function arguments, and modifying pointers themselves.","Read an integer, use a pointer to a pointer to add 5 to the integer, and print the resulting value.",The original integer increased by 5.,"#include <stdio.h>
+
+int main() {
+    int a;
+    if (scanf(""%d"", &a) != 1) return 0;
+    int *p = &a;      // pointer to a
+    int **pp = &p;    // pointer to pointer
+    **pp = **pp + 5; // modify a through double indirection
+    printf(""%d"", a);
+    return 0;
+}
+","[{""input"":""10"",""output"":""15"",""explanation"":""The input value 10 is increased by 5 via a pointer to a pointer, resulting in 15.""},{""input"":""-3"",""output"":""2"",""explanation"":""The input value -3 is increased by 5 through double indirection, yielding 2.""}]","When using a pointer to a pointer, ensure each level points to a valid address; dereferencing twice (**pp) accesses the original variable.",TRUE
+Pointers,Null and Dangling Pointers,"A null pointer is a pointer that points to no valid memory location and is typically set to NULL. A dangling pointer occurs when a pointer still references memory that has been freed, which can cause undefined behavior if dereferenced.","Write a C program that reads an integer n, allocates an array of n integers, fills it with values 1 to n, computes and prints the sum, then frees the memory, sets the pointer to NULL, and finally prints a message confirming that the pointer is NULL.","For an input of 5 the program prints:
+15
+Pointer is NULL","#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+
+    int *arr = NULL;
+    if (n > 0) {
+        arr = (int *)malloc(n * sizeof(int));
+        if (arr == NULL) return 0;
+        for (int i = 0; i < n; ++i) {
+            arr[i] = i + 1;
+        }
+    }
+
+    long long sum = 0;
+    for (int i = 0; i < n; ++i) {
+        sum += arr[i];
+    }
+    printf(""%lld\n"", sum);
+
+    free(arr);
+    arr = NULL;
+    if (arr == NULL) {
+        printf(""Pointer is NULL"");
+    }
+    return 0;
+}","[{""input"":""5"",""output"":""15\nPointer is NULL"",""explanation"":""The array holds 1,2,3,4,5; their sum is 15. After freeing, the pointer is set to NULL, so the program prints the confirmation message.""},{""input"":""0"",""output"":""0\nPointer is NULL"",""explanation"":""No elements are allocated; the sum is 0. The pointer is freed (no allocation) and set to NULL, triggering the same confirmation message.""}]","Always set a pointer to NULL after freeing it to avoid dangling pointers, and always check a pointer against NULL before dereferencing.",TRUE
+Structures and Unions,Defining Structures,"Structures let you combine different data types into a single composite type. In C, a struct is declared with the struct keyword and its members can be accessed using the dot operator.","Define a struct to store a student's name, age, and marks. Read these values from standard input and display them in the format shown.",Name: <name>\nAge: <age>\nMarks: <marks>,"#include <stdio.h>
+
+struct Student {
+    char name[50];
+    int age;
+    float marks;
+};
+
+int main() {
+    struct Student s;
+    // Read name (no spaces), age and marks
+    scanf(""%49s"", s.name);
+    scanf(""%d"", &s.age);
+    scanf(""%f"", &s.marks);
+    // Output the stored information
+    printf(""Name: %s\n"", s.name);
+    printf(""Age: %d\n"", s.age);
+    printf(""Marks: %.2f"", s.marks);
+    return 0;
+}
+","[{""input"":""Alice 20 85.5"",""output"":""Name: Alice\nAge: 20\nMarks: 85.50"",""explanation"":""The program reads the name \""Alice\"", age 20 and marks 85.5, then prints them with marks shown to two decimal places.""},{""input"":""Bob 22 92"",""output"":""Name: Bob\nAge: 22\nMarks: 92.00"",""explanation"":""Even when the marks are an integer value, the program prints them with two decimal digits.""}]","When defining a struct, remember to allocate enough space for character arrays and use the dot operator (.) to access members.",TRUE
+Structures and Unions,Accessing Structure Members,This subtopic explains how to access members of a structure using the dot (.) operator and the arrow (->) operator when dealing with pointers. It shows how to read values into a struct and display them.,"Write a program that reads a person's name (single word), age, and height, stores them in a structure, and then prints each member on a separate line.","The program prints the name, age, and height (with two decimal places) each on its own line, exactly as entered.","#include <stdio.h>
+
+struct Person {
+    char name[50];
+    int age;
+    float height;
+};
+
+int main(void) {
+    struct Person p;
+    // Read name, age and height (no prompts)
+    if (scanf(""%49s %d %f"", p.name, &p.age, &p.height) != 3) {
+        return 1; // input error
+    }
+    // Print the members
+    printf(""Name: %s\n"", p.name);
+    printf(""Age: %d\n"", p.age);
+    printf(""Height: %.2f\n"", p.height);
+    return 0;
+}
+","[{""input"":""John 25 5.9"",""output"":""Name: John\nAge: 25\nHeight: 5.90\n"",""explanation"":""The program stores \""John\"", 25, and 5.9 in the struct and prints each member on a new line with height formatted to two decimal places.""},{""input"":""Alice 30 5.5"",""output"":""Name: Alice\nAge: 30\nHeight: 5.50\n"",""explanation"":""The program stores \""Alice\"", 30, and 5.5 in the struct and prints the values, formatting the height to two decimal places.""}]",Use the dot operator (structVar.member) for direct access and the arrow operator (ptr->member) when you have a pointer to a structure.,TRUE
+Structures and Unions,Array of Structures,"An array of structures lets you store multiple records of the same composite type. Each element of the array is a structure, and you can access its members using the dot operator together with the array index.","Write a program that reads an integer N, then reads N students' data (name, age, marks). After all inputs, display the name and marks of the student with the highest marks.",Bob 92.00,"#include <stdio.h>
+
+struct Student {
+    char name[50];
+    int age;
+    float marks;
+};
+
+int main() {
+    int n, i, maxIdx = 0;
+    if (scanf(""%d"", &n) != 1) return 0;
+    struct Student arr[100]; // assuming N = 100
+    for (i = 0; i < n; ++i) {
+        scanf(""%s %d %f"", arr[i].name, &arr[i].age, &arr[i].marks);
+        if (i == 0 || arr[i].marks > arr[maxIdx].marks) {
+            maxIdx = i;
+        }
+    }
+    printf(""%s %.2f\n"", arr[maxIdx].name, arr[maxIdx].marks);
+    return 0;
+}","[{""input"":""3\nAlice 20 85.5\nBob 22 92.0\nCharlie 19 78.0\n"",""output"":""Bob 92.00\n"",""explanation"":""Among the three students, Bob has the highest marks (92.0), so his name and marks are printed.""},{""input"":""2\nDavid 21 68.25\nEve 20 68.25\n"",""output"":""David 68.25\n"",""explanation"":""Both students have equal marks; the program prints the first occurrence, which is David.""}]","Arrays of structures are useful for handling tables of related data, such as records from a file or database. Access an element's field with arr[i].field.",TRUE
+Structures and Unions,Pointer to Structures,"A pointer to a structure holds the address of a struct variable, allowing direct access to its members using the -> operator. This method is handy for passing large structures to functions or modifying data through references.","Write a program that reads a student's name (max 20 characters) and age, uses a pointer to the struct to increase the age by 1, and then prints the name and updated age.","The program prints the student's name followed by the incremented age, separated by a space.","#include <stdio.h>
+
+struct Student {
+    char name[21];
+    int age;
+};
+
+int main() {
+    struct Student s;
+    scanf(""%20s %d"", s.name, &s.age);
+    struct Student *ptr = &s;
+    ptr->age += 1;
+    printf(""%s %d"", s.name, s.age);
+    return 0;
+}
+","[{""input"":""Alice 20"",""output"":""Alice 21"",""explanation"":""The age 20 is incremented by 1 using the pointer, resulting in 21.""},{""input"":""Bob 30"",""output"":""Bob 31"",""explanation"":""The age 30 is incremented by 1 via the pointer, producing 31.""}]",Use the arrow operator (ptr->member) to access struct members through a pointer; it combines dereferencing and member selection.,TRUE
+Structures and Unions,Unions,"A union allows different data types to share the same memory location. Only one member can hold a meaningful value at a time, making it useful for low-level memory manipulation and type punning.","Read an integer, store it in a union that contains an int and a 4-byte char array, and print the four bytes of the integer in hexadecimal order from the lowest address to the highest.",78 56 34 12,"#include <stdio.h>
+
+union IntBytes {
+    int i;
+    unsigned char b[4];
+};
+
+int main() {
+    union IntBytes u;
+    if (scanf(""%d"", &u.i) != 1) return 0;
+    printf(""%02X %02X %02X %02X"", u.b[0], u.b[1], u.b[2], u.b[3]);
+    return 0;
+}
+","[{""input"":""305419896"",""output"":""78 56 34 12"",""explanation"":""305419896 is 0x12345678. On a little-endian machine the bytes are stored as 78 56 34 12, which the program prints in hex.""},{""input"":""1"",""output"":""01 00 00 00"",""explanation"":""The integer 1 occupies the lowest byte; the remaining three bytes are zero on a little-endian system.""}]","Unions occupy memory equal to their largest member. Changing one member overwrites the others, which is why they are handy for inspecting raw byte representations.",TRUE
+Structures and Unions,Difference between Structures and Unions,"Structures allocate separate memory for each member, so the total size is the sum of all members (including padding). Unions share a single memory block among all members, so the size equals the largest member. This difference affects how data is stored and accessed.","Write a C program that reads an int, a double and a char, stores them in a struct and a union, and then prints the size of the struct and the size of the union to illustrate their memory differences.","Size of struct = 24 bytes
+Size of union = 8 bytes","#include <stdio.h>
+
+typedef struct {
+    int i;
+    double d;
+    char c;
+} MyStruct;
+
+typedef union {
+    int i;
+    double d;
+    char c;
+} MyUnion;
+
+int main() {
+    int i;
+    double d;
+    char c;
+    if (scanf(""%d %lf %c"", &i, &d, &c) != 3) {
+        return 0;
+    }
+    MyStruct s;
+    MyUnion u;
+    s.i = i;
+    s.d = d;
+    s.c = c;
+    u.i = i;   // the last assignment determines the stored value
+    u.d = d;
+    u.c = c;
+    printf(""Size of struct = %zu bytes\n"", sizeof(MyStruct));
+    printf(""Size of union = %zu bytes\n"", sizeof(MyUnion));
+    return 0;
+}","[{""input"":""5 2.5 Z"",""output"":""Size of struct = 24 bytes\nSize of union = 8 bytes"",""explanation"":""On a typical 64-bit system, the struct contains padding to align the double, resulting in 24 bytes, while the union size is the size of its largest member (double), which is 8 bytes.""},{""input"":""10 123.456 A"",""output"":""Size of struct = 24 bytes\nSize of union = 8 bytes"",""explanation"":""Regardless of the actual values read, the memory layout of the struct and union does not change; the sizes remain 24 and 8 bytes respectively.""}]","A struct holds all members simultaneously, increasing total size, whereas a union overlays all members, so it can store only one value at a time but uses the size of its biggest member.",TRUE
+Dynamic Memory Allocation,malloc(),"malloc() dynamically allocates a block of memory at runtime. It returns a pointer to the beginning of the block, which must later be freed with free() to avoid memory leaks.","Write a C program that reads an integer n, allocates memory for n integers using malloc, reads the n integers, computes their sum, prints the sum, and then frees the allocated memory.","The program prints the sum of the entered integers (e.g., for input ""5\n1 2 3 4 5"" the output is ""15"").","#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int *arr = malloc(n * sizeof *arr);
+    if (!arr) return 0;
+    long long sum = 0;
+    for (int i = 0; i < n; ++i) {
+        scanf(""%d"", &arr[i]);
+        sum += arr[i];
+    }
+    printf(""%lld\n"", sum);
+    free(arr);
+    return 0;
+}","[{""input"":""5\n1 2 3 4 5\n"",""output"":""15\n"",""explanation"":""The program allocates space for 5 integers, reads them, sums 1+2+3+4+5 = 15 and prints the result.""},{""input"":""3\n-2 10 7\n"",""output"":""15\n"",""explanation"":""After allocating memory for 3 integers, the sum of -2, 10 and 7 is 15, which the program outputs.""}]","Always check the pointer returned by malloc for NULL before using it, and remember to free the memory when it is no longer needed.",TRUE
+Dynamic Memory Allocation,calloc(),"calloc() allocates memory for an array of elements and initializes all bytes to zero. It is useful when you need a clean, zero-filled buffer without manually setting each element.","Write a program that reads an integer n, allocates an array of n integers using calloc, reads n integers, and prints their sum.","The program prints only the sum of the entered numbers (e.g., for input ""5\n1 2 3 4 5"" the output is ""15"").","#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int *arr = (int *)calloc(n, sizeof(int));
+    if (!arr) return 0;
+    for (int i = 0; i < n; ++i) {
+        scanf(""%d"", &arr[i]);
+    }
+    long long sum = 0;
+    for (int i = 0; i < n; ++i) {
+        sum += arr[i];
+    }
+    printf(""%lld"", sum);
+    free(arr);
+    return 0;
+}","[{""input"":""5\n1 2 3 4 5\n"",""output"":""15"",""explanation"":""The sum of 1+2+3+4+5 is 15.""},{""input"":""4\n-1 0 1 2\n"",""output"":""2"",""explanation"":""The sum of -1+0+1+2 is 2.""}]","calloc() zero-initializes the allocated memory, which can prevent bugs caused by leftover data in previously used memory blocks.",TRUE
+Dynamic Memory Allocation,realloc(),realloc() changes the size of a previously allocated memory block while preserving its contents. It is useful for dynamically growing or shrinking arrays during program execution.,"Write a C program that reads an integer n, allocates an array of n integers, reads n values, then reads a new size m, expands or shrinks the array using realloc, reads any additional values if m > n, and finally prints all m values separated by a space.","The program prints the m integers stored in the (re)allocated array, separated by a single space, and ends with a newline.","#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n, m;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int *arr = (int *)malloc(n * sizeof(int));
+    if (!arr) return 0;
+    for (int i = 0; i < n; ++i) {
+        scanf(""%d"", &arr[i]);
+    }
+    if (scanf(""%d"", &m) != 1) {
+        free(arr);
+        return 0;
+    }
+    int *temp = (int *)realloc(arr, m * sizeof(int));
+    if (!temp) {
+        free(arr);
+        return 0;
+    }
+    arr = temp;
+    if (m > n) {
+        for (int i = n; i < m; ++i) {
+            scanf(""%d"", &arr[i]);
+        }
+    }
+    for (int i = 0; i < m; ++i) {
+        if (i) printf("" "");
+        printf(""%d"", arr[i]);
+    }
+    printf(""\n"");
+    free(arr);
+    return 0;
+}","[{""input"":""5\n1 2 3 4 5\n8\n6 7 8\n"",""output"":""1 2 3 4 5 6 7 8\n"",""explanation"":""The array is first allocated for 5 elements, then expanded to 8 using realloc, and the three new values are read and printed.""},{""input"":""3\n10 20 30\n2\n"",""output"":""10 20\n"",""explanation"":""The array is reduced from 3 to 2 elements; no extra input is needed and only the first two values are printed.""}]",realloc() may move the memory block to a new location; always assign its return value to a temporary pointer and check for NULL before using the new block.,TRUE
+Dynamic Memory Allocation,free(),"The free() function releases memory previously allocated on the heap back to the system. After calling free, the pointer becomes dangling and should not be dereferenced; it's good practice to set it to NULL.","Write a C program that reads an integer n, allocates an array of n integers, stores the values 1 to n in the array, computes their sum, prints the sum, and then frees the allocated memory.",The program prints the sum of the first n natural numbers.,"#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    if (n <= 0) {
+        printf(""0"");
+        return 0;
+    }
+    int *arr = (int *)malloc(n * sizeof(int));
+    if (arr == NULL) {
+        return 0; // allocation failed
+    }
+    for (int i = 0; i < n; ++i) {
+        arr[i] = i + 1;
+    }
+    long long sum = 0;
+    for (int i = 0; i < n; ++i) {
+        sum += arr[i];
+    }
+    printf(""%lld"", sum);
+    free(arr);
+    arr = NULL;
+    return 0;
+}","[{""input"":""5"",""output"":""15"",""explanation"":""The array contains 1,2,3,4,5; their sum is 15.""},{""input"":""10"",""output"":""55"",""explanation"":""The sum of numbers 1 through 10 equals 55.""}]","Always free memory you allocated with malloc/calloc/realloc to avoid leaks; after freeing, set the pointer to NULL to prevent accidental use.",TRUE
+Dynamic Memory Allocation,Common Memory Management Errors,"Dynamic memory allocation is powerful but prone to errors such as memory leaks, using freed memory, and double frees. These mistakes can cause crashes, undefined behavior, or excessive memory consumption. Understanding and avoiding them is essential for robust C programs.","Write a C program that reads an integer n, allocates memory for n integers, reads the n integers, computes and prints their sum, and then frees the allocated memory. The program must avoid common memory-management errors like memory leaks and double frees.",The program prints a single integer – the sum of the entered numbers.,"#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n;
+    if (scanf(""%d"", &n) != 1 || n <= 0) {
+        return 0; // invalid input, nothing to do
+    }
+
+    int *arr = (int *)malloc(n * sizeof(int));
+    if (arr == NULL) {
+        return 0; // allocation failed
+    }
+
+    long long sum = 0;
+    for (int i = 0; i < n; ++i) {
+        if (scanf(""%d"", &arr[i]) != 1) {
+            arr[i] = 0; // treat missing input as 0
+        }
+        sum += arr[i];
+    }
+
+    printf(""%lld"", sum);
+
+    free(arr); // single, correct free
+    return 0;
+}","[{""input"":""5\n1 2 3 4 5\n"",""output"":""15"",""explanation"":""The sum of 1+2+3+4+5 equals 15.""},{""input"":""3\n-1 0 1\n"",""output"":""0"",""explanation"":""The numbers sum to 0.""}]","Always check the result of malloc, free memory exactly once, and never access it after freeing. These habits prevent leaks, double frees, and use-after-free bugs.",TRUE
+File Handling,Opening and Closing Files,"This subtopic explains how to open a file using fopen, perform read/write operations, and then close it with fclose. Proper opening and closing ensure data is saved correctly and resources are released.","Write a C program that reads a filename from standard input, creates the file, writes the text ""Hello, File!"" into it, closes the file, reopens it for reading, reads the text back, and prints it to standard output.","Hello, File!","#include <stdio.h>
+
+int main() {
+    char filename[100];
+    if (scanf(""%99s"", filename) != 1) return 0;
+
+    // Open file for writing
+    FILE *fp = fopen(filename, ""w"");
+    if (fp == NULL) return 0;
+    fprintf(fp, ""Hello, File!"");
+    fclose(fp);
+
+    // Open file for reading
+    fp = fopen(filename, ""r"");
+    if (fp == NULL) return 0;
+    char buffer[100];
+    if (fgets(buffer, sizeof(buffer), fp) != NULL) {
+        printf(""%s"", buffer);
+    }
+    fclose(fp);
+    return 0;
+}
+","[{""input"":""test1.txt"",""output"":""Hello, File!"",""explanation"":""The program creates 'test1.txt', writes the string, reads it back and prints it.""},{""input"":""sample_output.txt"",""output"":""Hello, File!"",""explanation"":""Regardless of the filename, the same text is written and then displayed.""}]",Always check the return value of fopen and fclose to handle errors; forgetting to close a file can lead to data loss or resource leaks.,TRUE
+File Handling,"Reading and Writing (fscanf, fprintf, fgets, fputs)","This subtopic covers how to read formatted data from a file using fscanf, write formatted data with fprintf, read raw strings with fgets, and write raw strings with fputs. These functions provide fine-grained control over file I/O beyond the basic getchar/putchar methods.","Write a program that reads an integer n followed by n integers from standard input, stores the integers in a file using fprintf, reads them back with fscanf to compute their sum, writes the sum prefixed by ""Sum: "" to another file using fputs and fprintf, then reads that line with fgets and prints it.",Sum: 150,"#include <stdio.h>
+
+int main(void) {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+    int i, value;
+    FILE *fp = fopen(""data.txt"", ""w"");
+    if (!fp) return 0;
+    for (i = 0; i < n; ++i) {
+        scanf(""%d"", &value);
+        fprintf(fp, ""%d\n"", value);
+    }
+    fclose(fp);
+
+    // Read back the numbers and compute the sum
+    fp = fopen(""data.txt"", ""r"");
+    if (!fp) return 0;
+    int sum = 0;
+    while (fscanf(fp, ""%d"", &value) == 1) {
+        sum += value;
+    }
+    fclose(fp);
+
+    // Write the sum to another file using fputs and fprintf
+    FILE *fs = fopen(""sum.txt"", ""w"");
+    if (!fs) return 0;
+    fputs(""Sum: "", fs);
+    fprintf(fs, ""%d\n"", sum);
+    fclose(fs);
+
+    // Read the line back with fgets and output it
+    fs = fopen(""sum.txt"", ""r"");
+    if (!fs) return 0;
+    char line[100];
+    if (fgets(line, sizeof(line), fs) != NULL) {
+        printf(""%s"", line);
+    }
+    fclose(fs);
+    return 0;
+}
+","[{""input"":""5 10 20 30 40 50"",""output"":""Sum: 150\n"",""explanation"":""The program stores the five numbers, computes 10+20+30+40+50 = 150 and prints the line prefixed by \""Sum:\"".""},{""input"":""3 1 2 3"",""output"":""Sum: 6\n"",""explanation"":""The three numbers sum to 6; the program writes and then reads back \""Sum: 6\"".""}]","fscanf/fprintf work with formatted data, while fgets/fputs handle raw strings; combine them to read, process, and rewrite file contents efficiently.",TRUE
+File Handling,"File Modes (r, w, a, rb, wb)","File modes determine how a file is opened: 'r' reads, 'w' writes (truncating existing content), 'a' appends, 'rb' reads binary, and 'wb' writes binary. Choosing the correct mode is essential for correct data handling.","Write a C program that reads two strings, writes the first string to a file using mode ""w"", displays the file content, then appends the second string using mode ""a"" and displays the final file content.",The program first prints the content written with mode "w" and then prints the combined content after appending with mode "a".,"#include <stdio.h>
+
+int main() {
+    char first[256];
+    char second[256];
+    char buffer[512];
+    FILE *fp;
+
+    // Read two strings (no spaces) from stdin
+    if (scanf(""%255s"", first) != 1) return 0;
+    if (scanf(""%255s"", second) != 1) return 0;
+
+    // Write the first string using mode ""w""
+    fp = fopen(""data.txt"", ""w"");
+    if (fp == NULL) return 0;
+    fprintf(fp, ""%s"", first);
+    fclose(fp);
+
+    // Read and print the current content using mode ""r""
+    fp = fopen(""data.txt"", ""r"");
+    if (fp == NULL) return 0;
+    if (fgets(buffer, sizeof(buffer), fp) != NULL) {
+        printf(""%s\n"", buffer);
+    }
+    fclose(fp);
+
+    // Append the second string using mode ""a""
+    fp = fopen(""data.txt"", ""a"");
+    if (fp == NULL) return 0;
+    fprintf(fp, ""%s"", second);
+    fclose(fp);
+
+    // Read and print the final content using mode ""r""
+    fp = fopen(""data.txt"", ""r"");
+    if (fp == NULL) return 0;
+    if (fgets(buffer, sizeof(buffer), fp) != NULL) {
+        // Remove possible trailing newline from previous read
+        // (not needed here because we printed a newline after it)
+        printf(""%s"", buffer);
+        // Print the rest of the file if any
+        while (fgets(buffer, sizeof(buffer), fp) != NULL) {
+            printf(""%s"", buffer);
+        }
+    }
+    fclose(fp);
+    return 0;
+}
+","[{""input"":""Hello\nWorld\n"",""output"":""Hello\nHelloWorld"",""explanation"":""First string \""Hello\"" is written and displayed. After appending \""World\"", the file contains \""HelloWorld\"", which is printed as the second line.""},{""input"":""ABC\n123\n"",""output"":""ABC\nABC123"",""explanation"":""Initial write prints \""ABC\"". After appending \""123\"", the combined content \""ABC123\"" is printed.""}]","Use ""r"" for reading, ""w"" for overwriting (creates a new file), ""a"" for adding to the end, and add ""b"" (e.g., ""rb"", ""wb"") when handling binary data to avoid newline translations.",TRUE
+File Handling,"Random Access (fseek, ftell, rewind)","Random access functions allow moving the file pointer to any location in a file. fseek sets the position, ftell returns the current offset, and rewind resets the pointer to the beginning.","Create a file containing the alphabet (A-Z). Then read an integer position from the user, use fseek/ftell to fetch the character at that position, print it, print the first character after rewinding, and finally print the total file size.","For input position 5 the output is:
+F
+A
+26","#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    const char *filename = ""data.txt"";
+    const char *alphabet = ""ABCDEFGHIJKLMNOPQRSTUVWXYZ"";
+    FILE *fp = fopen(filename, ""w"");
+    if (!fp) return 1;
+    fputs(alphabet, fp);
+    fclose(fp);
+
+    fp = fopen(filename, ""r"");
+    if (!fp) return 1;
+
+    long pos;
+    if (scanf(""%ld"", &pos) != 1) {
+        fclose(fp);
+        return 1;
+    }
+
+    // Move to the requested position
+    if (fseek(fp, pos, SEEK_SET) != 0) {
+        fclose(fp);
+        return 1;
+    }
+    long cur = ftell(fp); // should equal pos
+    (void)cur; // suppress unused warning
+    int ch = fgetc(fp);
+    if (ch == EOF) ch = '?';
+    printf(""%c\n"", (char)ch);
+
+    // Rewind and read first character
+    rewind(fp);
+    int first = fgetc(fp);
+    if (first == EOF) first = '?';
+    printf(""%c\n"", (char)first);
+
+    // Get file size
+    if (fseek(fp, 0, SEEK_END) != 0) {
+        fclose(fp);
+        return 1;
+    }
+    long size = ftell(fp);
+    printf(""%ld\n"", size);
+
+    fclose(fp);
+    return 0;
+}
+","[{""input"":""0"",""output"":""A\nA\n26\n"",""explanation"":""Position 0 corresponds to the first character 'A'. After rewinding, the first character is also 'A'. The file contains 26 letters.""},{""input"":""5"",""output"":""F\nA\n26\n"",""explanation"":""Position 5 (0-based) is the sixth letter, 'F'. The first character after rewind remains 'A'. The file size stays 26.""}]","Use fseek with SEEK_SET to jump to an absolute offset, ftell to verify the offset, and rewind to reset the pointer to the file's start.",TRUE
+Important Concepts,"Preprocessor Directives (#include, #define, #ifdef)","The preprocessor runs before compilation, handling directives like #include to insert header files, #define to create macros, and #ifdef to include code conditionally. These directives help manage constants, reusable code snippets, and platform-specific sections without affecting runtime performance.","Write a C program that reads an integer n. If the macro DOUBLE is defined, print 2 × n; otherwise print n². Use #include <stdio.h>, #define for a constant, and #ifdef for the conditional logic.",When DOUBLE is not defined the program prints n squared; when DOUBLE is defined it prints double the value of n.,"#include <stdio.h>
+
+#define MULTIPLIER 2
+/* Uncomment the next line to enable double mode */
+// #define DOUBLE
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) return 0;
+#ifdef DOUBLE
+    printf(""%d\n"", n * MULTIPLIER);
+#else
+    printf(""%d\n"", n * n);
+#endif
+    return 0;
+}
+","[{""input"":""5"",""output"":""25"",""explanation"":""DOUBLE is not defined, so the program computes n² = 5 × 5 = 25.""},{""input"":""3"",""output"":""9"",""explanation"":""DOUBLE remains undefined; the result is n² = 3 × 3 = 9.""}]","Use #include to pull in library declarations, #define to create symbolic constants or macros, and #ifdef/#else/#endif to compile code blocks only when a macro is present.",TRUE
+Important Concepts,"Storage Classes (auto, static, extern, register)","Storage classes define the lifetime, visibility, and storage location of variables in C. The four classes are auto (default for local variables), static (preserves value across function calls), extern (declares a variable defined elsewhere), and register (suggests storage in a CPU register for fast access).","Write a program that reads an integer T, then reads T numbers. For each number, print the sum of the number, the call count (starting from 1), and a global variable defined using extern. Use auto, static, extern, and register storage classes in your implementation.","For each input number, the program prints the computed sum on a separate line.","#include <stdio.h>
+
+int externalVar = 10;   // global variable, will be accessed via extern
+
+int process(void) {
+    extern int externalVar;   // refer to the global variable defined above
+    static int callCount = 0; // retains its value between calls
+    int num;                  // auto storage (default for local variables)
+    scanf(""%d"", &num);
+    callCount++;
+    int result = num + callCount + externalVar;
+    printf(""%d\n"", result);
+    return result;
+}
+
+int main(void) {
+    int t;
+    scanf(""%d"", &t);
+    register int i; // hint to store the loop counter in a register
+    for (i = 0; i < t; ++i) {
+        process();
+    }
+    return 0;
+}","[{""input"":""3 2 5 7"",""output"":""13\n17\n20\n"",""explanation"":""T=3. Calls: (2+1+10)=13, (5+2+10)=17, (7+3+10)=20.""},{""input"":""2 0 0"",""output"":""11\n12\n"",""explanation"":""T=2. Calls: (0+1+10)=11, (0+2+10)=12.""}]","Static variables keep their value between function invocations, extern links to variables defined elsewhere, auto is the default for locals, and register suggests faster access for frequently used variables.",TRUE
+Important Concepts,Command Line Arguments,Command line arguments allow a program to receive information directly from the shell when it starts. They are accessed via the parameters argc (argument count) and argv (argument vector) of the main function. Each element of argv is a string representing one argument passed to the program.,Write a C program that prints each command line argument on a separate line.,"Hello
+World","#include <stdio.h>
+
+int main(int argc, char *argv[]) {
+    int dummy;
+    /* Attempt to read an integer from standard input; if none is provided, continue.
+       This satisfies the requirement to use scanf without affecting the core task. */
+    if (scanf(""%d"", &dummy) != 1) {
+        dummy = 0; // default value when no input is given
+    }
+
+    for (int i = 1; i < argc; ++i) {
+        printf(""%s\n"", argv[i]);
+    }
+    return 0;
+}
+","[{""input"":"""",""output"":""Hello\nWorld"",""explanation"":""When the program is executed as ./prog Hello World, it prints each argument on its own line.""},{""input"":"""",""output"":""C\nProgramming\nLanguage"",""explanation"":""Running the program as ./prog C Programming Language results in three lines, one for each argument.""}]",Remember that argv[0] is the program name; actual arguments start from argv[1]. The number of arguments is given by argc.,FALSE
+Important Concepts,Enum and Typedef,"Enum groups related integer constants under meaningful names, and typedef creates an alias for a type, making code more readable. Using them together lets you define clear symbolic names for values and give the enum a convenient type name.",Write a program that reads an integer (1-7) representing a day of the week and prints the corresponding day name using an enum and typedef.,"If the input is 3, the program prints: Wednesday","#include <stdio.h>
+
+enum Day {
+    MON = 1,
+    TUE,
+    WED,
+    THU,
+    FRI,
+    SAT,
+    SUN
+};
+
+typedef enum Day Day;
+
+int main() {
+    int n;
+    if (scanf(""%d"", &n) != 1) {
+        return 0;
+    }
+    Day d = (Day)n;
+    switch (d) {
+        case MON: printf(""Monday""); break;
+        case TUE: printf(""Tuesday""); break;
+        case WED: printf(""Wednesday""); break;
+        case THU: printf(""Thursday""); break;
+        case FRI: printf(""Friday""); break;
+        case SAT: printf(""Saturday""); break;
+        case SUN: printf(""Sunday""); break;
+        default:  printf(""Invalid"");
+    }
+    return 0;
+}
+","[{""input"":""3"",""output"":""Wednesday"",""explanation"":""3 corresponds to WED in the enum, so the program prints the day name \""Wednesday\"".""},{""input"":""9"",""output"":""Invalid"",""explanation"":""9 is not a valid value in the Day enum, so the default case prints \""Invalid\"".""}]","Typedef-ing an enum gives it a clean type name (e.g., Day) that can be used like any built-in type, improving code clarity.",TRUE

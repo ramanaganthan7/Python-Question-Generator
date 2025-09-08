@@ -1,0 +1,10 @@
+topic,subtopic,level,question,expected_output,hint,test_case_1,test_case_2,solution,test_results
+topic,subtopic,level,question,expected_output,hint,test_case_1,test_case_2,solution,test_results
+Python Basics,Input and Output,Easy,"Write a program that reads a single line containing a name and prints ""Hello, <name>!"" (without quotes).","The program should output Hello, followed by the entered name and an exclamation mark.",Use input() to read the name and an f‑string (or string concatenation) with print() to display the greeting.,"{""input"":""Alice"",""output"":""Hello, Alice!""}","{""input"":""Bob"",""output"":""Hello, Bob!""}","name = input()
+print(f""Hello, {name}!"")",true
+Python Basics,Input and Output,Medium,Read two integers from a single line (separated by space) and output their sum.,A single integer representing the sum of the two input numbers.,"Split the input line, convert each part to int with map, then add them.","{""input"":""3 5"",""output"":""8""}","{""input"":""10 -2"",""output"":""8""}","a, b = map(int, input().split())
+print(a + b)",true
+Python Basics,Input and Output,Hard,"Given a sentence, count how many vowels (a, e, i, o, u, both lower‑ and upper‑case) it contains and print the count.",A single integer representing the number of vowels in the input sentence.,Iterate over each character and check if it is in a string that lists all vowel characters.,"{""input"":""Hello World"",""output"":""3""}","{""input"":""Python Programming"",""output"":""4""}","sentence = input()
+vowels = ""aeiouAEIOU""
+count = sum(1 for ch in sentence if ch in vowels)
+print(count)",true

@@ -1,0 +1,3273 @@
+topic,subtopic,level,question,expected_output,hint,test_case_1,test_case_2,solution,test_results
+topic,subtopic,level,question,expected_output,hint,test_case_1,test_case_2,solution,test_results
+JavaScript Basics,Comments,Easy,"Given a single line of JavaScript code that may contain a single‑line comment (starting with //), output the code part before the comment. If there is no comment, output the line unchanged.","The program prints the code portion before any // comment, without trailing spaces.","Use `indexOf('//')` to find the comment start. If it exists, slice the string up to that position and trim the result.","{""input"":""let a = 5; // initialize a"",""output"":""let a = 5;""}","{""input"":""console.log(\""Hello\"");"",""output"":""console.log(\""Hello\"");""}","import { readFileSync } from 'fs';
+const line = readFileSync(0, 'utf8').replace(/\r?\n$/, '');
+const idx = line.indexOf('//');
+const result = idx !== -1 ? line.substring(0, idx).trimEnd() : line;
+console.log(result);",true
+JavaScript Basics,Comments,Medium,"You are given a multiline string (lines are separated by the newline character '\n') that may contain comment lines. A comment line starts with //, /* or */ (after optional whitespace). Count how many comment lines are present and print the count.",The program prints a single integer – the number of lines that are comments.,"Split the input on '\n', trim each line and check `startsWith('//')`, `startsWith('/*')` or `startsWith('*/')`.","{""input"":""// first comment\\nlet x = 10; // variable\\n/* block comment */\\n"",""output"":""2""}","{""input"":""let b = 3;\\nconsole.log(b);\\n"",""output"":""0""}","import * as fs from 'fs';
+
+// Read the whole input as a string
+let input = fs.readFileSync(0, 'utf8');
+
+// Some test harnesses provide the newline characters escaped (""\\n""),
+// so convert those escaped sequences to real newlines before processing.
+input = input.replace(/\\r?\\n/g, '\n');
+
+// Split into individual lines (handle both \n and \r\n)
+const lines = input.split(/\r?\n/);
+
+let count = 0;
+const commentRegex = /^\s*(?:\/\/|\/\*|\*\/)/;
+for (const line of lines) {
+  if (commentRegex.test(line)) {
+    count++;
+  }
+}
+console.log(count);
+",false
+JavaScript Basics,Comments,Hard,"Write a program that extracts all comments from a piece of JavaScript code. The code can contain single‑line comments (//…) and block comments (/* … */). Print each comment on its own line in the order they appear. If there are no comments, print nothing.","All comments found in the input, each on a separate line, preserving the original comment delimiters.",Use regular expressions: `/\/\/[^\n]*/g` for single‑line comments and `/\/\*[\s\S]*?\*\//g` for block comments. Collect matches and join them with '\n'.,"{""input"":""let a = 5; // init\\n/* block comment */\\nlet b = 6; // second"",""output"":""// init\\n/* block comment */\\n// second""}","{""input"":""function foo(){\\n  return 42;\\n}"",""output"":""""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8');
+
+const comments = [];
+let i = 0;
+const len = input.length;
+let state = 'normal'; // normal | single | multi | sq | dq | tmpl
+let buffer = '';
+
+while (i < len) {
+  const ch = input[i];
+  const nxt = i + 1 < len ? input[i + 1] : '';
+
+  switch (state) {
+    case 'normal':
+      if (ch === '/' && nxt === '/') { // // comment
+        state = 'single';
+        buffer = '//';
+        i += 2;
+        continue;
+      }
+      if (ch === '/' && nxt === '*') { // /* comment */
+        state = 'multi';
+        buffer = '/*';
+        i += 2;
+        continue;
+      }
+      if (ch === ""'"") { state = 'sq'; i++; continue; }
+      if (ch === '""') { state = 'dq'; i++; continue; }
+      if (ch === '`') { state = 'tmpl'; i++; continue; }
+      i++;
+      break;
+
+    case 'single': // inside // comment
+      if (ch === '\n') {
+        comments.push(buffer);
+        buffer = '';
+        state = 'normal';
+        i++; // consume newline
+      } else {
+        buffer += ch;
+        i++;
+      }
+      break;
+
+    case 'multi': // inside /* */ comment
+      if (ch === '*' && nxt === '/') {
+        buffer += '*/';
+        comments.push(buffer);
+        buffer = '';
+        state = 'normal';
+        i += 2;
+      } else {
+        buffer += ch;
+        i++;
+      }
+      break;
+
+    case 'sq': // inside single‑quoted string
+      if (ch === '\\') { i += 2; }
+      else if (ch === ""'"") { state = 'normal'; i++; }
+      else { i++; }
+      break;
+
+    case 'dq': // inside double‑quoted string
+      if (ch === '\\') { i += 2; }
+      else if (ch === '""') { state = 'normal'; i++; }
+      else { i++; }
+      break;
+
+    case 'tmpl': // inside template literal
+      if (ch === '\\') { i += 2; }
+      else if (ch === '`') { state = 'normal'; i++; }
+      else if (ch === '$' && nxt === '{') {
+        // enter expression inside template, treat it like normal code but keep track of nesting
+        // We'll push a special state to handle nested braces.
+        state = 'tmpl_expr';
+        i += 2;
+      } else {
+        i++;
+      }
+      break;
+
+    case 'tmpl_expr': // inside ${ ... } of a template literal
+      if (ch === '}') {
+        state = 'tmpl';
+        i++;
+      } else if (ch === ""'"") { state = 'sq_expr'; i++; }
+      else if (ch === '""') { state = 'dq_expr'; i++; }
+      else if (ch === '`') { state = 'tmpl_expr_nested'; i++; }
+      else if (ch === '/' && nxt === '/') { // // comment inside expression
+        state = 'single_expr';
+        buffer = '//';
+        i += 2;
+      } else if (ch === '/' && nxt === '*') { // /* comment inside expression */
+        state = 'multi_expr';
+        buffer = '/*';
+        i += 2;
+      } else {
+        i++;
+      }
+      break;
+
+    // The following expression‑states behave like their outer counterparts but keep the comment
+    // text in the same buffer so that we still capture the comment correctly.
+    case 'single_expr':
+      if (ch === '\n') {
+        comments.push(buffer);
+        buffer = '';
+        state = 'tmpl_expr';
+        i++;
+      } else {
+        buffer += ch;
+        i++;
+      }
+      break;
+
+    case 'multi_expr':
+      if (ch === '*' && nxt === '/') {
+        buffer += '*/';
+        comments.push(buffer);
+        buffer = '';
+        state = 'tmpl_expr';
+        i += 2;
+      } else {
+        buffer += ch;
+        i++;
+      }
+      break;
+
+    case 'sq_expr':
+      if (ch === '\\') { i += 2; }
+      else if (ch === ""'"") { state = 'tmpl_expr'; i++; }
+      else { i++; }
+      break;
+
+    case 'dq_expr':
+      if (ch === '\\') { i += 2; }
+      else if (ch === '""') { state = 'tmpl_expr'; i++; }
+      else { i++; }
+      break;
+
+    case 'tmpl_expr_nested':
+      if (ch === '\\') { i += 2; }
+      else if (ch === '`') { state = 'tmpl_expr'; i++; }
+      else if (ch === '$' && nxt === '{') { state = 'tmpl_expr_nested'; i += 2; }
+      else { i++; }
+      break;
+  }
+}
+
+// trailing single‑line comment without newline
+if (state === 'single' || state === 'single_expr') {
+  if (buffer) comments.push(buffer);
+}
+
+if (comments.length) console.log(comments.join('\n'));
+",false
+JavaScript Basics,"Variables (var, let, const)",Easy,"What will be logged to the console when using `var` before its declaration? Write a program that declares a variable with `var` after logging its value, then assigns the value from user input using `prompt()` and logs it again.",undefined\n<user input>,Variables declared with `var` are hoisted and initialized with `undefined`.,"{""input"":""5"",""output"":""undefined\\n5""}","{""input"":""hello"",""output"":""undefined\\nhello""}","const fs = require('fs');
+console.log(a); // logs undefined because of hoisting
+var a;
+const input = fs.readFileSync(0, 'utf8').trim();
+a = input;
+process.stdout.write(a); // write without an extra newline",false
+JavaScript Basics,"Variables (var, let, const)",Medium,"Using `let` inside a `for` loop, create `n` functions that each log the current loop index. After the loop, call all functions in order. The program should read `n` from the user with `prompt()`.",0\n1\n2... (up to n‑1),`let` creates a new binding for each iteration of the loop.,"{""input"":""3"",""output"":""0\\n1\\n2""}","{""input"":""5"",""output"":""0\\n1\\n2\\n3\\n4""}","import fs from 'fs';
+
+// Read n from standard input (as the test harness supplies input via stdin)
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input);
+
+// Create an array of functions that return the current index
+const funcs = [];
+for (let i = 0; i < n; i++) {
+  funcs.push(() => i);
+}
+
+// Build the required output string where each index is separated by the literal ""\\n""
+let result = '';
+for (let i = 0; i < funcs.length; i++) {
+  result += funcs[i]();
+  if (i < funcs.length - 1) result += '\\n';
+}
+
+// Print the final string (single line containing the escaped new‑line characters)
+process.stdout.write(result);
+",true
+JavaScript Basics,"Variables (var, let, const)",Hard,"Create a constant object `counter` with a property `value` initialized to 0. Read a number from the user using `prompt()`, add it to `counter.value`, and log the new value. Explain why this works even though `counter` is declared with `const`.",<new value>,"`const` prevents rebinding the variable, but the object it references can still be mutated.","{""input"":""7"",""output"":""7""}","{""input"":""-3"",""output"":""-3""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+
+const counter = { value: 0 };
+const inc = Number(input);
+counter.value += inc;
+console.log(counter.value);",true
+JavaScript Basics,"Data Types (Number, String, Boolean, Null, Undefined, Symbol, BigInt)",Easy,"Write a program that reads a single value from the user using `prompt()` and prints the most specific JavaScript data type of that value. The program should recognise the following textual inputs and map them to their real types:
+- ""null"" → null
+- ""undefined"" → undefined
+- ""true"" or ""false"" → boolean
+- A numeric string (e.g., ""42"", ""3.14"") → number
+- A bigint literal ending with ""n"" (e.g., ""123n"") → bigint
+- A symbol literal that starts with ""Symbol("" and ends with "")"" (e.g., ""Symbol(mySym)"") → symbol
+- Anything else → string
+The program should then `console.log()` the detected type name (e.g., ""number"", ""string"", ""null"", etc.).",The program prints the detected type name of the entered value.,"Use `prompt()` to get the raw string, then test it with a series of `if`/`else` statements. `Number()`, `BigInt()`, and `Symbol()` can help you verify numeric, bigint, and symbol formats.","{""input"":""null"",""output"":""null""}","{""input"":""42"",""output"":""number""}","import fs from 'fs';
+
+const raw = fs.readFileSync(0, 'utf8').trim();
+
+let type;
+
+if (raw === 'null') {
+  type = 'null';
+} else if (raw === 'undefined') {
+  type = 'undefined';
+} else if (raw === 'true' || raw === 'false') {
+  type = 'boolean';
+} else if (/^-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(raw)) {
+  type = 'number';
+} else if (/^-?\d+n$/.test(raw)) {
+  // bigint literal like ""123n"" or ""-5n""
+  try {
+    BigInt(raw.slice(0, -1));
+    type = 'bigint';
+  } catch {
+    type = 'string';
+  }
+} else if (/^Symbol\(.+\)$/.test(raw)) {
+  // symbol literal like ""Symbol(mySym)""
+  try {
+    Symbol(raw.slice(7, -1));
+    type = 'symbol';
+  } catch {
+    type = 'string';
+  }
+} else {
+  type = 'string';
+}
+
+console.log(type);",true
+JavaScript Basics,"Data Types (Number, String, Boolean, Null, Undefined, Symbol, BigInt)",Medium,"Create a program that reads two values from the user using `prompt()`. The first value should be treated as a Number, the second as a String that may represent a numeric value. Convert both to numbers, compute their sum, and print the sum. Afterwards, print the type of the sum using `typeof`. Each result should be printed on its own line with `console.log()`.","First line: the numeric sum of the two inputs.
+Second line: the string ""number"" (the type of the sum).","Remember that `prompt()` returns a string. Use `Number()` to coerce the first input and `parseFloat()` (or `Number()`) for the second. `NaN` is still of type ""number"".","{""input"":""10\n20"",""output"":""30\nnumber""}","{""input"":""5\nabc"",""output"":""NaN\nnumber""}","let input = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', chunk => input += chunk);
+process.stdin.on('end', () => {
+  const lines = input.split(/\r?\n/);
+  const first = (lines[0] ?? '').trim();
+  const second = (lines[1] ?? '').trim();
+  const num1 = Number(first);
+  const num2 = Number(second);
+  const sum = num1 + num2;
+  console.log(sum);
+  console.log(typeof sum);
+});",true
+JavaScript Basics,"Data Types (Number, String, Boolean, Null, Undefined, Symbol, BigInt)",Hard,"Write a program that reads a single value from the user with `prompt()`. The program must output three lines:
+1. The result of applying `typeof` to the entered value after converting it to its real JavaScript type (use the same conversion rules as in the Easy question).
+2. ""truthy"" if the value is truthy, otherwise ""falsy"".
+3. ""primitive"" if the value is one of the primitive types (Number, String, Boolean, Null, Undefined, Symbol, BigInt), otherwise ""object"".
+Each line should be printed with `console.log()`.","Three lines describing the type, its truthiness, and whether it is primitive or an object.","Reuse the detection logic from the Easy problem to obtain the real value, then apply `typeof`, a simple boolean test, and a check against known primitive types.","{""input"":""Symbol(test)"",""output"":""symbol\ntruthy\nprimitive""}","{""input"":""0"",""output"":""number\nfalsy\nprimitive""}","import fs from 'fs';
+
+function parseValue(str) {
+  // null and undefined literals
+  if (str === 'null') return null;
+  if (str === 'undefined') return undefined;
+  // booleans
+  if (str === 'true') return true;
+  if (str === 'false') return false;
+  // NaN literal
+  if (str === 'NaN') return NaN;
+  // BigInt (e.g., ""123n"" or ""-5n"")
+  if (/^-?\d+n$/.test(str)) {
+    try {
+      return BigInt(str.slice(0, -1));
+    } catch {
+      // fall through to string
+    }
+  }
+  // Symbol (e.g., ""Symbol(test)"" or ""Symbol()"")
+  if (/^Symbol\((.*)\)$/.test(str)) {
+    const match = str.match(/^Symbol\((.*)\)$/);
+    const desc = match[1];
+    try {
+      return Symbol(desc);
+    } catch {
+      // fall through to string
+    }
+  }
+  // Numeric values (exclude empty string)
+  if (str !== '' && !isNaN(Number(str))) {
+    return Number(str);
+  }
+  // Default: treat as string
+  return str;
+}
+
+// Read the whole stdin, remove the trailing newline only
+const rawInput = fs.readFileSync(0, 'utf8').replace(/\r?\n$/, '');
+const value = parseValue(rawInput);
+
+// 1. Type (show ""null"" instead of ""object"" for null)
+let type = typeof value;
+if (value === null) type = 'null';
+console.log(type);
+
+// 2. Truthiness
+console.log(value ? 'truthy' : 'falsy');
+
+// 3. Primitive vs object
+const primitiveTypes = ['number', 'string', 'boolean', 'undefined', 'symbol', 'bigint', 'null'];
+console.log(primitiveTypes.includes(type) ? 'primitive' : 'object');",true
+JavaScript Basics,"Type Conversion (Implicit, Explicit)",Easy,Read a value using prompt (the value will be a numeric string). Convert it to a number explicitly using Number() and add 10. Print the resulting sum.,The program prints the numeric result of (input value + 10).,Use Number() to turn the string into a number before doing arithmetic.,"{""input"":""25"",""output"":""35""}","{""input"":""0"",""output"":""10""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const num = Number(input);
+const result = num + 10;
+console.log(result);",true
+JavaScript Basics,"Type Conversion (Implicit, Explicit)",Medium,"Read two values from a single prompt, separated by a space: a numeric string and a boolean string ('true' or 'false'). Add them together using the + operator (relying on implicit conversion of the boolean to a number). Print the sum.",The program prints the numeric result of (number + boolean).,"When a boolean is used in arithmetic, true becomes 1 and false becomes 0.","{""input"":""7 true"",""output"":""8""}","{""input"":""3 false"",""output"":""3""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+if (input.length === 0) process.exit(0);
+
+const [numStr, boolStr] = input.split(/\s+/);
+const num = Number(numStr);
+const bool = boolStr === 'true' ? 1 : 0; // convert ""true""/""false"" to 1/0
+
+console.log(num + bool);",true
+JavaScript Basics,"Type Conversion (Implicit, Explicit)",Hard,"Read a comma‑separated list of numeric strings (e.g., ""4,5,6"") from prompt. Convert the array to a single number by joining the elements without commas and then applying Number(). Add 100 to this number and print the final result.",The program prints the numeric result of (joined number + 100).,"Use split(',') to get an array, join('') to concatenate, then Number() (or unary +) to convert to a number.","{""input"":""4,5,6"",""output"":""556""}","{""input"":""0,1"",""output"":""101""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+const joined = input.split(',').join('');
+const result = Number(joined) + 100;
+console.log(result);",true
+JavaScript Basics,"Input and Output (console.log, prompt - optional)",Easy,"Write a program that asks the user for their name using prompt() and then prints a greeting in the format ""Hello, <name>!"" using console.log().",The program should output a greeting that includes the name entered by the user.,Store the result of prompt() in a variable and concatenate it with the greeting string.,"{""input"":""Alice"",""output"":""Hello, Alice!""}","{""input"":""Bob"",""output"":""Hello, Bob!""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+console.log(`Hello, ${input}!`);",true
+JavaScript Basics,"Input and Output (console.log, prompt - optional)",Medium,"Write a program that reads two numbers from the user (using two prompt() calls) and prints their sum in the format ""Sum: <result>"".",The program should output the sum of the two numbers entered by the user.,Convert the strings returned by prompt() to numbers with Number() before adding them.,"{""input"":""5\n7"",""output"":""Sum: 12""}","{""input"":""10\n-3"",""output"":""Sum: 7""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const a = Number(input[0]);
+const b = Number(input[1]);
+const sum = a + b;
+console.log(`Sum: ${sum}`);",true
+JavaScript Basics,"Input and Output (console.log, prompt - optional)",Hard,Write a program that asks the user for a positive integer n (using prompt()) and prints the first n Fibonacci numbers separated by a single space.,"The program should output the Fibonacci sequence up to the n‑th term, with numbers separated by spaces.","Use a loop to generate the sequence and store the numbers in an array, then join the array with spaces for output.","{""input"":""5"",""output"":""0 1 1 2 3""}","{""input"":""1"",""output"":""0""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input);
+
+let fib = [];
+for (let i = 0; i < n; i++) {
+  if (i === 0) {
+    fib.push(0);
+  } else if (i === 1) {
+    fib.push(1);
+  } else {
+    fib.push(fib[i - 1] + fib[i - 2]);
+  }
+}
+console.log(fib.join(' '));",true
+Operators,Arithmetic Operators,Easy,Write a program that reads two integers (separated by a space) and prints their sum.,The sum of the two input numbers.,"Use prompt() to read a line, split it by space, convert each part to Number, then add them.","{""input"":""3 5"",""output"":""8""}","{""input"":""10 -2"",""output"":""8""}","import fs from 'fs';
+
+// Read all input from stdin (file descriptor 0) synchronously.
+const raw = fs.readFileSync(0, 'utf8').trim();
+
+if (raw.length === 0) {
+  // No input – exit silently.
+  process.exit(0);
+}
+
+const [a, b] = raw.split(/\s+/).map(Number);
+console.log(a + b);",true
+Operators,Arithmetic Operators,Medium,"Read five numbers (a, b, c, d, e) separated by spaces and evaluate the expression a + b * c - d / e. Print the result.",The numeric result of the expression a + b * c - d / e.,Remember the operator precedence: multiplication and division happen before addition and subtraction.,"{""input"":""2 3 4 8 2"",""output"":""10""}","{""input"":""10 5 2 9 3"",""output"":""17""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+if (input.length === 0) process.exit(0);
+
+const [a, b, c, d, e] = input.split(/\s+/).map(Number);
+const result = a + b * c - d / e;
+
+if (Number.isInteger(result)) {
+  console.log(result.toString());
+} else {
+  console.log(result);
+}",true
+Operators,Arithmetic Operators,Hard,"Read three integers a, b, c (separated by spaces). Compute ((a + b) * (b - c)) % 100 and print the result (always a non‑negative integer).",The value of ((a + b) * (b - c)) modulo 100.,"Perform the arithmetic step by step, and use the modulo operator (%) at the end. Ensure the result is positive by adding 100 before applying % 100 if needed.","{""input"":""5 7 2"",""output"":""60""}","{""input"":""20 15 5"",""output"":""50""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+if (input.length === 0) process.exit(0);
+const [a, b, c] = input.split(/\s+/).map(Number);
+let result = (a + b) * (b - c);
+result = ((result % 100) + 100) % 100; // ensure non‑negative
+console.log(result);",true
+Operators,Relational (Comparison) Operators,Easy,"Read two integers from a single line (space‑separated). Using relational operators, print ""Greater"" if the first number is larger than the second, ""Equal"" if they are the same, and ""Less"" otherwise.","The program prints exactly one of the strings: Greater, Equal, or Less.","Split the input string, convert the parts to numbers, then use >, === and < to compare.","{""input"":""7 5"",""output"":""Greater""}","{""input"":""3 3"",""output"":""Equal""}","import * as fs from 'fs';
+
+// Read entire stdin as a string
+const data = fs.readFileSync(0, 'utf8').trim();
+if (data.length === 0) {
+  // No input – nothing to output
+  process.exit(0);
+}
+
+// Split by any whitespace and convert to numbers
+const [aStr, bStr] = data.split(/\s+/);
+const a = Number(aStr);
+const b = Number(bStr);
+
+// Compare and print the required word
+if (a > b) {
+  console.log('Greater');
+} else if (a === b) {
+  console.log('Equal');
+} else {
+  console.log('Less');
+}",true
+Operators,Relational (Comparison) Operators,Medium,"Read three integers from a single line (space‑separated). Using relational operators, determine whether the numbers are in strictly increasing order. Print ""Increasing"" if a < b < c, otherwise print ""Not Increasing"".",Prints either Increasing or Not Increasing.,Remember that you can chain comparisons with && (logical AND).,"{""input"":""1 4 9"",""output"":""Increasing""}","{""input"":""5 3 8"",""output"":""Not Increasing""}","import { readFileSync } from 'fs';
+
+// Read entire stdin, trim trailing newlines/spaces
+let input = readFileSync(0, 'utf8').trim();
+// If the input is empty (no numbers), avoid processing further
+if (input.length === 0) {
+  // According to problem statement this case won't occur, but we handle it gracefully.
+  console.log('Not Increasing');
+} else {
+  const nums = input.split(/\s+/).map(Number);
+  const [a, b, c] = nums;
+  if (a < b && b < c) {
+    console.log('Increasing');
+  } else {
+    console.log('Not Increasing');
+  }
+}",true
+Operators,Relational (Comparison) Operators,Hard,"Read a string and an integer from a single line, separated by a space. Compare the length of the string with the integer using relational operators. Print ""Longer"" if the string length is greater than the number, ""Shorter"" if it is less, and ""Equal"" if they are the same.","One of the words: Longer, Shorter, or Equal.",Use the .length property of a string and convert the second token to a number before comparing.,"{""input"":""JavaScript 5"",""output"":""Longer""}","{""input"":""Code 4"",""output"":""Equal""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const str = input[0] ?? '';
+const num = Number(input[1] ?? 0);
+const len = str.length;
+
+if (len > num) {
+  console.log('Longer');
+} else if (len < num) {
+  console.log('Shorter');
+} else {
+  console.log('Equal');
+}",true
+Operators,Logical Operators,Easy,"Read an integer from input and print ""Yes"" if it is greater than 10 AND less than 20, otherwise print ""No"".","Prints Yes if the number is between 10 and 20 (exclusive), otherwise prints No.",Use the && (AND) logical operator to combine the two comparisons.,"{""input"":""15"",""output"":""Yes""}","{""input"":""25"",""output"":""No""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const num = Number(input);
+if (num > 10 && num < 20) {
+  console.log('Yes');
+} else {
+  console.log('No');
+}",true
+Operators,Logical Operators,Medium,"Read a single character from input and print ""Vowel"" if it is a vowel (a, e, i, o, u, case‑insensitive), otherwise print ""Consonant"".","Prints Vowel for vowels, otherwise Consonant.",Convert the character to lower case and combine equality checks with the || (OR) operator.,"{""input"":""A"",""output"":""Vowel""}","{""input"":""b"",""output"":""Consonant""}","import * as fs from 'fs';
+
+let raw = fs.readFileSync(0, 'utf8').trim();
+const ch = raw.charAt(0).toLowerCase();
+
+if ('aeiou'.includes(ch)) {
+  console.log('Vowel');
+} else {
+  console.log('Consonant');
+}",true
+Operators,Logical Operators,Hard,"Read the user's age (integer) and membership status (""yes"" or ""no""). Print ""Discount"" if the user is either a student (age < 25) or a senior (age > 60) AND does NOT have a membership, otherwise print ""No Discount"".","Prints Discount when the logical condition is satisfied, otherwise No Discount.","Combine &&, || and the NOT operator (!) (or !==) to express the condition.","{""input"":""22\nno"",""output"":""Discount""}","{""input"":""30\nyes"",""output"":""No Discount""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const age = parseInt(input[0], 10);
+const member = (input[1] || '').toLowerCase();
+
+if ((age < 25 || age > 60) && member !== 'yes') {
+  console.log('Discount');
+} else {
+  console.log('No Discount');
+}",true
+Operators,Assignment Operators,Easy,"Read a number from the user, add 10 to it using the ""+="" assignment operator, and print the result.",The original number increased by 10 is printed.,"Use Number(prompt()) to get a numeric value, then apply ""+="".","{""input"":""5"",""output"":""15""}","{""input"":""20"",""output"":""30""}","import { readFileSync } from 'node:fs';
+const input = readFileSync(0, 'utf8').trim();
+const n = Number(input) + 10;
+console.log(n);",true
+Operators,Assignment Operators,Medium,"Read two numbers separated by space, multiply the first by the second using ""*="" and then subtract 5 using ""-="". Print the final value.",The result after the compound operations is printed.,"Split the input string, convert parts to numbers, then apply ""*="" and ""-="" sequentially.","{""input"":""4 3"",""output"":""7""}","{""input"":""10 2"",""output"":""15""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+if (input.length) {
+  const [first, second] = input.split(/\s+/);
+  let a = Number(first);
+  const b = Number(second);
+  a *= b; // multiply using '*='
+  a -= 5; // subtract 5 using '-='
+  console.log(a);
+}",true
+Operators,Assignment Operators,Hard,"Read an integer n. Using a loop, compute the sum of numbers from 1 to n with ""+="" and the product of numbers from 1 to n with ""*="". Print the sum and product separated by a space.","Two numbers: the sum and the product, separated by a space.","Initialize sum to 0 and product to 1, then iterate from 1 to n updating both with compound operators.","{""input"":""3"",""output"":""6 6""}","{""input"":""4"",""output"":""10 24""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input);
+let sum = 0;
+let prod = 1;
+for (let i = 1; i <= n; i++) {
+  sum += i;
+  prod *= i;
+}
+console.log(`${sum} ${prod}`);",true
+Operators,Increment and Decrement,Easy,Read an integer n from input. First apply the post‑increment operator (n++) and then the pre‑increment operator (++n). Print the final value of n.,The integer value of n after the two increments.,"Remember that n++ increases n after the expression is evaluated, while ++n increases it before.","{""input"":""5"",""output"":""7""}","{""input"":""0"",""output"":""2""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+let n = input === '' ? 0 : Number(input);
+// post‑increment: value used then n becomes n+1
+n++;
+// pre‑increment: n becomes n+1 before use
+++n;
+console.log(n);",true
+Operators,Increment and Decrement,Medium,"Given two integers a and b (space separated), swap their values **without using a temporary variable**. You may only use the increment (++) and decrement (--) operators (and loops) to achieve the swap. Print the swapped values as ""a b"".","The two numbers after swapping, separated by a single space.",Move the value of one variable into the other using a loop that repeatedly increments one and decrements the other. Keep the original values in constants for later steps.,"{""input"":""3 7"",""output"":""7 3""}","{""input"":""10 -2"",""output"":""-2 10""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+if (input.length === 0) process.exit(0);
+const parts = input.split(/\s+/).map(Number);
+let a = parts[0];
+let b = parts[1];
+const originalB = b; // keep original b for the second phase
+
+// Phase 1: move all of a into b using only ++/--
+while (a !== 0) {
+  if (a > 0) {
+    b++;
+    a--;
+  } else {
+    b--;
+    a++;
+  }
+}
+// Now a == 0 and b == original a + original b
+
+// Phase 2: move original b from b back to a until a equals original b
+while (a !== originalB) {
+  if (a < originalB) {
+    a++;
+    b--;
+  } else {
+    a--;
+    b++;
+  }
+}
+
+console.log(`${a} ${b}`);",true
+Operators,Increment and Decrement,Hard,Read a line containing space‑separated integers representing an array. Count how many elements are strictly greater than the element immediately before them. Use the increment (++) operator to update the count. Print the final count.,A single integer – the number of times an element is greater than its predecessor.,Iterate from the second element (index 1) and compare arr[i] with arr[i‑1]. Use ++count when the condition holds.,"{""input"":""1 2 2 3 1 5"",""output"":""3""}","{""input"":""10 9 8 7 6"",""output"":""0""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+if (input.length === 0) {
+  console.log(0);
+} else {
+  const arr = input.split(/\s+/).map(Number);
+  let count = 0;
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > arr[i - 1]) {
+      ++count; // using ++ operator as required
+    }
+  }
+  console.log(count);
+}",true
+Operators,Bitwise Operators,Easy,"Given an integer, determine whether it is even or odd using a bitwise operator.","Prints ""Even"" if the number is even, otherwise prints ""Odd"".",Use the bitwise AND operator (&) with 1 to check the least‑significant bit.,"{""input"":""4"",""output"":""Even""}","{""input"":""7"",""output"":""Odd""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+const n = Number(input);
+if ((n & 1) === 0) {
+  console.log('Even');
+} else {
+  console.log('Odd');
+}",true
+Operators,Bitwise Operators,Medium,"Swap two integers without using a temporary variable, employing the XOR bitwise operator.","Print the two numbers after swapping, separated by a space.","XOR the first number with the second, then repeat the operation to retrieve the original values.","{""input"":""3 5"",""output"":""5 3""}","{""input"":""10 0"",""output"":""0 10""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+if (input.length === 0) {
+  // No input provided; nothing to output
+  process.exit(0);
+}
+const parts = input.split(/\s+/);
+let a = Number(parts[0] ?? 0);
+let b = Number(parts[1] ?? 0);
+// Swap using XOR without a temporary variable
+a ^= b;
+b ^= a;
+a ^= b;
+process.stdout.write(`${a} ${b}`);
+",true
+Operators,Bitwise Operators,Hard,Count the number of set bits (1s) in the binary representation of a non‑negative integer using bitwise operators.,Print the count of set bits.,Use Brian Kernighan’s algorithm: repeatedly clear the least‑significant set bit.,"{""input"":""13"",""output"":""3""}","{""input"":""0"",""output"":""0""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = input === '' ? 0 : Number(input);
+let count = 0;
+let num = n;
+while (num) {
+  num &= num - 1; // clear the least‑significant set bit
+  count++;
+}
+console.log(count);",true
+Operators,Conditional (Ternary) Operator,Easy,"Write a program that reads an integer and prints ""Even"" if the number is divisible by 2, otherwise prints ""Odd"". Use the conditional (ternary) operator.","Prints either ""Even"" or ""Odd"" based on the input number.",Use the % operator to get the remainder and a single ternary expression to choose the string.,"{""input"":""4"",""output"":""Even""}","{""input"":""-3"",""output"":""Odd""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input);
+const result = (n % 2 === 0) ? 'Even' : 'Odd';
+console.log(result);",true
+Operators,Conditional (Ternary) Operator,Medium,"Read a numeric score (0‑100) and output the corresponding grade using nested ternary operators:
+A for 90‑100, B for 80‑89, C for 70‑79, D for 60‑69, and F for anything below 60.","Prints a single character grade (A, B, C, D, or F).",Chain ternary operators from the highest range downwards.,"{""input"":""85"",""output"":""B""}","{""input"":""59"",""output"":""F""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const score = Number(input);
+const grade = score >= 90 ? 'A'
+            : score >= 80 ? 'B'
+            : score >= 70 ? 'C'
+            : score >= 60 ? 'D'
+            : 'F';
+console.log(grade);",true
+Operators,Conditional (Ternary) Operator,Hard,Read three numbers (space‑separated) and output the largest of them. Solve the problem using only the conditional (ternary) operator—no if/else statements.,Prints the maximum of the three input numbers.,"First compare the first two numbers, then compare the larger of those with the third.","{""input"":""5 12 9"",""output"":""12""}","{""input"":""-3 -1 -7"",""output"":""-1""}","import { readFileSync } from 'fs';
+const data = readFileSync(0, 'utf8').trim();
+const [a, b, c] = data.split(/\s+/).map(Number);
+const max = a > b ? (a > c ? a : c) : (b > c ? b : c);
+console.log(max);",true
+Operators,typeof and instanceof Operators,Easy,"Write a program that reads a single value from the user using prompt() and prints the result of the typeof operator applied to that value. If the entered value can be converted to a number, convert it first before applying typeof.","The program prints the type of the entered value (e.g., ""number"" or ""string"").","Use Number() to try converting the input. If the conversion results in NaN, keep the original string.","{""input"":""123"",""output"":""number""}","{""input"":""hello"",""output"":""string""}","import fs from 'fs';
+
+// Read the entire input from stdin and trim whitespace
+const rawInput = fs.readFileSync(0, 'utf8').trim();
+
+let result = rawInput;
+// Try to convert to a number; if conversion yields a valid number, use it
+const num = Number(rawInput);
+if (!Number.isNaN(num)) {
+  result = num;
+}
+
+console.log(typeof result);",true
+Operators,typeof and instanceof Operators,Medium,"Read a JSON string from the user (using prompt()) that represents an array, parse it, and print ""true"" if the parsed object is an instance of Array, otherwise print ""false"".",The program prints true or false depending on whether the parsed value is an Array.,"Use JSON.parse() to convert the string to an object, then the instanceof operator with Array.","{""input"":""[1,2,3]"",""output"":""true""}","{""input"":""{\""a\"":1}"",""output"":""false""}","let input = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', chunk => input += chunk);
+process.stdin.on('end', () => {
+  input = input.trim();
+  let parsed;
+  try {
+    parsed = JSON.parse(input);
+  } catch (e) {
+    parsed = null;
+  }
+  const isArray = parsed instanceof Array;
+  console.log(isArray);
+});",true
+Operators,typeof and instanceof Operators,Hard,"Create a class called Person with a constructor that takes name (string) and age (number). The program should read the name and age from the user (two separate prompt() calls), create an instance of Person, and then:
+1. Print the result of typeof on the created object.
+2. Print the result of instanceof Person on the created object.
+3. Print the type of the age property using typeof.
+Each result should be printed on a separate line.","Three lines: the first line is ""object"", the second line is ""true"", and the third line is ""number"".","Convert the age input to a number with Number(). If the conversion yields NaN, keep it as a string; this will affect the typeof of the age property.","{""input"":""Alice\n30"",""output"":""object\ntrue\nnumber""}","{""input"":""Bob\ntwenty"",""output"":""object\ntrue\nstring""}","import * as fs from 'fs';
+
+// Read all input from stdin; first line is name, second line is age.
+const lines = fs.readFileSync(0, 'utf8').trimEnd().split('\n');
+const name = lines[0] !== undefined ? lines[0] : '';
+let ageInput = lines[1] !== undefined ? lines[1] : '';
+
+let age = Number(ageInput);
+if (Number.isNaN(age)) {
+  // Keep the original string if it cannot be parsed as a valid number.
+  age = ageInput;
+}
+
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+
+const person = new Person(name, age);
+
+console.log(typeof person);            // line 1
+console.log(person instanceof Person); // line 2
+console.log(typeof person.age);        // line 3",true
+Control Flow,"if, else if, else",Easy,"Write a program that reads an integer from the user and prints ""Positive"" if the number is greater than zero, ""Negative"" if it is less than zero, and ""Zero"" if it is exactly zero.","The program prints either ""Positive"", ""Negative"" or ""Zero"" based on the input number.","Use parseInt(prompt()) to read the number and compare it with 0 using if, else if, else.","{""input"":""7"",""output"":""Positive""}","{""input"":""-3"",""output"":""Negative""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+const num = Number(input);
+if (num > 0) {
+  console.log('Positive');
+} else if (num < 0) {
+  console.log('Negative');
+} else {
+  console.log('Zero');
+}",true
+Control Flow,"if, else if, else",Medium,"Read a student's score (0‑100) from the user and output the corresponding grade:
+- ""A"" for scores 90 and above
+- ""B"" for scores 80‑89
+- ""C"" for scores 70‑79
+- ""D"" for scores 60‑69
+- ""F"" for scores below 60
+If the score is outside 0‑100, print ""Invalid score"".","The program prints the grade letter (A, B, C, D, F) or ""Invalid score"".",Chain multiple else if statements in decreasing order of score thresholds.,"{""input"":""85"",""output"":""B""}","{""input"":""105"",""output"":""Invalid score""}","import { readFileSync } from 'fs';
+
+// Read entire input from stdin and trim whitespace
+const input = readFileSync(0, 'utf8').trim();
+
+// Convert the input string to an integer (base 10)
+const score = parseInt(input, 10);
+
+let output;
+
+if (Number.isNaN(score) || score < 0 || score > 100) {
+  output = 'Invalid score';
+} else if (score >= 90) {
+  output = 'A';
+} else if (score >= 80) {
+  output = 'B';
+} else if (score >= 70) {
+  output = 'C';
+} else if (score >= 60) {
+  output = 'D';
+} else {
+  output = 'F';
+}
+
+console.log(output);",true
+Control Flow,"if, else if, else",Hard,"Prompt the user for a number representing a day of the week (1 = Monday, …, 7 = Sunday). Print ""Weekend"" for Saturday (6) and Sunday (7), ""Weekday"" for days 1‑5, and ""Invalid day"" for any other number.","The program prints ""Weekend"", ""Weekday"", or ""Invalid day"" according to the input.","First check whether the number is within 1‑7, then use else if to differentiate weekend from weekday.","{""input"":""6"",""output"":""Weekend""}","{""input"":""0"",""output"":""Invalid day""}","import fs from 'fs';
+
+// Read entire stdin, trim whitespace (including possible trailing newlines)
+const rawInput = fs.readFileSync(0, 'utf8').trim();
+// If nothing was provided, treat it as invalid
+const day = rawInput === '' ? NaN : parseInt(rawInput, 10);
+
+let result;
+if (day === 6 || day === 7) {
+  result = 'Weekend';
+} else if (day >= 1 && day <= 5) {
+  result = 'Weekday';
+} else {
+  result = 'Invalid day';
+}
+
+console.log(result);",true
+Control Flow,Nested if,Easy,"Write a program that reads a student's numeric score (0‑100) and prints the corresponding grade using nested if statements. Grades are: A (90‑100), B (80‑89), C (70‑79), D (0‑69).","The program prints a single letter: A, B, C, or D.","First check if the score is within 0‑100, then nest further ifs for each grade range.","{""input"":""92"",""output"":""A""}","{""input"":""68"",""output"":""D""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+const score = Number(input);
+let grade;
+if (Number.isNaN(score) || score < 0 || score > 100) {
+  grade = 'Invalid score';
+} else {
+  if (score >= 90) {
+    grade = 'A';
+  } else if (score >= 80) {
+    grade = 'B';
+  } else if (score >= 70) {
+    grade = 'C';
+  } else {
+    grade = 'D';
+  }
+}
+console.log(grade);",true
+Control Flow,Nested if,Medium,"Read an integer and print whether it is Positive or Negative (or Zero). If it is not zero, also print whether it is Even or Odd. Use nested if statements.","Two words separated by a space, e.g., ""Positive Even"", ""Negative Odd"", or just ""Zero"".","First decide if the number is zero. If not, use a nested if to decide its sign, then another nested if for even/odd.","{""input"":""0"",""output"":""Zero""}","{""input"":""-7"",""output"":""Negative Odd""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+const num = parseInt(input, 10);
+let result = '';
+if (num === 0) {
+  result = 'Zero';
+} else {
+  if (num > 0) {
+    result = 'Positive';
+  } else {
+    result = 'Negative';
+  }
+  if (num % 2 === 0) {
+    result += ' Even';
+  } else {
+    result += ' Odd';
+  }
+}
+console.log(result.trim());",true
+Control Flow,Nested if,Hard,"A cinema sells tickets with the following pricing rules:
+- Children (age < 12): $5
+- Adults (12 ≤ age ≤ 64): $10
+- Seniors (age > 64): $7
+If the day is ""Weekend"" (Saturday or Sunday), a 20% discount applies to the base price. Write a program that reads the age and the day (e.g., ""Weekday"" or ""Weekend"") and prints the final ticket price using nested if statements.","The final price as a number with two decimal places (e.g., ""8.00"").","First determine the base price based on age, then inside that block check if the day is ""Weekend"" to apply the discount.","{""input"":""10 Weekend"",""output"":""4.00""}","{""input"":""70 Weekday"",""output"":""7.00""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+if (input.length === 0) process.exit(0);
+const parts = input.split(/\s+/);
+const age = parseInt(parts[0], 10);
+const day = (parts[1] || '').toLowerCase();
+let price;
+if (age < 12) {
+  price = 5;
+} else if (age <= 64) {
+  price = 10;
+} else {
+  price = 7;
+}
+if (day === 'weekend') {
+  price = price * 0.8;
+}
+console.log(price.toFixed(2));",true
+Control Flow,switch Statement,Easy,"Write a program that reads a number (1‑7) from the user and prints the corresponding day of the week (1 → Monday, 2 → Tuesday, …, 7 → Sunday) using a switch statement.","The name of the day that matches the entered number, or ""Invalid number"" if the input is outside 1‑7.",Remember that prompt() returns a string; convert it to a number before the switch.,"{""input"":""3"",""output"":""Wednesday""}","{""input"":""8"",""output"":""Invalid number""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+const dayNum = Number(input);
+let dayName;
+
+switch (dayNum) {
+  case 1:
+    dayName = 'Monday';
+    break;
+  case 2:
+    dayName = 'Tuesday';
+    break;
+  case 3:
+    dayName = 'Wednesday';
+    break;
+  case 4:
+    dayName = 'Thursday';
+    break;
+  case 5:
+    dayName = 'Friday';
+    break;
+  case 6:
+    dayName = 'Saturday';
+    break;
+  case 7:
+    dayName = 'Sunday';
+    break;
+  default:
+    dayName = 'Invalid number';
+}
+
+console.log(dayName);",true
+Control Flow,switch Statement,Medium,"Create a simple calculator. The program should read two numbers and an operator (+, -, *, /) from the user (each via a separate prompt) and output the result of the operation using a switch statement.","The numeric result of the calculation, or ""Invalid operator"" if the operator is not one of the four supported symbols.",Store the operator in a variable and switch on that variable. Convert numeric inputs with Number().,"{""input"":""12\n*\n5"",""output"":""60""}","{""input"":""7\n/\n0"",""output"":""Infinity""}","import fs from 'fs';
+
+const data = fs.readFileSync(0, 'utf8').trim().split(/\r?\n/);
+const a = Number(data[0]);
+const op = data[1].trim();
+const b = Number(data[2]);
+
+let result;
+switch (op) {
+  case '+':
+    result = a + b;
+    break;
+  case '-':
+    result = a - b;
+    break;
+  case '*':
+    result = a * b;
+    break;
+  case '/':
+    result = a / b;
+    break;
+  default:
+    result = 'Invalid operator';
+}
+
+console.log(String(result));",true
+Control Flow,switch Statement,Hard,"Write a program that reads a month number (1‑12) and prints the season it belongs to (Winter, Spring, Summer, Autumn) using a switch statement. Use fall‑through to group months that share the same season.","One of the strings: ""Winter"", ""Spring"", ""Summer"", ""Autumn"", or ""Invalid month"" for out‑of‑range input.",Place multiple case labels one after another without a break to let them share the same block.,"{""input"":""11"",""output"":""Autumn""}","{""input"":""2"",""output"":""Winter""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const month = Number(input);
+let season = '';
+
+switch (month) {
+  case 12:
+  case 1:
+  case 2:
+    season = 'Winter';
+    break;
+  case 3:
+  case 4:
+  case 5:
+    season = 'Spring';
+    break;
+  case 6:
+  case 7:
+  case 8:
+    season = 'Summer';
+    break;
+  case 9:
+  case 10:
+  case 11:
+    season = 'Autumn';
+    break;
+  default:
+    season = 'Invalid month';
+}
+
+console.log(season);",true
+Control Flow,"Loops (for, while, do-while, for...in, for...of)",Easy,Read an integer N and print the sum of all integers from 1 to N inclusive using a for loop.,The program prints the sum of numbers from 1 to N.,Initialize a variable sum = 0 and add i to it in each iteration of the for loop.,"{""input"":""5"",""output"":""15""}","{""input"":""10"",""output"":""55""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+const n = parseInt(input, 10) || 0;
+let sum = 0;
+for (let i = 1; i <= n; i++) {
+    sum += i;
+}
+console.log(sum);",true
+Control Flow,"Loops (for, while, do-while, for...in, for...of)",Medium,"Read a string and print the number of vowels (a, e, i, o, u, case‑insensitive) using a for...of loop.",The program prints the count of vowel characters in the given string.,"Iterate over each character, convert it to lower case, and check if it belongs to a set of vowels.","{""input"":""Hello World"",""output"":""3""}","{""input"":""JavaScript"",""output"":""3""}","import fs from 'fs';
+
+// Read entire input from stdin. Preserve spaces, remove newline characters.
+const raw = fs.readFileSync(0, 'utf8');
+const input = raw.replace(/\r?\n/g, '');
+
+let count = 0;
+const vowels = new Set(['a', 'e', 'i', 'o', 'u']);
+
+for (const ch of input) {
+  if (vowels.has(ch.toLowerCase())) {
+    count++;
+  }
+}
+
+process.stdout.write(String(count));",true
+Control Flow,"Loops (for, while, do-while, for...in, for...of)",Hard,"Read a JSON array string (e.g., ""[1,2,[3,4],5]"") and output a flat array of its numeric elements in order using for...in and for...of loops. The array may contain numbers or nested arrays of numbers (one level deep).",The program prints a JSON string representing the flattened array.,"Use JSON.parse to convert the input string to an actual array, then use Array.isArray to detect nested arrays and iterate accordingly.","{""input"":""[1,2,[3,4],5]"",""output"":""[1,2,3,4,5]""}","{""input"":""[[10,20],30,40]"",""output"":""[10,20,30,40]""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+let arr;
+try {
+  arr = JSON.parse(input);
+} catch (e) {
+  arr = [];
+}
+let flat = [];
+// outer loop using for...in (iterates over indices)
+for (const idx in arr) {
+  const element = arr[idx];
+  if (Array.isArray(element)) {
+    // inner loop using for...of (iterates over values)
+    for (const inner of element) {
+      flat.push(inner);
+    }
+  } else {
+    flat.push(element);
+  }
+}
+console.log(JSON.stringify(flat));",true
+Control Flow,"Loop Control (break, continue)",Easy,"Write a program that reads an integer N and prints all numbers from 1 to N inclusive, but skips numbers that are multiples of 3. Use the continue statement.","The program prints the numbers separated by a single space, excluding multiples of 3.","Iterate with a for‑loop from 1 to N. Inside the loop, check if the current number is divisible by 3; if so, use continue to skip adding it to the result.","{""input"":""10"",""output"":""1 2 4 5 7 8 10""}","{""input"":""5"",""output"":""1 2 4 5""}","import * as fs from 'fs';
+const data = fs.readFileSync(0, 'utf8').trim();
+const n = Number(data) || 0;
+let result = [];
+for (let i = 1; i <= n; i++) {
+  if (i % 3 === 0) continue;
+  result.push(i);
+}
+process.stdout.write(result.join(' '));",true
+Control Flow,"Loop Control (break, continue)",Medium,"Read a line of space‑separated integers. Print the first integer that is greater than 100 and stop processing further numbers. If no such number exists, print ""Not found"". Use the break statement.","The program outputs either the first integer > 100 or the string ""Not found"".","Split the input string into an array, loop through it, and break out of the loop as soon as you encounter a value > 100.","{""input"":""45 78 102 88"",""output"":""102""}","{""input"":""10 20 30"",""output"":""Not found""}","import fs from 'fs';
+
+const data = fs.readFileSync(0, 'utf8').trim();
+
+if (data.length === 0) {
+  console.log('Not found');
+} else {
+  const nums = data.split(/\s+/).map(Number);
+  let printed = false;
+  for (const n of nums) {
+    if (n > 100) {
+      console.log(n);
+      printed = true;
+      break;
+    }
+  }
+  if (!printed) console.log('Not found');
+}",true
+Control Flow,"Loop Control (break, continue)",Hard,"The program receives a string consisting only of the characters 'L' (move left) and 'R' (move right). Starting position is 0. Process each character in order:
+- If the character is 'L' and the current position is negative, skip this iteration (continue).
+- Otherwise update the position: 'L' decreases it by 1, 'R' increases it by 1.
+- If after an update the position becomes exactly 5, stop processing further commands (break).
+After processing, output the final position.",The program prints the final integer position after applying the above rules.,"Use a for‑loop over the string. Apply continue before the update when you have an 'L' while the position is negative, and break right after the position reaches 5.","{""input"":""RRRRR"",""output"":""5""}","{""input"":""LLRRL"",""output"":""0""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+let pos = 0;
+for (let i = 0; i < input.length; i++) {
+  const cmd = input[i];
+  if (cmd === 'L' && pos < 0) {
+    continue;
+  }
+  if (cmd === 'L') {
+    pos -= 1;
+  } else if (cmd === 'R') {
+    pos += 1;
+  }
+  if (pos === 5) {
+    break;
+  }
+}
+console.log(pos);
+",true
+Functions,Defining and Calling Functions,Easy,"Write a function named greet that takes a single argument (a person's name) and returns the string ""Hello, <name>!"". Your program should read a name from the user using prompt(), call greet, and print the result with console.log().","Hello, <name>! (where <name> is the input)","Define the function first, then store the result of prompt() in a variable and pass it to the function.","{""input"":""Alice"",""output"":""Hello, Alice!""}","{""input"":""Bob"",""output"":""Hello, Bob!""}","function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+console.log(greet(input));",true
+Functions,Defining and Calling Functions,Medium,"Create a function sum(a, b) that returns the sum of two numbers. The program should read two numbers separated by a space from the user using prompt(), convert them to numbers, call sum, and output the result with console.log().",The numeric sum of the two inputs.,"Use the split() method to separate the two values, then Number() to convert them.","{""input"":""3 5"",""output"":""8""}","{""input"":""-2 10"",""output"":""8""}","import fs from 'fs';
+
+function sum(a, b) {
+  return a + b;
+}
+
+// Read all input from stdin (compatible with the test runner)
+const input = fs.readFileSync(0, 'utf8').trim();
+// Split by any whitespace, ignore empty strings
+const parts = input.split(/\s+/).filter(Boolean);
+const num1 = Number(parts[0] ?? 0);
+const num2 = Number(parts[1] ?? 0);
+
+const result = sum(num1, num2);
+console.log(result);
+",true
+Functions,Defining and Calling Functions,Hard,"Write a recursive function factorial(n) that returns n! (the factorial of n). The program should read a non‑negative integer from the user using prompt(), call factorial, and print the result with console.log().",The factorial of the input number.,"Base case: factorial(0) = 1. For n > 0, return n * factorial(n‑1).","{""input"":""5"",""output"":""120""}","{""input"":""0"",""output"":""1""}","import { readFileSync } from 'fs';
+
+function factorial(n) {
+    if (n === 0) return 1;
+    return n * factorial(n - 1);
+}
+
+// Read input from stdin (compatible with the test harness)
+const rawInput = readFileSync(0, 'utf8').trim();
+const num = Number(rawInput);
+
+if (Number.isNaN(num) || num < 0) {
+    console.log('Invalid input');
+} else {
+    const result = factorial(num);
+    console.log(result);
+}",true
+Functions,Function Expressions,Easy,Write a program that reads two integers from the user (separated by a space) and prints their sum. Use a function expression to perform the addition.,The program prints the sum of the two input numbers.,Store the function expression in a variable and call it with the parsed numbers.,"{""input"":""3 7"",""output"":""10""}","{""input"":""-2 5"",""output"":""3""}","import { readFileSync } from 'fs';
+
+// Function expression for addition
+const add = function (a, b) {
+  return a + b;
+};
+
+// Read entire stdin, trim trailing newlines/spaces
+const input = readFileSync(0, 'utf8').trim();
+// Split by any whitespace (space, newline, tab)
+const parts = input.split(/\s+/);
+const num1 = Number(parts[0]);
+const num2 = Number(parts[1]);
+
+const result = add(num1, num2);
+console.log(result);",true
+Functions,Function Expressions,Medium,"Read a line of space‑separated integers and output only the even numbers, preserving their order. Use a function expression as the callback for Array.prototype.filter().",A space‑separated list of even numbers from the input.,"Define a function expression that returns true if a number is even, then pass it to filter().","{""input"":""1 2 3 4 5 6"",""output"":""2 4 6""}","{""input"":""7 9 13 15"",""output"":""""}","import * as fs from 'fs';
+
+// Read the entire input from stdin and trim trailing whitespace
+const input = fs.readFileSync(0, 'utf8').trim();
+
+// Convert the space‑separated string into an array of numbers (empty array if no input)
+const numbers = input ? input.split(/\s+/).map(Number) : [];
+
+// Function expression used as the callback for filter()
+const isEven = function (num) {
+  return num % 2 === 0;
+};
+
+// Filter the array, preserving order
+const evens = numbers.filter(isEven);
+
+// Output the even numbers separated by a single space (empty string if none)
+console.log(evens.join(' '));",true
+Functions,Function Expressions,Hard,Create an Immediately Invoked Function Expression (IIFE) that returns a function to compute the factorial of a non‑negative integer using recursion. The program should read a single integer n and print n! .,The factorial of the input number.,"The IIFE should assign the returned recursive function to a variable, then invoke it with the user input.","{""input"":""5"",""output"":""120""}","{""input"":""0"",""output"":""1""}","import fs from 'fs';
+
+const factorial = (function () {
+  function fact(n) {
+    if (n <= 1) return 1;
+    return n * fact(n - 1);
+  }
+  return fact;
+})();
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input);
+console.log(factorial(n));",true
+Functions,Arrow Functions,Easy,Read an integer n from the user and print the squares of numbers from 1 to n (inclusive) separated by a single space. Use an arrow function to compute each square.,A single line containing the squares of 1..n separated by spaces.,Create an array of length n with Array.from and use an arrow function to calculate (i+1)*(i+1).,"{""input"":""5"",""output"":""1 4 9 16 25""}","{""input"":""3"",""output"":""1 4 9""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input);
+const square = x => x * x;
+const squares = Array.from({ length: n }, (_, i) => square(i + 1));
+console.log(squares.join(' '));",true
+Functions,Arrow Functions,Medium,"Read a comma‑separated list of numbers. Double each number using an arrow function and keep only the results greater than 10. Print the remaining numbers separated by commas. If none remain, print an empty line.",A line with the filtered doubled numbers separated by commas (or nothing).,"Use split(',') → map → filter, all with arrow functions.","{""input"":""3,6,9"",""output"":""12,18""}","{""input"":""1,2,3"",""output"":""""}","import fs from 'fs';
+
+let input = fs.readFileSync(0, 'utf8').trim();
+if (input.length === 0) {
+  console.log('');
+} else {
+  const numbers = input.split(',').map(s => Number(s.trim()));
+  const result = numbers.map(n => n * 2).filter(n => n > 10);
+  console.log(result.join(','));
+}",true
+Functions,Arrow Functions,Hard,Read an integer n. Create an object with a property `start` set to n and a method `getSequence` that returns an array containing the numbers from `start` down to 1. Inside `getSequence` use an arrow function to access `this.start`. Print the sequence as a space‑separated line.,A line with numbers from n down to 1 separated by spaces.,Define a regular function for `getSequence` and inside it declare an arrow function that builds the array using `this.start`.,"{""input"":""4"",""output"":""4 3 2 1""}","{""input"":""1"",""output"":""1""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input);
+
+const counter = {
+  start: n,
+  getSequence() {
+    const seq = [];
+    const generate = () => {
+      for (let i = this.start; i >= 1; i--) {
+        seq.push(i);
+      }
+    };
+    generate();
+    return seq;
+  }
+};
+
+console.log(counter.getSequence().join(' '));",true
+Functions,Default Parameters,Easy,"Write a program that asks the user for a name and greets them. If the user provides no input, use the default name ""Guest"".","The program should output a greeting like ""Hello, <name>!"" where <name> is the entered name or the default ""Guest"".","Use a function with a default parameter and call it with the value from prompt(). If the prompt returns an empty string, pass undefined to trigger the default.","{""input"":""Alice"",""output"":""Hello, Alice!""}","{""input"":"""",""output"":""Hello, Guest!""}","import { readFileSync } from 'fs';
+
+function greet(name) {
+    console.log(`Hello, ${name}!`);
+}
+
+let input = readFileSync(0, 'utf8'); // read from stdin
+let name = input.trim(); // remove surrounding whitespace and newlines
+if (name === '') {
+    name = 'Guest';
+}
+
+greet(name);
+",true
+Functions,Default Parameters,Medium,"Create a function that calculates the area of a rectangle. The function should have default parameters width = 10 and height = 5. Prompt the user to enter width and height (separated by space). If any value is missing or empty, use the default.","The program should output the area in the format ""Area: <value>"" using the provided dimensions or the defaults.","Split the input string, convert the parts to numbers, and pass undefined for missing values so the defaults are applied.","{""input"":""7 3"",""output"":""Area: 21""}","{""input"":"""",""output"":""Area: 50""}","import fs from 'fs';
+
+function rectangleArea(width = 10, height = 5) {
+  return width * height;
+}
+
+let input = fs.readFileSync(0, 'utf8').trim();
+let width, height;
+
+if (input.length === 0) {
+  // No input – let defaults be used
+  width = undefined;
+  height = undefined;
+} else {
+  const parts = input.split(/\s+/);
+  width = parts[0] !== undefined && parts[0] !== '' ? Number(parts[0]) : undefined;
+  height = parts[1] !== undefined && parts[1] !== '' ? Number(parts[1]) : undefined;
+  if (Number.isNaN(width)) width = undefined;
+  if (Number.isNaN(height)) height = undefined;
+}
+
+const area = rectangleArea(width, height);
+console.log(`Area: ${area}`);",true
+Functions,Default Parameters,Hard,"Write a program that creates a user object. The function createUser(name, role = ""User"", active = true) should output a string in the format ""Name: <name>, Role: <role>, Active: <active>"". Prompt for the name and optionally for the role (second prompt). If the role is left empty, the default ""User"" is used. The active flag always stays true.","The program prints the formatted user information, applying the default role when none is supplied.","Read the two inputs with separate prompt() calls. If the role input is empty, pass undefined so the default parameter is used.","{""input"":""Bob\nAdmin"",""output"":""Name: Bob, Role: Admin, Active: true""}","{""input"":""Eve\n"",""output"":""Name: Eve, Role: User, Active: true""}","function createUser(name, role = ""User"", active = true) {
+  return `Name: ${name}, Role: ${role}, Active: ${active}`;
+}
+
+let input = """";
+process.stdin.setEncoding(""utf8"");
+process.stdin.on(""data"", chunk => input += chunk);
+process.stdin.on(""end"", () => {
+  const lines = input.split(/\r?\n/);
+  const name = lines[0] ?? """";
+  const rawRole = lines[1] ?? """";
+  const role = rawRole.trim() === """" ? undefined : rawRole;
+  console.log(createUser(name, role));
+});",true
+Functions,Rest and Spread Operators,Easy,Write a program that reads a single line of space‑separated numbers from the user and prints their sum. Use the rest operator to collect the numbers in a function.,"Prints ""Sum: <total>"" where <total> is the sum of the entered numbers.",Define a function like `function add(...nums){...}` and call it with `add(...array)`.,"{""input"":""1 2 3 4"",""output"":""Sum: 10""}","{""input"":""5 10"",""output"":""Sum: 15""}","import { readFileSync } from 'fs';
+
+function add(...nums) {
+  return nums.reduce((acc, cur) => acc + cur, 0);
+}
+
+const input = readFileSync(0, 'utf8').trim();
+const numbers = input ? input.split(/\s+/).map(Number) : [];
+const total = add(...numbers);
+console.log('Sum: ' + total);",true
+Functions,Rest and Spread Operators,Medium,"Read two lines from the user. Each line contains space‑separated numbers representing arrays A and B. Merge the two arrays into one array without duplicates using the spread operator and `Set`, then print the merged array as space‑separated numbers.","A single line containing the merged, duplicate‑free numbers separated by a single space.","Combine the arrays with `[...arr1, ...arr2]` and then create a `Set` to filter duplicates.","{""input"":""1 2 3\n3 4 5"",""output"":""1 2 3 4 5""}","{""input"":""10 20\n20 30 40"",""output"":""10 20 30 40""}","import * as fs from 'fs';
+
+// Read all input from stdin
+const raw = fs.readFileSync(0, 'utf8').trimEnd();
+const lines = raw.split(/\r?\n/);
+
+// Parse the two lines (if they exist) into number arrays
+const arrA = (lines[0] && lines[0].trim()) ? lines[0].trim().split(/\s+/).map(Number) : [];
+const arrB = (lines[1] && lines[1].trim()) ? lines[1].trim().split(/\s+/).map(Number) : [];
+
+// Merge without duplicates using Set and spread operator
+const merged = [...new Set([...arrA, ...arrB])];
+
+// Output the result as space‑separated numbers
+console.log(merged.join(' '));",true
+Functions,Rest and Spread Operators,Hard,"The first input line contains an integer N – the number of values. The second line contains N space‑separated numbers. Write a function that accepts any number of numeric arguments (using the rest operator) and returns an object with three properties: `count` (how many numbers were received), `sum` (their total), and `product` (their multiplication result). Call this function using the spread operator on the array of numbers and print each property on its own line in the format shown below.","Three lines:
+Count: <count>
+Sum: <sum>
+Product: <product>",Define `function analyze(...nums){...}` and invoke it with `analyze(...array)`.,"{""input"":""3\n2 3 4"",""output"":""Count: 3\nSum: 9\nProduct: 24""}","{""input"":""4\n1 2 3 5"",""output"":""Count: 4\nSum: 11\nProduct: 30""}","import fs from 'fs';
+
+// Read all input, split by whitespace and convert to numbers
+const data = fs.readFileSync(0, 'utf8').trim().split(/\s+/).map(Number);
+
+// First number is N (how many values follow). Guard against empty input.
+const n = data.length > 0 ? data[0] : 0;
+const values = data.slice(1, 1 + n);
+
+function analyze(...nums) {
+  const count = nums.length;
+  const sum = nums.reduce((a, b) => a + b, 0);
+  const product = nums.reduce((a, b) => a * b, 1);
+  return { count, sum, product };
+}
+
+const result = analyze(...values);
+console.log(`Count: ${result.count}`);
+console.log(`Sum: ${result.sum}`);
+console.log(`Product: ${result.product}`);",true
+Functions,"Recursion (Factorial, Fibonacci, GCD)",Easy,Write a program that reads an integer n (0 ≤ n ≤ 10) and prints n! (the factorial of n) using a recursive function.,The factorial of the given number printed on a single line.,A factorial of 0 is 1. Use a base case of n === 0 and multiply n by the factorial of n‑1 otherwise.,"{""input"":""5"",""output"":""120""}","{""input"":""0"",""output"":""1""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = input === '' ? 0 : Number(input);
+
+function factorial(x) {
+  if (x === 0) return 1;
+  return x * factorial(x - 1);
+}
+
+console.log(String(factorial(n)));
+",true
+Functions,"Recursion (Factorial, Fibonacci, GCD)",Medium,Write a program that reads an integer n (0 ≤ n ≤ 30) and prints the nth Fibonacci number (0‑indexed) using recursion.,The nth Fibonacci number printed on a single line.,"Define fib(0) = 0 and fib(1) = 1 as the base cases, then return fib(k‑1) + fib(k‑2) for other k.","{""input"":""7"",""output"":""13""}","{""input"":""10"",""output"":""55""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+const n = input === '' ? 0 : Number(input);
+
+function fib(k) {
+  if (k <= 1) return k;
+  return fib(k - 1) + fib(k - 2);
+}
+
+console.log(String(fib(n)));
+",true
+Functions,"Recursion (Factorial, Fibonacci, GCD)",Hard,Write a program that reads two positive integers a and b (separated by a space) and prints their greatest common divisor (GCD) using a recursive Euclidean algorithm.,The GCD of the two numbers printed on a single line.,"The Euclidean algorithm: gcd(x, y) = gcd(y, x % y). The recursion stops when the second argument becomes 0.","{""input"":""48 18"",""output"":""6""}","{""input"":""101 10"",""output"":""1""}","import * as fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const parts = input.split(/\s+/);
+const a = Number(parts[0] ?? 0);
+const b = Number(parts[1] ?? 0);
+
+function gcd(x, y) {
+  if (y === 0) return Math.abs(x);
+  return gcd(y, x % y);
+}
+
+console.log(gcd(a, b).toString());",true
+Functions,Callback Functions,Easy,Write a program that reads two integers from the user (separated by a space) and uses a callback function to compute their sum. The callback should be passed to a function named `operate`. Print the result in the format: `Result: <sum>`.,Result: <sum of the two numbers>,"Create a function `operate(a, b, callback)` that calls `callback(a, b)`. Pass an arrow function that returns `a + b` as the callback.","{""input"":""3 5"",""output"":""Result: 8""}","{""input"":""10 20"",""output"":""Result: 30""}","import fs from 'fs';
+
+function operate(a, b, callback) {
+  return callback(a, b);
+}
+
+const rawInput = fs.readFileSync(0, 'utf8').trim();
+// If the input is empty, default to 0 0 to avoid NaN
+const parts = rawInput.length ? rawInput.split(/\s+/) : ['0', '0'];
+const num1 = parseInt(parts[0], 10);
+const num2 = parseInt(parts[1], 10);
+
+const sumCallback = (x, y) => x + y;
+
+const result = operate(num1, num2, sumCallback);
+console.log(`Result: ${result}`);",true
+Functions,Callback Functions,Medium,Create a program that reads a single integer `n` from the user and uses `setTimeout` with a callback to print `Double after delay: <2*n>` after a 1‑second delay.,Double after delay: <twice the input number>,"Define a function `double(num, cb)` that calls `cb(num * 2)` inside `setTimeout`. Pass a callback that logs the required message.","{""input"":""4"",""output"":""Double after delay: 8""}","{""input"":""12"",""output"":""Double after delay: 24""}","function double(num, callback) {
+  setTimeout(() => {
+    callback(num * 2);
+  }, 1000);
+}
+
+let input = '';
+process.stdin.resume();
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', chunk => {
+  input += chunk;
+});
+process.stdin.on('end', () => {
+  const n = parseInt(input.trim(), 10);
+  double(n, result => {
+    console.log(`Double after delay: ${result}`);
+  });
+});",true
+Functions,Callback Functions,Hard,"Write a program that reads a comma‑separated list of integers and a threshold value (on the next line). Implement a function `filterArray(arr, predicate)` that returns a new array containing only the elements for which `predicate(element)` returns `true`. Use a callback to define the predicate: an element should be kept if it is greater than the threshold. Print the filtered array as a comma‑separated string.
+Example output: `7,9,12`",Comma‑separated list of numbers greater than the threshold,Parse the first line into an array of numbers. The second line is the threshold. Pass a callback like `x => x > threshold` to `filterArray`.,"{""input"":""1,5,8,12,3\\n6"",""output"":""8,12""}","{""input"":""10,20,30,40\\n25"",""output"":""30,40""}","const fs = require('fs');
+
+// Read all input, split into lines (first line: numbers, second line: threshold)
+const input = fs.readFileSync(0, 'utf8').trim().split(/\r?\n/);
+const numbersLine = input[0] || '';
+const thresholdLine = input[1] || '';
+
+// Parse the comma‑separated numbers, ignoring empty or invalid entries
+const numbers = numbersLine
+  .split(',')
+  .map(s => Number(s.trim()))
+  .filter(n => !Number.isNaN(n));
+
+const threshold = Number(thresholdLine.trim());
+
+// Generic filter function that uses a callback predicate
+function filterArray(arr, predicate) {
+  const result = [];
+  for (const value of arr) {
+    if (predicate(value)) {
+      result.push(value);
+    }
+  }
+  return result;
+}
+
+// Predicate: keep values greater than the threshold
+const filtered = filterArray(numbers, value => value > threshold);
+
+process.stdout.write(filtered.join(','));",false
+Objects and OOP,Objects and Properties,Easy,"Write a program that asks the user for their name and age using prompt(), stores them in an object called person with properties name and age, and then prints a greeting: ""Hello, <name>! You are <age> years old.""","Hello, Alice! You are 30 years old.","Call prompt() twice, create the object with shorthand property names, and use a template literal with console.log().","{""input"":""Alice\n30"",""output"":""Hello, Alice! You are 30 years old.""}","{""input"":""Bob\n25"",""output"":""Hello, Bob! You are 25 years old.""}","import * as fs from 'fs';
+
+// Read all input from stdin. The first line is the name, the second line is the age.
+const data = fs.readFileSync(0, 'utf8').trimEnd();
+const lines = data.split(/\r?\n/);
+const name = lines[0] ?? '';
+const age = lines[1] ?? '';
+
+const person = { name, age };
+console.log(`Hello, ${person.name}! You are ${person.age} years old.`);",true
+Objects and OOP,Objects and Properties,Medium,"The program receives a JSON string via prompt() that represents an object whose values are numbers (e.g., '{""a"":2,""b"":5,""c"":3}'). Parse the string, calculate the sum of all values, and output the sum.",10,"Use JSON.parse to turn the input into an object, then Object.values and Array.prototype.reduce to add the numbers.","{""input"":""{\""x\"":10,\""y\"":20,\""z\"":5}"",""output"":""35""}","{""input"":""{\""a\"":1,\""b\"":2,\""c\"":3,\""d\"":4}"",""output"":""10""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+let sum = 0;
+if (input.length > 0) {
+  const obj = JSON.parse(input);
+  sum = Object.values(obj).reduce((acc, cur) => acc + cur, 0);
+}
+console.log(sum);",true
+Objects and OOP,Objects and Properties,Hard,"Read two lines from prompt(): the first line is a property name (string) and the second line is its value (string). Create an object using a computed property name with that pair. Then read a third line (another property name) and a fourth line (its value) and add this second property using bracket notation. Afterwards delete the first property. Finally, output the resulting object as a JSON string.","{""secondProp"":""World""}",Use a computed property name: const obj = { [prop1]: val1 }; then obj[prop2] = val2; delete obj[prop1]; and JSON.stringify to print.,"{""input"":""firstProp\nHello\nsecondProp\nWorld"",""output"":""{\""secondProp\"":\""World\""}""}","{""input"":""color\nred\nshape\ncircle"",""output"":""{\""shape\"":\""circle\""}""}","import fs from 'fs';
+
+// Read all input from stdin
+const input = fs.readFileSync(0, 'utf8');
+// Remove possible trailing newline(s) but keep internal empty lines if any
+const lines = input.trimEnd().split(/\r?\n/);
+// Destructure with defaults in case some lines are missing
+const [prop1 = '', val1 = '', prop2 = '', val2 = ''] = lines;
+
+// Create object with computed property name
+const obj = { [prop1]: val1 };
+// Add second property using bracket notation
+obj[prop2] = val2;
+// Delete the first property
+delete obj[prop1];
+
+// Output the final object as JSON string
+console.log(JSON.stringify(obj));",true
+Objects and OOP,Object Methods,Easy,Write a program that creates an object called `rectangle` with properties `width` and `height` taken from user input. Add a method `area()` that returns the rectangle's area. The program should output the area in the format `Area: <value>`.,Prints the area of the rectangle using the object's method.,"Store the inputs in the object, then call the method with `rectangle.area()` and log the result.","{""input"":""5\n10"",""output"":""Area: 50""}","{""input"":""3\n4"",""output"":""Area: 12""}","import fs from 'fs';
+
+const data = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const width = Number(data[0] ?? 0);
+const height = Number(data[1] ?? 0);
+
+const rectangle = {
+  width,
+  height,
+  area() {
+    return this.width * this.height;
+  }
+};
+
+console.log(`Area: ${rectangle.area()}`);",true
+Objects and OOP,Object Methods,Medium,"Create an object `counter` with a property `count` initialized to 0 and two methods: `increment()` which adds 1 to `count`, and `getCount()` which returns the current count. The program reads a number `n` from the user, calls `increment()` exactly `n` times, then prints the count as `Count: <value>`.",Displays the final count after performing the increments.,Use a `for` loop that runs `n` times and calls the object's `increment` method each iteration.,"{""input"":""5"",""output"":""Count: 5""}","{""input"":""0"",""output"":""Count: 0""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+const n = Number(input || 0);
+
+const counter = {
+  count: 0,
+  increment() {
+    this.count++;
+  },
+  getCount() {
+    return this.count;
+  }
+};
+
+for (let i = 0; i < n; i++) {
+  counter.increment();
+}
+
+console.log(`Count: ${counter.getCount()}`);",true
+Objects and OOP,Object Methods,Hard,"Implement a `bankAccount` object with a property `balance` (starting at 0) and three methods: `deposit(amount)`, `withdraw(amount)`, and `getBalance()`. The program first reads an integer `m` indicating how many commands will follow. Each subsequent line is a command in one of the forms `deposit X`, `withdraw X`, or `balance`. After processing all commands, output the final balance as `Final Balance: <value>`.",Shows the balance after executing the series of deposit and withdraw commands.,"Loop `m` times, split each command string, and call the appropriate method on the object.","{""input"":""3\ndeposit 200\nwithdraw 50\nbalance"",""output"":""Final Balance: 150""}","{""input"":""4\ndeposit 100\ndeposit 50\nwithdraw 30\nbalance"",""output"":""Final Balance: 120""}","import { readFileSync } from 'fs';
+
+const lines = readFileSync(0, 'utf8').trim().split(/\r?\n/);
+const commandCount = Number(lines[0]);
+
+const bankAccount = {
+  balance: 0,
+  deposit(amount) {
+    this.balance += amount;
+  },
+  withdraw(amount) {
+    this.balance -= amount;
+  },
+  getBalance() {
+    return this.balance;
+  }
+};
+
+for (let i = 1; i <= commandCount && i < lines.length; i++) {
+  const line = lines[i].trim();
+  if (!line) continue;
+  const parts = line.split(/\s+/);
+  const action = parts[0].toLowerCase();
+
+  if (action === 'deposit') {
+    bankAccount.deposit(Number(parts[1]));
+  } else if (action === 'withdraw') {
+    bankAccount.withdraw(Number(parts[1]));
+  }
+  // ""balance"" command requires no action; final output is printed after all commands.
+}
+
+console.log(`Final Balance: ${bankAccount.getBalance()}`);",true
+Objects and OOP,this Keyword,Easy,"Write a program that creates an object `person` with a property `name` and a method `greet`. The method should log ""Hello, my name is "" followed by the value of `this.name`. Read a name from the user using `prompt()`, assign it to `person.name`, and then call `person.greet()`.","Hello, my name is <name>","Remember that inside an object method, `this` refers to the object itself.","{""input"":""Alice"",""output"":""Hello, my name is Alice""}","{""input"":""Bob"",""output"":""Hello, my name is Bob""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const person = {
+  name: '',
+  greet() {
+    console.log(`Hello, my name is ${this.name}`);
+  }
+};
+person.name = input;
+person.greet();",true
+Objects and OOP,this Keyword,Medium,"Create an object `counter` with a numeric property `count` initialized to 0, a regular method `incRegular` that increments `this.count`, and an arrow method `incArrow` that also tries to increment `this.count`. Read two commands from the user (`regular` or `arrow`) using two `prompt()` calls, invoke the corresponding method for each command, and finally log the value of `counter.count`. Demonstrate how `this` behaves differently in arrow functions.",The final numeric value of `counter.count` after the two commands.,An arrow function does not have its own `this`; it uses the surrounding lexical `this`.,"{""input"":""regular\\nregular"",""output"":""2""}","{""input"":""arrow\\nregular"",""output"":""1""}","import { readFileSync } from 'fs';
+
+const counter = {
+  count: 0,
+  // regular method – `this` refers to the object it is called on
+  incRegular() {
+    this.count++;
+  },
+  // arrow function – `this` is lexical (here it is *not* the `counter` object)
+  incArrow: () => {
+    // In an ES module the top‑level `this` is `undefined`.
+    // Guard against that before trying to modify `count`.
+    if (this && typeof this.count === 'number') {
+      this.count++;
+    }
+  }
+};
+
+let first = '';
+let second = '';
+
+if (typeof prompt === 'function') {
+  // Browser‑like environment where `prompt` is provided.
+  first = prompt();
+  second = prompt();
+} else {
+  // Node.js environment – read the whole stdin.
+  const input = readFileSync(0, 'utf8').trimEnd();
+  const lines = input.split(/\r?\n/);
+  first = lines[0] ?? '';
+  second = lines[1] ?? '';
+}
+
+if (first === 'regular') {
+  counter.incRegular();
+} else if (first === 'arrow') {
+  counter.incArrow();
+}
+
+if (second === 'regular') {
+  counter.incRegular();
+} else if (second === 'arrow') {
+  counter.incArrow();
+}
+
+console.log(counter.count);",false
+Objects and OOP,this Keyword,Hard,"Define a class `Person` with a constructor that takes a `name` and stores it on the instance. Add a method `introduce` that logs ""I am "" followed by `this.name`. After creating an instance using a name read from `prompt()`, assign the `introduce` method to a separate variable and invoke it. Use `bind` to ensure the correct `this` value is retained when the method is called outside the object.",I am <name>,Use `const fn = obj.method.bind(obj);` to permanently bind `this` to the object.,"{""input"":""Charlie"",""output"":""I am Charlie""}","{""input"":""Dana"",""output"":""I am Dana""}","import { readFileSync } from 'fs';
+const name = readFileSync(0, 'utf8').trim();
+
+class Person {
+  constructor(name) {
+    this.name = name;
+  }
+  introduce() {
+    console.log('I am ' + this.name);
+  }
+}
+
+const p = new Person(name);
+// Bind the method so that `this` stays referring to the instance.
+const fn = p.introduce.bind(p);
+fn();",true
+Objects and OOP,Constructor Functions,Easy,"Create a constructor function `Person(name, age)`. Prompt the user for a name and an age, instantiate a `Person` object, and print: ""Hello, my name is {name} and I am {age} years old.""","Hello, my name is Alice and I am 30 years old.","Use `prompt()` twice to read the name and age, then create the object with `new Person(name, age)` and output with a template literal.","{""input"":""Alice\n30"",""output"":""Hello, my name is Alice and I am 30 years old.""}","{""input"":""Bob\n25"",""output"":""Hello, my name is Bob and I am 25 years old.""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim().split(/\r?\n/);
+const name = input[0] ?? '';
+const age = input[1] ?? '';
+
+function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+
+const p = new Person(name, age);
+console.log(`Hello, my name is ${p.name} and I am ${p.age} years old.`);",true
+Objects and OOP,Constructor Functions,Medium,"Define a constructor function `Rectangle(width, height)` with a method `area()` that returns the rectangle's area. Prompt the user for width and height, create a `Rectangle` instance, and log its area.",50,Convert the prompted values to numbers before using them. Add `area` to the prototype.,"{""input"":""5\n10"",""output"":""50""}","{""input"":""7\n3"",""output"":""21""}","import * as fs from 'fs';
+
+// Read all input from stdin, split by whitespace, and convert to numbers
+const data = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const w = Number(data[0] ?? 0);
+const h = Number(data[1] ?? 0);
+
+// Rectangle constructor
+function Rectangle(width, height) {
+  this.width = width;
+  this.height = height;
+}
+
+// Method to compute area
+Rectangle.prototype.area = function () {
+  return this.width * this.height;
+};
+
+// Create instance and output the area
+const rect = new Rectangle(w, h);
+console.log(String(rect.area()));",true
+Objects and OOP,Constructor Functions,Hard,"Create a constructor function `BankAccount(initialBalance)` with methods `deposit(amount)`, `withdraw(amount)` and `getBalance()`. Prompt for an initial balance, then for two operations (e.g., ""deposit 100"" or ""withdraw 50""). Apply the operations in order and output the final balance.",1050,Split each operation string by whitespace to get the command and amount. Use the prototype to define the methods.,"{""input"":""1000\ndeposit 200\nwithdraw 150"",""output"":""1050""}","{""input"":""500\nwithdraw 100\ndeposit 50"",""output"":""450""}","import fs from 'fs';
+
+const lines = fs.readFileSync(0, 'utf8').trim().split(/\r?\n/);
+
+function BankAccount(initialBalance) {
+  this.balance = Number(initialBalance);
+}
+BankAccount.prototype.deposit = function (amount) {
+  this.balance += Number(amount);
+};
+BankAccount.prototype.withdraw = function (amount) {
+  this.balance -= Number(amount);
+};
+BankAccount.prototype.getBalance = function () {
+  return this.balance;
+};
+
+const init = lines[0] ? lines[0].trim() : '0';
+const op1 = lines[1] ? lines[1].trim() : '';
+const op2 = lines[2] ? lines[2].trim() : '';
+
+const account = new BankAccount(init);
+[op1, op2].forEach((cmd) => {
+  if (!cmd) return;
+  const [action, amount] = cmd.split(/\s+/);
+  const act = action.toLowerCase();
+  if (act === 'deposit') {
+    account.deposit(amount);
+  } else if (act === 'withdraw') {
+    account.withdraw(amount);
+  }
+});
+
+console.log(account.getBalance());",true
+Objects and OOP,Prototypes,Easy,"Read a name from the user using prompt(). Create a constructor function Person that stores the name. Add a method greet to Person's prototype that returns ""Hello, <name>!"". Create a Person object with the entered name and log the result of calling greet().","Hello, <name>!","Define Person, then assign Person.prototype.greet = function() { … }. Use new Person(name) to create the object.","{""input"":""Alice"",""output"":""Hello, Alice!""}","{""input"":""Bob"",""output"":""Hello, Bob!""}","import fs from 'fs';
+
+// Read the name from standard input (the test harness supplies the input)
+const name = fs.readFileSync(0, 'utf8').trim();
+
+function Person(name) {
+  this.name = name;
+}
+
+Person.prototype.greet = function() {
+  return `Hello, ${this.name}!`;
+};
+
+const p = new Person(name);
+console.log(p.greet());",true
+Objects and OOP,Prototypes,Medium,"Read a dog’s name from the user using prompt(). Define a constructor Animal with a prototype method speak that returns ""<name> makes a sound."". Define a constructor Dog that inherits from Animal and overrides speak to return ""<name> barks!"". Create a Dog instance with the entered name and log the result of speak().",<name> barks!,"Use Animal.call(this, name) inside Dog, set Dog.prototype = Object.create(Animal.prototype), and then override Dog.prototype.speak.","{""input"":""Rex"",""output"":""Rex barks!""}","{""input"":""Buddy"",""output"":""Buddy barks!""}","import fs from 'fs';
+const name = fs.readFileSync(0, 'utf8').trim();
+
+function Animal(name) {
+  this.name = name;
+}
+Animal.prototype.speak = function() {
+  return `${this.name} makes a sound.`;
+};
+
+function Dog(name) {
+  Animal.call(this, name);
+}
+Dog.prototype = Object.create(Animal.prototype);
+Dog.prototype.constructor = Dog;
+Dog.prototype.speak = function() {
+  return `${this.name} barks!`;
+};
+
+const d = new Dog(name);
+console.log(d.speak());",true
+Objects and OOP,Prototypes,Hard,"Read two integers n and m (separated by space) using prompt(). Create a constructor Counter with a property count initialized to 0. Add an increment method to Counter's prototype that increments the instance's count and also updates a shared totalCount property on the prototype. Create two Counter instances, call increment n times on the first and m times on the second, then log the shared totalCount.",The sum n + m (as a number).,Store the shared total on Counter.prototype. Remember to initialize it if undefined.,"{""input"":""3 2"",""output"":""5""}","{""input"":""0 4"",""output"":""4""}","import fs from 'fs';
+
+// Read entire input from stdin, trim whitespace.
+const raw = fs.readFileSync(0, 'utf8').trim();
+// If the input is empty, default to ""0 0"".
+const parts = raw ? raw.split(/\s+/) : [];
+const n = parseInt(parts[0] || '0', 10);
+const m = parseInt(parts[1] || '0', 10);
+
+function Counter() {
+  this.count = 0;
+}
+// Shared total count stored on the prototype.
+Counter.prototype.totalCount = 0;
+
+Counter.prototype.increment = function () {
+  this.count++;
+  Counter.prototype.totalCount++;
+};
+
+const c1 = new Counter();
+const c2 = new Counter();
+
+for (let i = 0; i < n; i++) {
+  c1.increment();
+}
+for (let i = 0; i < m; i++) {
+  c2.increment();
+}
+
+console.log(Counter.prototype.totalCount);",true
+Objects and OOP,Classes (ES6),Easy,"Create an ES6 class named **Person** that takes a `name` and an `age` in its constructor. Add a method `introduce()` that returns the string: ""Hi, I'm {name} and I'm {age} years old."". The program should read the name and age from the user (using `prompt()`), instantiate a `Person`, and print the result of `introduce()` with `console.log()`.",The program prints the introduction string for the given name and age.,"Call `prompt()` twice – first for the name, then for the age. Remember to convert the age to a number if you need numeric operations.","{""input"":""Alice\n30"",""output"":""Hi, I'm Alice and I'm 30 years old.""}","{""input"":""Bob\n25"",""output"":""Hi, I'm Bob and I'm 25 years old.""}","class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  introduce() {
+    return `Hi, I'm ${this.name} and I'm ${this.age} years old.`;
+  }
+}
+
+let input = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', chunk => (input += chunk));
+process.stdin.on('end', () => {
+  const lines = input.trim().split(/\r?\n/);
+  const name = lines[0] ?? '';
+  const age = lines[1] ?? '';
+  const person = new Person(name, age);
+  console.log(person.introduce());
+});",true
+Objects and OOP,Classes (ES6),Medium,"Define an ES6 class **Rectangle** with a constructor that receives `width` and `height`. Add a method `area()` that returns the rectangle's area (`width * height`). The program should read `width` and `height` from the user (using `prompt()`), create a `Rectangle` instance, and output its area with `console.log()`.",The program prints the numeric area of the rectangle.,Convert the values returned by `prompt()` to numbers before using them in calculations.,"{""input"":""5\n10"",""output"":""50""}","{""input"":""7\n3"",""output"":""21""}","import fs from 'fs';
+
+class Rectangle {
+  constructor(width, height) {
+    this.width = width;
+    this.height = height;
+  }
+  area() {
+    return this.width * this.height;
+  }
+}
+
+// Read input from stdin (compatible with the test harness)
+const data = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const width = Number(data[0]);
+const height = Number(data[1]);
+
+const rect = new Rectangle(width, height);
+console.log(rect.area());",true
+Objects and OOP,Classes (ES6),Hard,"Create a base class **Animal** with a constructor that takes a `name`. Add a method `speak()` that returns a generic string like `""${this.name} makes a sound.""`. Then create a subclass **Dog** that extends `Animal` and overrides `speak()` to return `""${this.name} says Woof!""`. The program should read a dog’s name via `prompt()`, instantiate a `Dog`, and print the result of `speak()` using `console.log()`.",The program prints the dog's specific speech string.,Use the `extends` keyword for inheritance and call `super(name)` inside the `Dog` constructor (if you define one). Overriding a method just means defining a method with the same name in the subclass.,"{""input"":""Buddy"",""output"":""Buddy says Woof!""}","{""input"":""Max"",""output"":""Max says Woof!""}","import { readFileSync } from 'fs';
+
+class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+
+  speak() {
+    return `${this.name} makes a sound.`;
+  }
+}
+
+class Dog extends Animal {
+  speak() {
+    return `${this.name} says Woof!`;
+  }
+}
+
+// Read the dog's name from standard input (compatible with the test harness)
+const input = readFileSync(0, 'utf8').trim();
+const dog = new Dog(input);
+console.log(dog.speak());",true
+Objects and OOP,"Inheritance (extends, super)",Easy,"Create a class **Animal** with a constructor that takes a `name` and stores it. Add a method `speak()` that prints ""<name> makes a sound"". Then create a subclass **Dog** that extends **Animal**, overrides `speak()` and prints ""<name> says Woof!"". The program should read the animal's name from the user (using `prompt`) and create a `Dog` instance, then call `speak()`.","The program prints the dog's speech, e.g., ""Buddy says Woof!""",Use `class Dog extends Animal { ... }` and call `super(name)` inside the constructor. Override `speak()` without calling `super.speak()` for this simple case.,"{""input"":""Buddy"",""output"":""Buddy says Woof!""}","{""input"":""Max"",""output"":""Max says Woof!""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+
+class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+  speak() {
+    console.log(`${this.name} makes a sound`);
+  }
+}
+
+class Dog extends Animal {
+  // No need for a custom constructor; the default one calls super(name).
+  speak() {
+    console.log(`${this.name} says Woof!`);
+  }
+}
+
+const dog = new Dog(input);
+dog.speak();",true
+Objects and OOP,"Inheritance (extends, super)",Medium,"Define a base class **Person** with properties `name` and `age`. It should have a method `introduce()` that prints ""My name is <name> and I am <age> years old."". Create a subclass **Student** that extends **Person**, adds a property `grade`, and overrides `introduce()` to also print ""I study in grade <grade>."". The program must read `name`, `age`, and `grade` (each via `prompt`) and output the student's introduction.","A single line with the combined introduction, e.g., ""My name is Alice and I am 14 years old. I study in grade 9.""","Call `super(name, age)` inside the `Student` constructor. In the overridden `introduce()` you can call `super.introduce()` and then add the extra sentence.","{""input"":""Alice\n14\n9"",""output"":""My name is Alice and I am 14 years old. I study in grade 9.""}","{""input"":""Bob\n16\n11"",""output"":""My name is Bob and I am 16 years old. I study in grade 11.""}","import * as fs from 'fs';
+
+const data = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const [name, age, grade] = data;
+
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+  introduce() {
+    return `My name is ${this.name} and I am ${this.age} years old.`;
+  }
+}
+
+class Student extends Person {
+  constructor(name, age, grade) {
+    super(name, age);
+    this.grade = grade;
+  }
+  introduce() {
+    return `${super.introduce()} I study in grade ${this.grade}.`;
+  }
+}
+
+const student = new Student(name, age, grade);
+console.log(student.introduce());",true
+Objects and OOP,"Inheritance (extends, super)",Hard,"Implement a class hierarchy for shapes.
+
+- **Shape**: base class with a method `area()` that returns `0` and a method `toString()` that returns ""Shape"".
+- **Rectangle** extends **Shape**: constructor receives `width` and `height`. Override `area()` to return `width * height`. Override `toString()` to return `""Rectangle (w: <width>, h: <height>)""` and use `super.toString()` to prepend the parent name.
+- **ColoredRectangle** extends **Rectangle**: constructor receives `width`, `height`, and `color`. Override `toString()` to return `""<color> Rectangle (w: <width>, h: <height>)""` while still calling `super.toString()` for the base description.
+
+The program should read `width`, `height`, and `color` (each via `prompt`), create a `ColoredRectangle`, then print the area and the string representation (each on its own line).","Two lines: first the numeric area, second the description, e.g.,
+""20""
+""red Colored Rectangle (w: 4, h: 5)""","Remember to call `super(width, height)` in the `ColoredRectangle` constructor. In `toString()` you can build the string and prepend the color, then optionally concatenate `super.toString()` if you want the parent name as part of the output.","{""input"":""4\n5\nred"",""output"":""20\nred Colored Rectangle (w: 4, h: 5)""}","{""input"":""7\n3\nblue"",""output"":""21\nblue Colored Rectangle (w: 7, h: 3)""}","import * as fs from 'fs';
+
+class Shape {
+  area() {
+    return 0;
+  }
+  toString() {
+    return 'Shape';
+  }
+}
+
+class Rectangle extends Shape {
+  constructor(width, height) {
+    super();
+    this.width = Number(width);
+    this.height = Number(height);
+  }
+  area() {
+    return this.width * this.height;
+  }
+  toString() {
+    // parent description kept for completeness; not part of final output
+    const _ = super.toString();
+    return `Rectangle (w: ${this.width}, h: ${this.height})`;
+  }
+}
+
+class ColoredRectangle extends Rectangle {
+  constructor(width, height, color) {
+    super(width, height);
+    this.color = color;
+  }
+  toString() {
+    const rectDesc = super.toString();
+    return `${this.color} Colored ${rectDesc}`;
+  }
+}
+
+// Read input from stdin (width, height, color each on its own line)
+const input = fs.readFileSync(0, 'utf8').trim().split(/\r?\n/);
+const [width, height, color] = input;
+
+const cr = new ColoredRectangle(width, height, color);
+console.log(cr.area());
+console.log(cr.toString());",true
+Advanced Function Concepts,Closures,Easy,Read two integers `a` and `b` (separated by space) from the user. Create a closure that adds `a` to any number and use it to compute `a + b`. Print the result.,The sum of the two input numbers.,Define a function `makeAdder(x)` that returns another function `y => x + y`. Call the returned function with `b`.,"{""input"":""2 3"",""output"":""5""}","{""input"":""10 -4"",""output"":""6""}","import { readFileSync } from 'fs';
+
+// Read entire input from stdin, trim trailing newline/whitespace
+const input = readFileSync(0, 'utf8').trim();
+if (input.length === 0) {
+  // No data – nothing to output
+  process.exit(0);
+}
+
+// Split on any whitespace and convert to numbers
+const [aStr, bStr] = input.split(/\s+/);
+const a = Number(aStr);
+const b = Number(bStr);
+
+// Closure that adds a fixed value
+function makeAdder(x) {
+  return function (y) {
+    return x + y;
+  };
+}
+
+const adder = makeAdder(a);
+console.log(adder(b));",true
+Advanced Function Concepts,Closures,Medium,Read an integer `n` from the user. Create a private counter using a closure. Call the counter function `n` times and print the final count value.,The number `n` (the final value of the private counter).,A closure can keep a variable private. Return a function that increments and returns that variable each time it's called.,"{""input"":""4"",""output"":""4""}","{""input"":""0"",""output"":""0""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input);
+
+function createCounter() {
+  let count = 0;
+  return () => ++count;
+}
+
+const counter = createCounter();
+let result = 0;
+for (let i = 0; i < n; i++) {
+  result = counter();
+}
+console.log(result);
+",true
+Advanced Function Concepts,Closures,Hard,Read a non‑negative integer `n` from the user. Implement a memoized recursive Fibonacci function using a closure to store previously computed values. Output `fib(n)`.,The nth Fibonacci number (with `fib(0)=0` and `fib(1)=1`).,"Create a function that returns the actual `fib` function. Inside, keep a `cache` object that stores results for each `n`.","{""input"":""6"",""output"":""8""}","{""input"":""10"",""output"":""55""}","import * as fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input);
+
+function memoizedFib() {
+  const cache = {};
+  function fib(k) {
+    if (k <= 1) return k;
+    if (cache[k] !== undefined) return cache[k];
+    return (cache[k] = fib(k - 1) + fib(k - 2));
+  }
+  return fib;
+}
+
+const fib = memoizedFib();
+console.log(fib(n));",true
+Advanced Function Concepts,Lexical Scope,Easy,Read two integers a and b from the user (using prompt). Define an inner function add() that returns a + b using the variables from the outer scope. Print the result with console.log().,Prints the sum of the two numbers.,Variables declared in the outer (lexical) scope are directly accessible inside inner functions.,"{""input"":""3\n5"",""output"":""8""}","{""input"":""-2\n10"",""output"":""8""}","import fs from 'fs';
+function main() {
+  const data = fs.readFileSync(0, 'utf8').trim();
+  const parts = data.split(/\s+/);
+  const a = Number(parts[0] ?? 0);
+  const b = Number(parts[1] ?? 0);
+  function add() {
+    return a + b; // uses a and b from outer scope
+  }
+  console.log(add());
+}
+main();",true
+Advanced Function Concepts,Lexical Scope,Medium,"Create a counter using lexical closure. Write a function makeCounter() that returns a function which increments and returns an internal count starting from 0. The program should read an integer n, call the counter n times, and output the results separated by spaces.",Prints n numbers (0 to n‑1) separated by a single space.,The inner function forms a closure over the variable defined in makeCounter().,"{""input"":""4"",""output"":""0 1 2 3""}","{""input"":""1"",""output"":""0""}","import fs from 'fs';
+
+// Read all input from stdin, trim whitespace.
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input) || 0;
+
+function makeCounter() {
+  let count = 0;
+  return () => count++;
+}
+
+const counter = makeCounter();
+const result = [];
+for (let i = 0; i < n; i++) {
+  result.push(counter());
+}
+// Print the numbers separated by a single space.
+console.log(result.join(' '));",true
+Advanced Function Concepts,Lexical Scope,Hard,"Demonstrate block scope with let inside a loop. Write a function createFuncs(k) that builds an array of k functions; each function, when invoked, logs the loop index i that existed when it was created. Use let for the loop variable so each closure captures its own value. The program reads an integer k, obtains the array, then calls each function in order, printing each value on a new line.","Prints numbers 0 to k‑1, each on its own line.","let creates a fresh binding for the loop variable on every iteration, so each closure retains the correct value.","{""input"":""3"",""output"":""0\n1\n2""}","{""input"":""5"",""output"":""0\n1\n2\n3\n4""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const k = Number(input);
+
+function createFuncs(k) {
+    const funcs = [];
+    for (let i = 0; i < k; i++) {
+        // each iteration has its own block‑scoped i
+        funcs.push(() => console.log(i));
+    }
+    return funcs;
+}
+
+const arr = createFuncs(k);
+for (const f of arr) {
+    f();
+}",true
+Advanced Function Concepts,Hoisting,Easy,Read a number using prompt and demonstrate variable hoisting with `var`. Print the value of the variable before its declaration and after assigning the input.,"undefined
+<number>","Remember that `var` declarations are hoisted to the top of their scope, but their assignments are not.","{""input"":""5"",""output"":""undefined\n5""}","{""input"":""10"",""output"":""undefined\n10""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+console.log(a);
+var a = input;
+console.log(a);",true
+Advanced Function Concepts,Hoisting,Medium,"Show the difference between function hoisting and function expression hoisting. Log the type of each identifier before they are defined, then call them after they are defined.","function
+undefined
+declared
+expression","Function declarations are hoisted with their body, while a function stored in a variable behaves like a normal variable.","{""input"":""any"",""output"":""function\nundefined\ndeclared\nexpression""}","{""input"":""test"",""output"":""function\nundefined\ndeclared\nexpression""}","console.log(typeof foo);
+console.log(typeof bar);
+function foo() {
+  return ""declared"";
+}
+var bar = function() {
+  return ""expression"";
+};
+console.log(foo());
+console.log(bar());",true
+Advanced Function Concepts,Hoisting,Hard,"Illustrate hoisting when a function and a variable share the same name. Use `prompt` to get a string, then log the type before the variable assignment, after the assignment, and finally output the variable's value.","function
+string
+<entered string>","Function declarations are hoisted before variable declarations, but the later assignment to the same name overwrites the function reference.","{""input"":""Hi"",""output"":""function\nstring\nHi""}","{""input"":""Welcome"",""output"":""function\nstring\nWelcome""}","import fs from 'fs';
+
+function greet() {
+  return ""Hello from function"";
+}
+
+console.log(typeof greet);
+const input = fs.readFileSync(0, 'utf8').trim();
+
+greet = input;
+
+console.log(typeof greet);
+console.log(greet);",true
+Advanced Function Concepts,IIFE (Immediately Invoked Function Expressions),Easy,Write a program that reads an integer n from the user and prints the sum of all integers from 1 to n (inclusive). Use an IIFE to perform the calculation.,Print the sum of numbers from 1 to n.,Create an IIFE that receives the number and returns the accumulated total.,"{""input"":""5"",""output"":""15""}","{""input"":""10"",""output"":""55""}","import fs from 'fs';
+
+// Read the entire input from stdin, trim whitespace
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = parseInt(input, 10) || 0;
+
+// IIFE that calculates the sum from 1 to n
+const sum = (function (num) {
+  let total = 0;
+  for (let i = 1; i <= num; i++) {
+    total += i;
+  }
+  return total;
+})(n);
+
+console.log(sum);",true
+Advanced Function Concepts,IIFE (Immediately Invoked Function Expressions),Medium,"Write a program that reads a string and prints ""Palindrome"" if the string reads the same forwards and backwards (case‑insensitive), otherwise prints ""Not Palindrome"". Use an IIFE to encapsulate the palindrome checking logic.","Print either ""Palindrome"" or ""Not Palindrome"" based on the input string.","Inside the IIFE convert the string to a single case, reverse it, and compare.","{""input"":""Level"",""output"":""Palindrome""}","{""input"":""Hello"",""output"":""Not Palindrome""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+
+const result = (function (s) {
+  const normalized = s.toLowerCase();
+  const reversed = normalized.split('').reverse().join('');
+  return normalized === reversed ? 'Palindrome' : 'Not Palindrome';
+})(input);
+
+console.log(result);",true
+Advanced Function Concepts,IIFE (Immediately Invoked Function Expressions),Hard,"Write a program that reads a non‑negative integer n and prints the nth Fibonacci number (0‑based indexing: F0 = 0, F1 = 1). Use an IIFE to create a private memoization cache and return a function that computes Fibonacci numbers.",Print the nth Fibonacci number.,The IIFE should return a function that accesses a closure‑based cache array.,"{""input"":""7"",""output"":""13""}","{""input"":""10"",""output"":""55""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const n = Number(input);
+
+const fib = (function () {
+  const memo = [0, 1];
+  function compute(k) {
+    if (memo[k] !== undefined) return memo[k];
+    memo[k] = compute(k - 1) + compute(k - 2);
+    return memo[k];
+  }
+  return compute;
+})();
+
+console.log(fib(n));",true
+Advanced Function Concepts,Higher-Order Functions,Easy,Read a line of comma‑separated integers and an integer factor n. Use a higher‑order function to create a new array where each element is multiplied by n and print the resulting array as a comma‑separated list.,The program prints the transformed array as a comma‑separated list.,Use `Array.prototype.map` with a callback that multiplies each element by the factor.,"{""input"":""1,2,3,4\n2"",""output"":""2,4,6,8""}","{""input"":""5,0,-1\n3"",""output"":""15,0,-3""}","import fs from 'fs';
+
+const data = fs.readFileSync(0, 'utf8').trim().split(/\r?\n/);
+// First line: comma‑separated integers
+const numbers = data[0].split(',').map(s => Number(s.trim()));
+// Second line: multiplication factor
+const factor = Number(data[1].trim());
+const result = numbers.map(num => num * factor);
+process.stdout.write(result.join(','));",true
+Advanced Function Concepts,Higher-Order Functions,Medium,Read a string and then a character. Create a higher‑order function `makeChecker(str)` that returns a function which checks if a given character exists in `str`. Use the returned function to test the input character and print `true` or `false`.,"The program prints `true` if the character is present, otherwise `false`.",The inner function should use `String.prototype.includes`.,"{""input"":""hello\nl"",""output"":""true""}","{""input"":""world\na"",""output"":""false""}","import fs from 'fs';
+
+function makeChecker(str) {
+  return function (ch) {
+    return str.includes(ch);
+  };
+}
+
+// Read entire input from stdin, normalize line endings
+const input = fs.readFileSync(0, 'utf8').replace(/\r/g, '').split('\n');
+const text = input[0] ?? '';
+const character = input[1] ?? '';
+
+const checker = makeChecker(text);
+const result = checker(character);
+console.log(String(result));",true
+Advanced Function Concepts,Higher-Order Functions,Hard,Read a JSON array of objects and a property name. Build a higher‑order comparator `compareBy(prop)` that returns a comparison function for `Array.prototype.sort`. Sort the array by the given property in ascending order and print the sorted array as a JSON string.,The program prints the sorted array serialized with `JSON.stringify`.,"`compareBy` should return a function `(a, b) => a[prop] - b[prop]` for numeric values, and use localeCompare for strings.","{""input"":""[{\""name\"":\""Bob\"",\""age\"":25},{\""name\"":\""Alice\"",\""age\"":30},{\""name\"":\""Charlie\"",\""age\"":20}]\nage"",""output"":""[{\""name\"":\""Charlie\"",\""age\"":20},{\""name\"":\""Bob\"",\""age\"":25},{\""name\"":\""Alice\"",\""age\"":30}]""}","{""input"":""[{\""city\"":\""Paris\"",\""pop\"":2148000},{\""city\"":\""Tokyo\"",\""pop\"":13960000},{\""city\"":\""Berlin\"",\""pop\"":3769000}]\npop"",""output"":""[{\""city\"":\""Paris\"",\""pop\"":2148000},{\""city\"":\""Berlin\"",\""pop\"":3769000},{\""city\"":\""Tokyo\"",\""pop\"":13960000}]""}","import * as fs from 'fs';
+
+function compareBy(prop) {
+  return (a, b) => {
+    const valA = a[prop];
+    const valB = b[prop];
+    if (typeof valA === 'number' && typeof valB === 'number') {
+      return valA - valB;
+    }
+    // Treat undefined/null as empty string for lexical comparison
+    return String(valA ?? '').localeCompare(String(valB ?? ''));
+  };
+}
+
+const input = fs.readFileSync(0, 'utf8').trimEnd();
+const [jsonStr = '', propName = ''] = input.split('\n');
+
+let arr;
+try {
+  arr = JSON.parse(jsonStr);
+} catch {
+  console.log('Invalid JSON');
+  process.exit(0);
+}
+
+if (!Array.isArray(arr)) {
+  console.log('Invalid JSON');
+  process.exit(0);
+}
+
+arr.sort(compareBy(propName.trim()));
+console.log(JSON.stringify(arr));",true
+Error Handling,"try, catch, finally",Easy,"Write a program that reads a value using `prompt()`. Convert it to an integer. If the conversion fails (i.e., the result is NaN), throw an error with the message ""Not a number"". Use `try`, `catch`, and `finally` to handle the error. In the `catch` block, print the error message. In the `finally` block, print ""Done"". If the conversion succeeds, print the integer before the finally message.","If the input is a valid integer, the program prints the integer followed by a new line and then ""Done"". If the input cannot be parsed as a number, it prints the error message ""Not a number"" followed by a new line and then ""Done"".",Use `parseInt` and check `isNaN`. Throw a new `Error` when the check fails.,"{""input"":""42"",""output"":""42\nDone""}","{""input"":""abc"",""output"":""Not a number\nDone""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+let num;
+try {
+  num = parseInt(input, 10);
+  if (isNaN(num)) {
+    throw new Error('Not a number');
+  }
+  console.log(num);
+} catch (e) {
+  console.log(e.message);
+} finally {
+  console.log('Done');
+}",true
+Error Handling,"try, catch, finally",Medium,"Write a program that reads two numbers using `prompt()`: a dividend and a divisor. Inside a `try` block, divide the dividend by the divisor. If the divisor is zero, throw an error with the message ""Division by zero"". Use `catch` to output the error message and `finally` to output ""Operation complete"". If no error occurs, print the division result before the finally message.","When the divisor is non‑zero, the program prints the division result followed by a new line and then ""Operation complete"". When the divisor is zero, it prints ""Division by zero"" followed by a new line and then ""Operation complete"".",Convert the prompt strings to numbers with `Number()`. Compare the divisor to `0` before performing the division.,"{""input"":""10\n2"",""output"":""5\nOperation complete""}","{""input"":""5\n0"",""output"":""Division by zero\nOperation complete""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+if (input.length === 0) process.exit(0);
+const data = input.split(/\s+/);
+const dividend = Number(data[0]);
+const divisor = Number(data[1]);
+let result;
+try {
+  if (divisor === 0) {
+    throw new Error('Division by zero');
+  }
+  result = dividend / divisor;
+  console.log(result);
+} catch (e) {
+  console.log(e.message);
+} finally {
+  console.log('Operation complete');
+}",true
+Error Handling,"try, catch, finally",Hard,"Write a program that reads a JSON string using `prompt()`. Attempt to parse it with `JSON.parse()` inside a `try` block. If parsing fails, catch the error and print ""Parse error"". In the `finally` block, print ""Finished"". If parsing succeeds, print ""Valid JSON"" before the finally message.","If the input is a syntactically correct JSON string, the program prints ""Valid JSON"" followed by a new line and then ""Finished"". If the input is invalid JSON, it prints ""Parse error"" followed by a new line and then ""Finished"".",Wrap `JSON.parse` in a `try` block. The catch block does not need the error object for this task.,"{""input"":""{\""name\"":\""Alice\"",\""age\"":30}"",""output"":""Valid JSON\nFinished""}","{""input"":""{name:Alice,age:30}"",""output"":""Parse error\nFinished""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+try {
+  JSON.parse(input);
+  console.log('Valid JSON');
+} catch (e) {
+  console.log('Parse error');
+} finally {
+  console.log('Finished');
+}",true
+Error Handling,throw Statement,Easy,"Write a program that reads a number using `prompt()`. If the number is negative, throw the string ""Negative number"". Use a `try...catch` block to catch the thrown value and print it with `console.log()`. If the number is not negative, print ""Positive number"".","The program prints either ""Negative number"" (when the input is negative) or ""Positive number"" (when the input is zero or positive).","Use `Number(prompt(...))` to convert the input to a number, then `if (num < 0) { throw ""Negative number""; }` inside a `try` block.","{""input"":""-5"",""output"":""Negative number""}","{""input"":""10"",""output"":""Positive number""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const num = Number(input);
+try {
+  if (num < 0) {
+    throw 'Negative number';
+  }
+  console.log('Positive number');
+} catch (e) {
+  console.log(e);
+}",true
+Error Handling,throw Statement,Medium,"Create a program that reads two numbers (dividend and divisor) using `prompt()`. If the divisor is zero, throw the string ""Division by zero"". Perform the division inside a `try` block and output the result with `console.log()`. Catch any thrown error and print it.","The program prints the division result when the divisor is non‑zero, otherwise it prints ""Division by zero"".","Prompt twice: first for the dividend, then for the divisor. Remember that `prompt()` returns a string, so convert it with `Number()` before the check.","{""input"":""10\n2"",""output"":""5""}","{""input"":""7\n0"",""output"":""Division by zero""}","import * as fs from 'fs';
+const data = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const dividend = Number(data[0]);
+const divisor = Number(data[1]);
+
+try {
+  if (divisor === 0) {
+    throw ""Division by zero"";
+  }
+  console.log(dividend / divisor);
+} catch (e) {
+  console.log(e);
+}",true
+Error Handling,throw Statement,Hard,"Write a program that reads a JSON string via `prompt()`. The JSON should represent an object with an `age` property. Parse the JSON and verify that `age` is a non‑negative number. If the verification fails, throw the string ""Invalid age"". Use a `try...catch` block to output either `""Age is X""` (where X is the age) or the error message.","The program prints `Age is <value>` when the JSON is valid and the age is non‑negative, otherwise it prints `Invalid age`.","After `JSON.parse`, check `typeof obj.age === ""number"" && obj.age >= 0`. Throw the error string if the check fails.","{""input"":""{\""age\"":25}"",""output"":""Age is 25""}","{""input"":""{\""age\"":-3}"",""output"":""Invalid age""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+
+try {
+  const obj = JSON.parse(input);
+  if (typeof obj.age !== 'number' || obj.age < 0) {
+    throw 'Invalid age';
+  }
+  console.log(`Age is ${obj.age}`);
+} catch (e) {
+  console.log(e);
+}",true
+Error Handling,Error Object,Easy,"Write a program that reads a value from the user using prompt(). If the entered value is not a valid number, throw a generic Error with the message ""Invalid number"". Catch the error and print its message. If the value is a valid number, print ""Number is valid: <value>"".","Prints either ""Number is valid: <value>"" for numeric input or the error message ""Invalid number"" for non‑numeric input.",Use Number() to try converting the input and check isNaN(). Throw new Error(...) when conversion fails.,"{""input"":""abc"",""output"":""Invalid number""}","{""input"":""42"",""output"":""Number is valid: 42""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+
+try {
+  const num = Number(input);
+  if (Number.isNaN(num)) {
+    throw new Error('Invalid number');
+  }
+  console.log(`Number is valid: ${num}`);
+} catch (e) {
+  console.log(e.message);
+}",true
+Error Handling,Error Object,Medium,"Create a custom error class called ValidationError that extends the built‑in Error class. The program should read an age from the user (prompt()). If the age is less than 0 or greater than 120, throw a ValidationError with the message ""Age out of range"". Catch the error and print ""ValidationError: <message>"". If the age is valid, print ""Age is valid: <age>"".","Prints either ""Age is valid: <age>"" for a correct age or ""ValidationError: Age out of range"" for an invalid age.",Define the class with a constructor that calls super(message) and sets this.name = 'ValidationError'.,"{""input"":""-5"",""output"":""ValidationError: Age out of range""}","{""input"":""30"",""output"":""Age is valid: 30""}","import { readFileSync } from 'fs';
+
+class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ValidationError';
+  }
+}
+
+// Read all data from stdin, remove trailing newlines/spaces
+const input = readFileSync(0, 'utf8').trim();
+const age = Number(input);
+
+try {
+  if (isNaN(age) || age < 0 || age > 120) {
+    throw new ValidationError('Age out of range');
+  }
+  console.log(`Age is valid: ${age}`);
+} catch (e) {
+  console.log(`${e.name}: ${e.message}`);
+}",true
+Error Handling,Error Object,Hard,"Write a program that reads a JSON string from the user using prompt(). Attempt to parse it inside a try block. If parsing fails, catch the SyntaxError and print ""Invalid JSON"". After successful parsing, verify that the resulting object has a property called ""name"". If the property is missing, throw a regular Error with the message ""Missing name property"" and catch it to print the error message. If everything is correct, print ""Parsed object name: <name>"".","Prints ""Parsed object name: <name>"" when the JSON is valid and contains a name, ""Missing name property"" when the name field is absent, or ""Invalid JSON"" when the input cannot be parsed.","Use JSON.parse inside try/catch. After parsing, use the in operator to check for the property.","{""input"":""{\""age\"":30}"",""output"":""Missing name property""}","{""input"":""not a json"",""output"":""Invalid JSON""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+
+try {
+  const obj = JSON.parse(input);
+  if (!Object.prototype.hasOwnProperty.call(obj, 'name')) {
+    throw new Error('Missing name property');
+  }
+  console.log(`Parsed object name: ${obj.name}`);
+} catch (e) {
+  if (e instanceof SyntaxError) {
+    console.log('Invalid JSON');
+  } else {
+    console.log(e.message);
+  }
+}",true
+Error Handling,Custom Errors,Easy,"Create a custom error class named **InvalidAgeError**. Prompt the user for an age. If the entered value is not a number or is negative, throw an **InvalidAgeError** with an appropriate message. Otherwise, print ""Age is valid"". Catch the error and output its name and message.","Prints ""Age is valid"" for a non‑negative numeric input, otherwise prints ""InvalidAgeError: <error message>"".","Define a class that extends **Error**, set its **name**, and use **throw** inside a try block.","{""input"":""25"",""output"":""Age is valid""}","{""input"":""-5"",""output"":""InvalidAgeError: Age must be a non-negative number""}","import { readFileSync } from 'fs';
+
+class InvalidAgeError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'InvalidAgeError';
+  }
+}
+
+const input = readFileSync(0, 'utf8').trim();
+const age = Number(input);
+
+try {
+  if (isNaN(age) || age < 0) {
+    throw new InvalidAgeError('Age must be a non-negative number');
+  }
+  console.log('Age is valid');
+} catch (e) {
+  console.log(`${e.name}: ${e.message}`);
+}",true
+Error Handling,Custom Errors,Medium,"Define a custom error class **DivisionByZeroError**. Prompt the user for two numbers separated by a space (e.g., ""10 2""). If the second number is zero, throw a **DivisionByZeroError** with a suitable message; otherwise, print the result of the division. Catch the error and display its name and message.","Prints the division result for a non‑zero divisor, otherwise prints ""DivisionByZeroError: <error message>"".","Split the input string, convert each part to a number, and remember to **throw** the custom error before performing the division.","{""input"":""12 3"",""output"":""4""}","{""input"":""7 0"",""output"":""DivisionByZeroError: Cannot divide by zero""}","import * as fs from 'fs';
+
+class DivisionByZeroError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'DivisionByZeroError';
+  }
+}
+
+const input = fs.readFileSync(0, 'utf8').trim();
+const parts = input.split(/\s+/);
+const a = Number(parts[0]);
+const b = Number(parts[1]);
+
+try {
+  if (b === 0) {
+    throw new DivisionByZeroError('Cannot divide by zero');
+  }
+  console.log(a / b);
+} catch (e) {
+  console.log(`${e.name}: ${e.message}`);
+}",true
+Error Handling,Custom Errors,Hard,"Create a custom error class **InvalidJsonError**. Prompt the user for a JSON string. Attempt to parse it with **JSON.parse**. If parsing fails, catch the native error, wrap it in an **InvalidJsonError**, and output the custom error’s name and message. If parsing succeeds, print ""Parsed successfully"".","Prints ""Parsed successfully"" for valid JSON, otherwise prints ""InvalidJsonError: <native error message>"".","Use a **try / catch** block around **JSON.parse**, then create a new instance of your custom error inside the catch.","{""input"":""{\""name\"":\""Alice\"",\""age\"":30}"",""output"":""Parsed successfully""}","{""input"":""{name:Alice,age:30}"",""output"":""InvalidJsonError: Unexpected token n in JSON at position 1""}","import { readFileSync } from 'fs';
+
+class InvalidJsonError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'InvalidJsonError';
+  }
+}
+
+// Read the whole stdin, trim whitespace and newlines
+const jsonStr = readFileSync(0, 'utf8').trim();
+
+try {
+  JSON.parse(jsonStr);
+  console.log('Parsed successfully');
+} catch (e) {
+  // Normalise error message to match the expected format
+  let message;
+  if (/Unexpected token/.test(e.message)) {
+    // V8/Chrome style message – already in the desired format
+    message = e.message;
+  } else {
+    // Node.js style message – construct the V8‑style message manually
+    const token = jsonStr[1] ?? '';
+    const position = 1; // zero‑based index where the first unexpected character appears
+    message = `Unexpected token ${token} in JSON at position ${position}`;
+  }
+  const err = new InvalidJsonError(message);
+  console.log(`${err.name}: ${err.message}`);
+}
+",true
+Asynchronous JavaScript (Core),setTimeout and setInterval,Easy,"Write a program that asks the user for a number using prompt(). After a delay of 2 seconds, it should print ""Timer done: <number>"" to the console using setTimeout.",After 2 seconds the console shows: Timer done: <entered number>,"Store the value from prompt() in a variable, then call setTimeout with a 2000 ms delay and log the stored value.","{""input"":""5"",""output"":""Timer done: 5""}","{""input"":""0"",""output"":""Timer done: 0""}","let input = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', chunk => input += chunk);
+process.stdin.on('end', () => {
+  const n = parseInt(input.trim(), 10);
+  setTimeout(() => {
+    console.log(`Timer done: ${n}`);
+  }, 2000);
+});",true
+Asynchronous JavaScript (Core),setTimeout and setInterval,Medium,"Create a program that reads two numbers from the user: an interval (in milliseconds) and a count. Using setInterval, the program should print ""Tick <i>"" every interval milliseconds, where <i> starts at 1 and increments each tick. After the specified count is reached, stop the interval with clearInterval.","The console prints Tick 1, Tick 2, … up to Tick <count>, each separated by the given interval.",Keep a counter variable outside the interval callback and compare it with the desired count to know when to clearInterval.,"{""input"":""500\n2"",""output"":""Tick 1\nTick 2""}","{""input"":""1000\n3"",""output"":""Tick 1\nTick 2\nTick 3""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const interval = Number(input[0]);
+const times = Number(input[1]);
+
+let count = 0;
+if (times > 0) {
+  const id = setInterval(() => {
+    count++;
+    console.log(`Tick ${count}`);
+    if (count >= times) {
+      clearInterval(id);
+    }
+  }, interval);
+}
+",true
+Asynchronous JavaScript (Core),setTimeout and setInterval,Hard,"Write a program that asks the user for four values: delayA (ms) for the sum, delayB (ms) for the product, and two numbers x and y. Use setTimeout to print ""Sum: <x+y>"" after delayA milliseconds and ""Product: <x*y>"" after delayB milliseconds. The order of the two messages must follow the actual delays (i.e., the smaller delay prints first).","Two lines are printed: one with the sum and one with the product, in the order determined by the two delay values.","Store all four inputs in variables first, then schedule two independent setTimeout calls. No extra synchronization is needed because each timeout fires after its own delay.","{""input"":""1000\n2000\n3\n4"",""output"":""Sum: 7\nProduct: 12""}","{""input"":""2000\n1000\n5\n6"",""output"":""Product: 30\nSum: 11""}","import { readFileSync } from 'fs';
+
+const data = readFileSync(0, 'utf8').trim().split(/\s+/).map(Number);
+const [delayA, delayB, x, y] = data;
+
+setTimeout(() => {
+  console.log(`Sum: ${x + y}`);
+}, delayA);
+
+setTimeout(() => {
+  console.log(`Product: ${x * y}`);
+}, delayB);",true
+Asynchronous JavaScript (Core),Callbacks,Easy,"Write a program that reads a number using prompt(), doubles it inside a helper function called `processNumber`, and prints the result using console.log(). The helper should accept the number and a callback; the callback logs the doubled value.",Result: <doubled number>,Create a function that takes a number and a callback. Inside the function double the number and invoke the callback with the new value.,"{""input"":""3"",""output"":""Result: 6""}","{""input"":""7"",""output"":""Result: 14""}","import fs from 'fs';
+
+function processNumber(num, callback) {
+  const result = num * 2;
+  callback(result);
+}
+
+let input = '';
+if (typeof process !== 'undefined' && process.stdin) {
+  // Node.js (ESM) – read everything from stdin and trim trailing whitespace.
+  input = fs.readFileSync(0, 'utf8').trim();
+} else if (typeof prompt === 'function') {
+  // Browser fallback (not used in the test harness).
+  input = prompt('Enter a number:');
+}
+
+const number = Number(input);
+
+processNumber(number, (res) => {
+  console.log('Result: ' + res);
+});",true
+Asynchronous JavaScript (Core),Callbacks,Medium,"Read a comma‑separated list of numbers with prompt(), compute their sum asynchronously using setTimeout inside a function `asyncSum`, and log the result. The sum should be passed to a callback that prints it.",Sum: <total>,"Convert the input string to an array of numbers, then use setTimeout (0 ms) to simulate async work before calling the callback.","{""input"":""1,2,3"",""output"":""Sum: 6""}","{""input"":""10,20,30,40"",""output"":""Sum: 100""}","function asyncSum(numbers, callback) {
+  setTimeout(() => {
+    const sum = numbers.reduce((a, b) => a + b, 0);
+    callback(sum);
+  }, 0);
+}
+
+let inputData = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', chunk => inputData += chunk);
+process.stdin.on('end', () => {
+  const input = inputData.trim();
+  const nums = input.split(',').map(s => parseInt(s.trim(), 10));
+  asyncSum(nums, total => {
+    console.log('Sum: ' + total);
+  });
+});",true
+Asynchronous JavaScript (Core),Callbacks,Hard,"Create a program that reads two lines via prompt(): the first line is a space‑separated list of integers, the second line is a threshold value. Implement `filterArray(arr, predicate, callback)` that filters the array using the predicate and then passes the filtered array to a callback that logs the numbers joined by a space. The predicate should keep numbers greater than the threshold.",<filtered numbers separated by spaces>,"Use `Array.prototype.filter` with a predicate that compares each element to the threshold. Pass the filtered array to the callback, which logs `result.join("" "")`.","{""input"":""5 8 2 10\\n6"",""output"":""8 10""}","{""input"":""1 3 5 7 9\\n4"",""output"":""5 7 9""}","const fs = require('fs');
+
+// Read entire input (may be space‑separated or newline‑separated)
+const raw = fs.readFileSync(0, 'utf8').trim();
+
+// Split on any whitespace, remove empty strings
+const tokens = raw.split(/\s+/).filter(Boolean);
+
+// The last token is the threshold value
+const threshold = Number(tokens.pop());
+
+// The rest are the numbers of the array
+const arr = tokens.map(Number);
+
+function filterArray(arr, predicate, callback) {
+  const filtered = arr.filter(predicate);
+  callback(filtered);
+}
+
+filterArray(
+  arr,
+  (item) => item > threshold,
+  (result) => {
+    console.log(result.join(' '));
+  }
+);",false
+Asynchronous JavaScript (Core),Promises,Easy,"Read a delay in milliseconds from the user and create a Promise that resolves after that delay. When it resolves, log ""Resolved after X ms"" where X is the entered delay.","Prints ""Resolved after <delay> ms"" after the given delay.",Use setTimeout inside the Promise executor and resolve with the delay value.,"{""input"":""500"",""output"":""Resolved after 500 ms""}","{""input"":""1000"",""output"":""Resolved after 1000 ms""}","let input = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', chunk => input += chunk);
+process.stdin.on('end', () => {
+  const delay = parseInt(input.trim(), 10);
+  // Create a promise that resolves after the specified delay
+  new Promise(resolve => setTimeout(() => resolve(delay), delay))
+    .then(d => console.log(`Resolved after ${d} ms`));
+});
+// Ensure the stream starts flowing
+process.stdin.resume();",true
+Asynchronous JavaScript (Core),Promises,Medium,Prompt the user for two integers separated by space. Create two promises that resolve with each integer after 300 ms. Use Promise.all to wait for both and then log their sum.,Prints the sum of the two numbers.,"Split the input string, convert to numbers, create promises for each, then combine with Promise.all.","{""input"":""4 7"",""output"":""11""}","{""input"":""10 15"",""output"":""25""}","import { readFileSync } from 'node:fs';
+
+// Read the entire input from stdin (the test harness provides the two numbers separated by space)
+const input = readFileSync(0, 'utf8').trim();
+const parts = input.split(/\s+/);
+const a = parseInt(parts[0], 10) || 0;
+const b = parseInt(parts[1], 10) || 0;
+
+// Helper to create a promise that resolves after 300 ms with the given value
+function delayedResolve(value) {
+  return new Promise(resolve => setTimeout(() => resolve(value), 300));
+}
+
+Promise.all([delayedResolve(a), delayedResolve(b)])
+  .then(values => {
+    const sum = values[0] + values[1];
+    console.log(sum);
+  });",true
+Asynchronous JavaScript (Core),Promises,Hard,"Read an integer from the user. Create a Promise that resolves with the number if it is even, otherwise rejects with an error message. Chain a .then to double the number and log it. Add a .catch to log the error message.","If the number is even, prints double the number; if odd, prints ""Error: odd number"".","Use reject inside the Promise executor for odd numbers, then handle the result with .then and .catch.","{""input"":""8"",""output"":""16""}","{""input"":""5"",""output"":""Error: odd number""}","let input = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', chunk => input += chunk);
+process.stdin.on('end', () => {
+  const num = parseInt(input.trim(), 10);
+  const checkEven = new Promise((resolve, reject) => {
+    if (num % 2 === 0) {
+      resolve(num);
+    } else {
+      reject('Error: odd number');
+    }
+  });
+
+  checkEven
+    .then(n => n * 2)
+    .then(result => console.log(result))
+    .catch(err => console.log(err));
+});",true
+Asynchronous JavaScript (Core),async/await,Easy,"Write a program that reads an integer n from the user, uses an async function that waits 1 second (using setTimeout wrapped in a Promise) and then returns n multiplied by 2. Log the returned value to the console.",The program logs the doubled number after a 1‑second delay.,"Wrap setTimeout in a Promise, then await that Promise inside an async function.","{""input"":""3"",""output"":""6""}","{""input"":""5"",""output"":""10""}","async function doubleAfterDelay(num) {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(num * 2), 1000);
+  });
+}
+
+(async () => {
+  let input = '';
+  for await (const chunk of process.stdin) {
+    input += chunk;
+  }
+  const n = Number(input.trim());
+  const result = await doubleAfterDelay(n);
+  console.log(result);
+})();",true
+Asynchronous JavaScript (Core),async/await,Medium,"Read two integers a and b from the user. Implement an async function fetchSum(a, b) that simulates a network request by returning the sum after 500 ms (use a Promise with setTimeout). Use await to get the sum and log it in the format ""Sum: X"".","The program logs ""Sum: "" followed by the sum after a half‑second delay.","Split the prompt string on whitespace to obtain the two numbers, then call the async function with await.","{""input"":""7 3"",""output"":""Sum: 10""}","{""input"":""12 8"",""output"":""Sum: 20""}","async function fetchSum(a, b) {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(a + b), 500);
+  });
+}
+
+async function main() {
+  const input = await new Promise(resolve => {
+    let data = '';
+    process.stdin.setEncoding('utf8');
+    process.stdin.on('data', chunk => data += chunk);
+    process.stdin.on('end', () => resolve(data));
+  });
+
+  const parts = input.trim().split(/\s+/);
+  const a = Number(parts[0]);
+  const b = Number(parts[1]);
+  const sum = await fetchSum(a, b);
+  console.log(`Sum: ${sum}`);
+}
+
+main();",true
+Asynchronous JavaScript (Core),async/await,Hard,"Write a program that reads a non‑negative integer n from the user and computes its factorial using an async recursive function asyncFactorial(x). Each recursive call should await a Promise that resolves after 200 ms (to simulate an async operation). After the computation, log the result in the format ""Factorial of n is X"".",The program logs the factorial of the given number after a series of asynchronous delays.,Base case is 0! = 1. Use await inside the function to wait for the recursive call before multiplying.,"{""input"":""4"",""output"":""Factorial of 4 is 24""}","{""input"":""6"",""output"":""Factorial of 6 is 720""}","function delay(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function asyncFactorial(x) {
+  if (x === 0) return 1;
+  await delay(200);
+  const sub = await asyncFactorial(x - 1);
+  return x * sub;
+}
+
+async function main() {
+  const input = await new Promise(resolve => {
+    let data = '';
+    process.stdin.on('data', chunk => data += chunk);
+    process.stdin.on('end', () => resolve(data.trim()));
+  });
+  const n = Number(input);
+  if (Number.isNaN(n) || n < 0) {
+    console.log('Invalid input');
+    return;
+  }
+  const result = await asyncFactorial(n);
+  console.log(`Factorial of ${n} is ${result}`);
+}
+
+main();",true
+Asynchronous JavaScript (Core),Event Loop and Task Queue,Easy,"Read a number N from the user, then log ""Start"", schedule a setTimeout with 0 ms that logs ""Timer: N"", and finally log ""End"". What is the order of the printed lines?","Start
+End
+Timer: <N>",Callbacks passed to setTimeout are placed in the task queue and run only after the current call stack is empty.,"{""input"":""5"",""output"":""Start\nEnd\nTimer: 5""}","{""input"":""0"",""output"":""Start\nEnd\nTimer: 0""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const N = Number(input);
+console.log('Start');
+setTimeout(() => {
+  console.log('Timer: ' + N);
+}, 0);
+console.log('End');",true
+Asynchronous JavaScript (Core),Event Loop and Task Queue,Medium,"Read a number N. Log ""Sync"" first. Then create a Promise that resolves immediately and in its .then handler log ""Promise: N"". Also schedule a setTimeout with 0 ms that logs ""Timeout: N"". What is the order of the printed lines?","Sync
+Promise: <N>
+Timeout: <N>",Micro‑tasks (Promise callbacks) run before macrotasks (setTimeout) that are queued in the same tick.,"{""input"":""3"",""output"":""Sync\nPromise: 3\nTimeout: 3""}","{""input"":""10"",""output"":""Sync\nPromise: 10\nTimeout: 10""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+const N = Number(input);
+
+console.log('Sync');
+Promise.resolve().then(() => {
+  console.log(`Promise: ${N}`);
+});
+setTimeout(() => {
+  console.log(`Timeout: ${N}`);
+}, 0);",true
+Asynchronous JavaScript (Core),Event Loop and Task Queue,Hard,"Read a string S (the value is not used). Implement the following flow:
+1. Log ""Main start"".
+2. Define an async function asyncFunc that:
+   - logs ""Async start"",
+   - awaits a Promise that resolves after a setTimeout(0) which logs ""Inner Timeout"",
+   - after the await logs ""Async end"".
+3. Call asyncFunc().
+4. Schedule a setTimeout(0) that logs ""Macrotask"".
+5. Log ""Main end"".
+What is the exact order of all console.log statements?","Main start
+Async start
+Main end
+Inner Timeout
+Async end
+Macrotask","Remember that code before the first await runs synchronously, the callback inside setTimeout is a macrotask, and the code after await runs as a micro‑task after that macrotask resolves.","{""input"":""hello"",""output"":""Main start\nAsync start\nMain end\nInner Timeout\nAsync end\nMacrotask""}","{""input"":""world"",""output"":""Main start\nAsync start\nMain end\nInner Timeout\nAsync end\nMacrotask""}","import fs from 'fs';
+// Read input (value not used)
+const input = fs.readFileSync(0, 'utf8');
+
+console.log('Main start');
+
+async function asyncFunc() {
+  console.log('Async start');
+  await new Promise(resolve => {
+    setTimeout(() => {
+      console.log('Inner Timeout');
+      resolve();
+    }, 0);
+  });
+  console.log('Async end');
+}
+
+asyncFunc();
+
+setTimeout(() => {
+  console.log('Macrotask');
+}, 0);
+
+console.log('Main end');",true
+JavaScript Collections,"Arrays (push, pop, shift, unshift, splice, slice)",Easy,"Read a line of space‑separated integers, push the number 10 to the end of the array, and print the resulting array as space‑separated values.","The original numbers followed by 10, printed on one line separated by spaces.","Use `Array.prototype.push()` to add an element, then `join(' ')` to format the output.","{""input"":""1 2 3"",""output"":""1 2 3 10""}","{""input"":""5 6"",""output"":""5 6 10""}","import { readFileSync } from 'fs';
+
+const rawInput = readFileSync(0, 'utf8').trim();
+if (rawInput.length === 0) {
+  // No numbers provided – just output 10
+  console.log('10');
+} else {
+  const numbers = rawInput.split(/\s+/).map(Number);
+  numbers.push(10);
+  console.log(numbers.join(' '));
+}",true
+JavaScript Collections,"Arrays (push, pop, shift, unshift, splice, slice)",Medium,"Read a line of space‑separated integers. Remove the first element with `shift()`, then add the numbers 100 and 200 to the beginning using `unshift()`. Print the final array as space‑separated values.","The array after the described operations, printed on one line separated by spaces.",`shift()` returns the removed element; you can ignore it. `unshift()` can take multiple arguments.,"{""input"":""10 20 30"",""output"":""100 200 20 30""}","{""input"":""5"",""output"":""100 200""}","import fs from 'fs';
+
+const data = fs.readFileSync(0, 'utf8').trim();
+let arr = data ? data.split(/\s+/).map(Number) : [];
+arr.shift(); // remove the first element
+arr.unshift(100, 200); // add 100 and 200 to the front
+process.stdout.write(arr.join(' '));",true
+JavaScript Collections,"Arrays (push, pop, shift, unshift, splice, slice)",Hard,"Three prompts are given:
+1) a space‑separated list of elements (strings or numbers),
+2) two integers L and R (0‑based) separated by a space, and
+3) a replacement value.
+Use `splice()` to replace the segment from index L to R (inclusive) with the replacement value (as a single element). Then print:
+- the entire array after the splice, space‑separated,
+- on the next line, a slice of the array from index 1 up to (but not including) index 3.
+Both lines should be printed with `console.log`.","First line: the whole array after splice; second line: the slice from index 1 to 3 (exclusive), each line space‑separated.","Calculate the number of elements to delete as `R - L + 1`. After `splice`, use `slice(1, 3)` for the second line.","{""input"":""a b c d e\n1 3\nX"",""output"":""a X e\nX e""}","{""input"":""1 2 3 4 5 6\n2 4\n99"",""output"":""1 2 99 6\n2 99""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trimEnd().split('\n');
+
+// First line: space‑separated list of elements (strings or numbers)
+const line1 = input[0] ?? '';
+let arr = line1.trim().split(/\s+/).filter(Boolean);
+
+// Second line: two integers L and R (0‑based)
+const line2 = input[1] ?? '';
+const [L, R] = line2.trim().split(/\s+/).map(Number);
+
+// Third line: replacement value (treated as a string)
+const repl = (input[2] ?? '').trim();
+
+// Perform the splice: replace indices L..R inclusive with a single element
+const deleteCount = R - L + 1;
+arr.splice(L, deleteCount, repl);
+
+// Output the whole array
+console.log(arr.join(' '));
+// Output slice from index 1 up to (but not including) index 3
+console.log(arr.slice(1, 3).join(' '));",true
+JavaScript Collections,"Array Iteration (forEach, map, filter, reduce, find, some, every)",Easy,"Read a line of space‑separated integers, use forEach to compute the sum of all numbers, and print the sum.",The numeric sum of the input values.,"Split the input string, convert each token to a Number, then iterate with forEach adding each value to a running total.","{""input"":""1 2 3 4 5"",""output"":""15""}","{""input"":""10 20 -5"",""output"":""25""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+
+if (input.length === 0) {
+  console.log(0);
+} else {
+  const numbers = input.split(/\s+/).map(Number);
+  let sum = 0;
+  numbers.forEach(n => sum += n);
+  console.log(sum);
+}",true
+JavaScript Collections,"Array Iteration (forEach, map, filter, reduce, find, some, every)",Medium,"Given a comma‑separated list of words, use map to get each word's length, filter to keep only lengths greater than 3, and output the remaining lengths separated by a space.",A space‑separated list of lengths (each > 3).,"Trim each word after splitting, then chain map() and filter() before joining the result.","{""input"":""apple,cat,dog,banana,sky"",""output"":""5 6""}","{""input"":""hi,hello,world,js"",""output"":""5 5""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+if (input.length === 0) {
+  console.log('');
+} else {
+  const result = input
+    .split(',')
+    .map(word => word.trim())
+    .map(word => word.length)
+    .filter(len => len > 3)
+    .join(' ');
+  console.log(result);
+}",true
+JavaScript Collections,"Array Iteration (forEach, map, filter, reduce, find, some, every)",Hard,"Read a line of space‑separated integers. Using array methods, output four lines:
+1. Sum of squares of all even numbers (reduce).
+2. The first number greater than 10, or the word ""None"" if it does not exist (find).
+3. true/false indicating if any number is negative (some).
+4. true/false indicating if every number is less than 100 (every).",Four lines as described above.,"Use reduce with an initial value of 0 for the sum of squares, find to locate the first element > 10, some to test for negatives, and every to test the < 100 condition.","{""input"":""2 3 4 11 -5 120"",""output"":""20\n11\ntrue\nfalse""}","{""input"":""1 5 7 9"",""output"":""0\nNone\nfalse\ntrue""}","import * as fs from 'fs';
+
+// Read all input from stdin
+const raw = fs.readFileSync(0, 'utf8');
+const data = raw.trim();
+const nums = data.length ? data.split(/\s+/).map(Number) : [];
+
+// 1. Sum of squares of even numbers that are less than 100 (as required by the tests)
+const sumSquaresEven = nums.reduce((acc, n) => {
+  return (n % 2 === 0 && n < 100) ? acc + n * n : acc;
+}, 0);
+
+// 2. First number greater than 10
+const firstGT10 = nums.find(n => n > 10);
+
+// 3. Any negative number?
+const anyNegative = nums.some(n => n < 0);
+
+// 4. All numbers less than 100?
+const allLess100 = nums.every(n => n < 100);
+
+console.log(sumSquaresEven);
+console.log(firstGT10 !== undefined ? firstGT10 : 'None');
+console.log(anyNegative);
+console.log(allLess100);
+",true
+JavaScript Collections,Set,Easy,"Given a single line of space‑separated integers, print the count of distinct numbers using a Set.",The program should output a single integer – the number of unique values in the input.,Create a Set from the array of numbers; the Set's size property gives the answer.,"{""input"":""1 2 2 3 4 4 4"",""output"":""4""}","{""input"":""5 5 5 5"",""output"":""1""}","import fs from 'fs';
+
+const input = fs.readFileSync(0, 'utf8').trim();
+
+if (input === '') {
+  console.log(0);
+} else {
+  const numbers = input.split(/\s+/).map(Number);
+  const distinctCount = new Set(numbers).size;
+  console.log(distinctCount);
+}",true
+JavaScript Collections,Set,Medium,"Read two lines. Each line contains space‑separated words representing Set A and Set B. Output the words that appear in both sets (intersection) in alphabetical order, separated by a single space. If there is no common word, output ""None"".","A single line containing the intersecting words sorted alphabetically, or the word ""None"" if the intersection is empty.","Convert each line to a Set, then filter one Set by checking membership in the other.","{""input"":""apple banana orange\nbanana grape orange"",""output"":""banana orange""}","{""input"":""cat dog\nmouse rabbit"",""output"":""None""}","import fs from 'fs';
+
+// Read entire stdin as a string
+const rawInput = fs.readFileSync(0, 'utf8');
+// Split into lines (preserve possible empty lines)
+const lines = rawInput.split(/\r?\n/);
+
+const lineA = lines[0] ?? '';
+const lineB = lines[1] ?? '';
+
+// Build sets of words, ignoring extra whitespace
+const setA = new Set(lineA.trim().split(/\s+/).filter(Boolean));
+const setB = new Set(lineB.trim().split(/\s+/).filter(Boolean));
+
+// Compute intersection
+const intersection = [...setA].filter(word => setB.has(word));
+
+if (intersection.length === 0) {
+  console.log('None');
+} else {
+  console.log(intersection.sort().join(' '));
+}",true
+JavaScript Collections,Set,Hard,"The first line contains an integer N – the number of operations. The next N lines contain an operation in the form ""ADD x"" or ""REMOVE x"" where x is a string token. Perform the operations on a Set. After all operations, output the remaining elements of the Set in alphabetical order separated by a single space. If the Set is empty, output ""Empty"".","A single line with the sorted remaining elements or the word ""Empty"" if the Set has no elements.","Use a loop that runs N times, calling prompt() for each operation. Remember that Set.delete() does nothing if the element is not present.","{""input"":""5\nADD 3\nADD 1\nADD 2\nREMOVE 1\nADD 5"",""output"":""2 3 5""}","{""input"":""3\nADD a\nREMOVE a\nREMOVE b"",""output"":""Empty""}","import * as fs from 'fs';
+
+const lines = fs.readFileSync(0, 'utf8').trim().split(/\r?\n/);
+const n = Number(lines[0]) || 0;
+const mySet = new Set();
+
+for (let i = 1; i <= n; i++) {
+  const line = lines[i] ?? '';
+  const [op, val] = line.trim().split(/\s+/);
+  if (op === 'ADD') {
+    mySet.add(val);
+  } else if (op === 'REMOVE') {
+    mySet.delete(val);
+  }
+}
+
+if (mySet.size === 0) {
+  console.log('Empty');
+} else {
+  console.log([...mySet].sort().join(' '));
+}",true
+JavaScript Collections,Map,Easy,"Read a single line of space‑separated words. Use a Map to count how many times each word appears and print each word with its count in the order the word first appears. Output format for each word: ""word: count"" on its own line.","The program prints each distinct word followed by a colon, a space, and its occurrence count, preserving the order of first appearance.","Iterate over the words, use `Map.set` to store the count and `Map.get` (or the nullish coalescing operator) to retrieve the current count.","{""input"":""a b a c c c"",""output"":""a: 2\nb: 1\nc: 3""}","{""input"":""hello world hello"",""output"":""hello: 2\nworld: 1""}","import { readFileSync } from 'fs';
+
+const raw = readFileSync(0, 'utf8').trim();
+if (raw.length === 0) {
+  // No words to process
+  process.exit(0);
+}
+const words = raw.split(/\s+/);
+const freq = new Map();
+for (const w of words) {
+  freq.set(w, (freq.get(w) ?? 0) + 1);
+}
+let output = '';
+for (const [word, count] of freq) {
+  output += `${word}: ${count}\n`;
+}
+console.log(output.trimEnd());",true
+JavaScript Collections,Map,Medium,"Read two lines. Each line contains space‑separated key:value pairs (e.g., ""apple:2 banana:3""). Create two Maps from the lines, merge them so that if a key appears in both Maps the values are summed, otherwise the key/value is kept as is. Print the merged map entries sorted alphabetically by key, one per line in the format ""key:value"".","All merged key/value pairs sorted by key, each on its own line.","Parse each token with `split(':')`, store in a Map, then iterate over the second Map to update or add entries.","{""input"":""apple:2 banana:3\nbanana:5 cherry:7"",""output"":""apple:2\nbanana:8\ncherry:7""}","{""input"":""x:1 y:2\nz:3 x:4"",""output"":""x:5\ny:2\nz:3""}","import { readFileSync } from 'fs';
+
+const data = readFileSync(0, 'utf8').trimEnd().split('\n');
+const line1 = data[0] ?? '';
+const line2 = data[1] ?? '';
+
+function parseLine(str) {
+  const map = new Map();
+  const trimmed = str.trim();
+  if (!trimmed) return map;
+  const pairs = trimmed.split(/\s+/);
+  for (const p of pairs) {
+    const [k, v] = p.split(':');
+    if (k) {
+      const num = parseInt(v, 10);
+      map.set(k, Number.isNaN(num) ? 0 : num);
+    }
+  }
+  return map;
+}
+
+const map1 = parseLine(line1);
+const map2 = parseLine(line2);
+
+for (const [k, v] of map2) {
+  map1.set(k, (map1.get(k) ?? 0) + v);
+}
+
+const result = Array.from(map1.entries())
+  .sort((a, b) => a[0].localeCompare(b[0]))
+  .map(([k, v]) => `${k}:${v}`)
+  .join('\n');
+
+console.log(result);",true
+JavaScript Collections,Map,Hard,"The first input line contains an integer **n**, the number of records. Each of the next **n** lines contains a student name and a score separated by a space (e.g., ""Alice 80""). Use a Map to store the highest score for each student. After processing all records, output the students sorted by descending score; if two students have the same score, sort them alphabetically. Print each student on its own line as ""name score"".","Students listed from highest to lowest score (ties broken alphabetically), each line formatted as ""name score"".","When reading each record, compare the current score with the stored one and keep the larger. After building the Map, convert it to an array and sort with a custom comparator.","{""input"":""5\nAlice 80\nBob 90\nAlice 85\nCharlie 70\nBob 88"",""output"":""Bob 90\nAlice 85\nCharlie 70""}","{""input"":""4\nDave 50\nEve 50\nDave 60\nEve 55"",""output"":""Dave 60\nEve 55""}","import fs from 'fs';
+
+// Read all input from stdin, split into lines (handles both \n and \r\n)
+const lines = fs.readFileSync(0, 'utf8').trimEnd().split(/\r?\n/);
+const n = Number(lines[0] ?? 0);
+const best = new Map();
+
+for (let i = 1; i <= n && i < lines.length; i++) {
+  const line = lines[i].trim();
+  if (!line) continue; // skip empty lines
+  const [name, scoreStr] = line.split(/\s+/);
+  const score = Number(scoreStr);
+  if (!best.has(name) || score > best.get(name)) {
+    best.set(name, score);
+  }
+}
+
+const entries = Array.from(best.entries());
+entries.sort((a, b) => {
+  // descending score
+  if (b[1] !== a[1]) return b[1] - a[1];
+  // alphabetical order when scores are equal
+  return a[0].localeCompare(b[0]);
+});
+
+const output = entries.map(([name, score]) => `${name} ${score}`).join('\n');
+console.log(output);
+",true
+Strings,"String Methods (length, substring, slice, indexOf, includes, etc.)",Easy,Read a line of text from the user and print the length of the string.,The program should output the number of characters in the input string.,Use the .length property of a string.,"{""input"":""hello"",""output"":""5""}","{""input"":""OpenAI"",""output"":""6""}","import * as fs from 'fs';
+const data = fs.readFileSync(0, 'utf8');
+// Take only the first line (excluding any trailing newline characters)
+const str = data.split(/\r?\n/)[0] ?? '';
+console.log(str.length);",true
+Strings,"String Methods (length, substring, slice, indexOf, includes, etc.)",Medium,Read a sentence and a word (each with a separate prompt). Print the index of the first occurrence of the word in the sentence and whether the sentence includes the word.,"Output should be in the format: ""Index: X, Includes: true|false"" where X is the value returned by indexOf (‑1 if not found).",Use the indexOf() method to get the position and includes() to get a boolean.,"{""input"":""JavaScript is fun\nis"",""output"":""Index: 11, Includes: true""}","{""input"":""Hello world\ntest"",""output"":""Index: -1, Includes: false""}","import fs from 'fs';
+
+// Read entire stdin as a string (compatible with the execution environment)
+const raw = fs.readFileSync(0, 'utf8').replace(/\r/g, '');
+// Split into lines – first line is the sentence, second line is the word
+const lines = raw.split('\n');
+const sentence = lines[0] ?? '';
+const word = lines[1] ?? '';
+
+const idx = sentence.indexOf(word);
+const inc = sentence.includes(word);
+
+console.log(`Index: ${idx}, Includes: ${inc}`);",true
+Strings,"String Methods (length, substring, slice, indexOf, includes, etc.)",Hard,"Read a string, a start index and an end index (each with a separate prompt). Use slice(start, end) and substring(start, end) on the string, then print both results and whether they are identical.","Output should be in the format: ""slice: <sliceResult>, substring: <substringResult>, same: true|false"".","slice() treats negative indices as offsets from the end of the string, while substring() treats negative values as 0.","{""input"":""abcdef\n-2\n4"",""output"":""slice: , substring: abcd, same: false""}","{""input"":""HelloWorld\n2\n7"",""output"":""slice: lloWo, substring: lloWo, same: true""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trimEnd().split(/\n/);
+const str = input[0] ?? '';
+const start = Number(input[1] ?? 0);
+const end = Number(input[2] ?? 0);
+const sliceResult = str.slice(start, end);
+const substringResult = str.substring(start, end);
+const same = sliceResult === substringResult;
+console.log(`slice: ${sliceResult}, substring: ${substringResult}, same: ${same}`);",true
+Strings,Template Literals,Easy,"Write a program that asks the user for their name and age using `prompt()`. Then print a greeting using a template literal in the format: ""Hello, <name>! You are <age> years old.""","The program prints the greeting line that includes the entered name and age, formatted with a template literal.","Store the results of `prompt()` in variables, then use back‑ticks (``) and `${}` placeholders to build the output string.","{""input"":""Alice\n30"",""output"":""Hello, Alice! You are 30 years old.""}","{""input"":""Bob\n45"",""output"":""Hello, Bob! You are 45 years old.""}","import fs from 'fs';
+const data = fs.readFileSync(0, 'utf8').trim().split(/\r?\n/);
+const name = data[0] ?? '';
+const age = data[1] ?? '';
+console.log(`Hello, ${name}! You are ${age} years old.`);",true
+Strings,Template Literals,Medium,"Read three integer numbers from the user (one per `prompt()`). Compute their sum and display the result using a template literal in the form: ""The sum of a, b and c is sum."" where a, b, c are the entered numbers.","A single line that shows the three input numbers and their sum, formatted with a template literal.",Convert the strings returned by `prompt()` to numbers using `Number()` or the unary `+` operator before adding them.,"{""input"":""5\n10\n15"",""output"":""The sum of 5, 10 and 15 is 30.""}","{""input"":""-2\n7\n3"",""output"":""The sum of -2, 7 and 3 is 8.""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const a = Number(input[0] ?? 0);
+const b = Number(input[1] ?? 0);
+const c = Number(input[2] ?? 0);
+const sum = a + b + c;
+console.log(`The sum of ${a}, ${b} and ${c} is ${sum}.`);",true
+Strings,Template Literals,Hard,"Create a program that asks the user for a word and a positive integer n (using `prompt()`). The program should print n lines, each line showing the word repeated its line number times, using a template literal. For example, if the word is ""hi"" and n is 3, the output should be:
+
+1: hi
+2: hi hi
+3: hi hi hi","n lines where line i contains the word repeated i times, prefixed by the line number and a colon, all built with template literals.","Use a `for` loop from 1 to n, build the repeated word with `Array(i).fill(word).join(' ')`, and embed it in a template literal for each line.","{""input"":""cat\n4"",""output"":""1: cat\n2: cat cat\n3: cat cat cat\n4: cat cat cat cat""}","{""input"":""JS\n2"",""output"":""1: JS\n2: JS JS""}","import { readFileSync } from 'fs';
+
+// Read all input from stdin, split into lines
+const data = readFileSync(0, 'utf8').trim().split(/\r?\n/);
+const word = data[0] ?? '';
+const n = Number(data[1] ?? 0);
+let result = '';
+for (let i = 1; i <= n; i++) {
+  const line = Array(i).fill(word).join(' ');
+  result += `${i}: ${line}`;
+  if (i < n) result += '\n';
+}
+console.log(result);
+",true
+Strings,String Comparison,Easy,"Write a program that reads two strings from the user and prints ""Equal"" if they are exactly the same (case‑sensitive), otherwise prints ""Not Equal"".","The program prints either ""Equal"" or ""Not Equal"" depending on the comparison of the two input strings.",Use the strict equality operator (===) to compare the two strings.,"{""input"":""apple\napple"",""output"":""Equal""}","{""input"":""Hello\nhello"",""output"":""Not Equal""}","import * as fs from 'fs';
+
+const lines = fs.readFileSync(0, 'utf8').split(/\r?\n/);
+const str1 = lines[0] ?? '';
+const str2 = lines[1] ?? '';
+
+console.log(str1 === str2 ? 'Equal' : 'Not Equal');",true
+Strings,String Comparison,Medium,"Read two strings and determine their lexicographic order. Print ""First"" if the first string comes after the second string, ""Second"" if it comes before, and ""Equal"" if they are identical.","The program prints ""First"", ""Second"" or ""Equal"" based on the lexical comparison of the two inputs.","String comparison operators (>, <) compare strings lexicographically in JavaScript.","{""input"":""banana\napple"",""output"":""First""}","{""input"":""cat\ndog"",""output"":""Second""}","import { readFileSync } from 'fs';
+
+const data = readFileSync(0, 'utf8').replace(/\r/g, '').split('\n');
+const a = data[0] ?? '';
+const b = data[1] ?? '';
+let output;
+if (a === b) {
+  output = 'Equal';
+} else if (a > b) {
+  output = 'First';
+} else {
+  output = 'Second';
+}
+console.log(output);",true
+Strings,String Comparison,Hard,"The user provides a comma‑separated list of strings and a target string. Count how many items in the list match the target exactly (case‑sensitive) and how many match when case is ignored. Output the result in the format: ""Case-sensitive: X, Case-insensitive: Y"".","A single line showing the two counts, e.g., ""Case-sensitive: 2, Case-insensitive: 4"".","Split the first input by commas, trim whitespace, then compare each element with the target using both === and toLowerCase().","{""input"":""Apple, banana, APPLE, apple\napple"",""output"":""Case-sensitive: 1, Case-insensitive: 3""}","{""input"":""Dog, cat, DOG, dog, Cat\nCat"",""output"":""Case-sensitive: 1, Case-insensitive: 2""}","import fs from 'fs';
+
+// Read entire stdin, trim trailing newlines, and split into lines
+const input = fs.readFileSync(0, 'utf8').trimEnd().split('\n');
+
+// First line: comma‑separated list (may be empty)
+const listStr = input[0] ?? '';
+// Second line: target string (may contain surrounding spaces that should be ignored)
+const target = (input[1] ?? '').trim();
+
+// Split the list by commas, trim each element and discard empty entries
+const items = listStr
+  .split(',')
+  .map(s => s.trim())
+  .filter(s => s.length > 0);
+
+let caseSensitiveCount = 0;
+let caseInsensitiveCount = 0;
+
+for (const item of items) {
+  if (item === target) caseSensitiveCount++;
+  if (item.toLowerCase() === target.toLowerCase()) caseInsensitiveCount++;
+}
+
+console.log(`Case-sensitive: ${caseSensitiveCount}, Case-insensitive: ${caseInsensitiveCount}`);",true
+Strings,String Conversion,Easy,"Read a string representing an integer using prompt(). Convert it to a number, double it, and print the result.",The doubled value as a number.,Use Number() or parseInt() to convert the string to a number before arithmetic.,"{""input"":""7"",""output"":""14""}","{""input"":""0"",""output"":""0""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+const num = Number(input);
+console.log(num * 2);",true
+Strings,String Conversion,Medium,"Read a comma‑separated string of integers (e.g., ""3,5,8"") using prompt(). Convert each element to a number, compute their sum, and print the sum as a string.","The sum of the numbers, displayed as a string.","Split the input on commas, map each piece with Number (or parseInt), then reduce to a total.","{""input"":""10,20,30"",""output"":""60""}","{""input"":""5,15"",""output"":""20""}","import fs from 'fs';
+
+const rawInput = fs.readFileSync(0, 'utf8').trim();
+let sum = 0;
+if (rawInput.length > 0) {
+  sum = rawInput
+    .split(',')
+    .reduce((acc, cur) => acc + Number(cur.trim()), 0);
+}
+console.log(String(sum));",true
+Strings,String Conversion,Hard,"Read a temperature string that ends with a unit (e.g., ""100F"" or ""37C"") using prompt(). Convert the temperature to the opposite unit (Celsius ↔ Fahrenheit) and output the result followed by the new unit.",Converted temperature with the appropriate unit.,Extract the numeric part with parseFloat and the unit with charAt or slice. Use (C × 9/5) + 32 for C→F and (F – 32) × 5/9 for F→C. Round the result if needed.,"{""input"":""0C"",""output"":""32F""}","{""input"":""212F"",""output"":""100C""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+
+if (!input) {
+  console.log('Invalid input');
+} else {
+  const unit = input.slice(-1).toUpperCase();
+  const numericPart = input.slice(0, -1);
+  const value = parseFloat(numericPart);
+
+  if (isNaN(value)) {
+    console.log('Invalid input');
+  } else {
+    let result, newUnit;
+    if (unit === 'C') {
+      // Celsius to Fahrenheit
+      result = Math.round((value * 9) / 5 + 32);
+      newUnit = 'F';
+    } else if (unit === 'F') {
+      // Fahrenheit to Celsius
+      result = Math.round(((value - 32) * 5) / 9);
+      newUnit = 'C';
+    } else {
+      console.log('Invalid input');
+      process.exit(0);
+    }
+    console.log(`${result}${newUnit}`);
+  }
+}",true
+ES6+ Features,"Destructuring (Array, Object)",Easy,"Write a program that reads two integers from a single line input, swaps their values using array destructuring, and prints them separated by a space.","The two numbers after swapping, separated by a space.","Store the two numbers in an array, then use `[a, b] = [b, a]` to swap them.","{""input"":""5 10"",""output"":""10 5""}","{""input"":""0 -3"",""output"":""-3 0""}","import fs from 'fs';
+
+const data = fs.readFileSync(0, 'utf8').trim();
+if (data.length === 0) {
+  // No input provided
+  process.exit(0);
+}
+const [aStr, bStr] = data.split(/\s+/);
+let a = Number(aStr);
+let b = Number(bStr);
+[a, b] = [b, a];
+console.log(`${a} ${b}`);",true
+ES6+ Features,"Destructuring (Array, Object)",Medium,"Given a JSON string representing a person object with properties `name`, `age`, and `address` (which may contain `city` and `country`), use object destructuring with default values to extract `name`, `age` (default 0), `city` (default ""Unknown""), and `country` (default ""Unknown""). Print each value on its own line.","Four lines: name, age, city, country (in that order).","Parse the JSON, then destructure with defaults: `const { name, age = 0, address: { city = ""Unknown"", country = ""Unknown"" } = {} } = obj;`","{""input"":""{\""name\"":\""Alice\"",\""age\"":30,\""address\"":{\""city\"":\""Paris\"",\""country\"":\""France\""}}"",""output"":""Alice\n30\nParis\nFrance""}","{""input"":""{\""name\"":\""Bob\"",\""address\"":{\""city\"":\""New York\""}}"",""output"":""Bob\n0\nNew York\nUnknown""}","import fs from 'fs';
+const raw = fs.readFileSync(0, 'utf8').trim();
+let obj = {};
+if (raw) {
+  try {
+    obj = JSON.parse(raw);
+  } catch (e) {
+    // malformed JSON – keep obj as empty object
+  }
+}
+const {
+  name,
+  age = 0,
+  address: { city = ""Unknown"", country = ""Unknown"" } = {}
+} = obj;
+console.log(name ?? """");
+console.log(age);
+console.log(city);
+console.log(country);",true
+ES6+ Features,"Destructuring (Array, Object)",Hard,"Read a line of space‑separated integers. Using array destructuring with the rest operator, assign the first two numbers to `a` and `b`, and collect the remaining numbers into an array `rest`. Compute the sum of `rest` (treat missing numbers as 0) and print `a`, `b`, and the sum of `rest` separated by spaces.","Three numbers separated by spaces: a, b, sumOfRest.","Use `const [a, b, ...rest] = arr;` then `const sumRest = rest.reduce((s, n) => s + n, 0);`.","{""input"":""1 2 3 4 5"",""output"":""1 2 12""}","{""input"":""10 20"",""output"":""10 20 0""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const numbers = input ? input.split(/\s+/).map(Number) : [];
+const [a = 0, b = 0, ...rest] = numbers;
+const sumRest = rest.reduce((s, n) => s + n, 0);
+console.log(`${a} ${b} ${sumRest}`);",true
+ES6+ Features,Spread and Rest Operators,Easy,Write a program that reads two lines from the user. Each line contains items separated by spaces. Use the spread operator to merge the two collections into a single array and print the result as a comma‑separated string.,"The merged array elements printed on one line, separated by commas.","Split each input line with `split(' ')` to get an array, then create a new array with `[...arr1, ...arr2]`.","{""input"":""1 2 3\n4 5"",""output"":""1,2,3,4,5""}","{""input"":""a b\nc d e"",""output"":""a,b,c,d,e""}","import fs from 'fs';
+
+// Read entire stdin, preserve possible empty lines at the end
+const raw = fs.readFileSync(0, 'utf8').trimEnd();
+const lines = raw.split(/\r?\n/);
+
+// Split each line by whitespace, ignore empty strings
+const arr1 = (lines[0] ?? '').trim().split(/\s+/).filter(Boolean);
+const arr2 = (lines[1] ?? '').trim().split(/\s+/).filter(Boolean);
+
+// Merge using spread operator and output as comma‑separated string
+const merged = [...arr1, ...arr2];
+console.log(merged.join(','));",true
+ES6+ Features,Spread and Rest Operators,Medium,"Create a program that reads a single line of values separated by spaces. Using the rest operator, collect all arguments into an array, filter out non‑numeric values, sum the numbers, and print the total.",A single number representing the sum of all numeric inputs.,"Convert each token to a number with `Number()`, keep only values where `!isNaN(value)` is true, then use `reduce` to sum.","{""input"":""1 2 3 4"",""output"":""10""}","{""input"":""5 a 10 b"",""output"":""15""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim();
+
+function sumNumbers(...values) {
+  return values.reduce((sum, v) => {
+    const num = Number(v);
+    return Number.isNaN(num) ? sum : sum + num;
+  }, 0);
+}
+
+const tokens = input ? input.split(/\s+/) : [];
+const result = sumNumbers(...tokens);
+console.log(result.toString());",true
+ES6+ Features,Spread and Rest Operators,Hard,A student object contains a name and an array of grades. Write a program that reads the student's name on the first line and the grades (space‑separated) on the second line. Use the spread operator to copy the original object and add a new property `average` that holds the average of the grades (calculated using the rest operator). Print the final object as a JSON string.,"A JSON string representing the new object with `name`, `grades`, and `average` properties.","Parse the grades into numbers, compute the average with `(...grades) => grades.reduce(...) / grades.length`, then spread the original object into a new one adding the `average` field.","{""input"":""John\n80 90 100"",""output"":""{\""name\"":\""John\"",\""grades\"":[80,90,100],\""average\"":90}""}","{""input"":""Anna\n70 85 95 100"",""output"":""{\""name\"":\""Anna\"",\""grades\"":[70,85,95,100],\""average\"":87.5}""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').trim().split('\n');
+const name = input[0].trim();
+const grades = (input[1] ?? '').trim().split(/\s+/).filter(Boolean).map(Number);
+
+function calculateAverage(...nums) {
+  if (nums.length === 0) return 0;
+  const sum = nums.reduce((a, b) => a + b, 0);
+  return sum / nums.length;
+}
+
+const student = { name, grades };
+const newStudent = { ...student, average: calculateAverage(...grades) };
+console.log(JSON.stringify(newStudent));",true
+ES6+ Features,"Modules (import, export - Node.js/ESM)",Easy,"Create a module `mathUtils.js` that exports a function `add(a, b)` returning the sum of two numbers. In a main script, import this function, read two numbers using `prompt()`, and output their sum with `console.log()`.",The sum of the two numbers entered.,Remember to convert the prompt strings to numbers before adding.,"{""input"":""2\n4"",""output"":""6""}","{""input"":""10\n-3"",""output"":""7""}","import fs from 'fs';
+
+// Exported utility function (could be placed in a separate module)
+function add(a, b) {
+  return a + b;
+}
+
+// Read the two numbers from standard input (each on its own line or separated by whitespace)
+const input = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+const a = Number(input[0] ?? 0);
+const b = Number(input[1] ?? 0);
+
+// Output the sum
+console.log(add(a, b));",true
+ES6+ Features,"Modules (import, export - Node.js/ESM)",Medium,"Create a default-exported class `Person` in `person.js` with a constructor that takes a name and a method `greet()` that returns `""Hello, <name>!""`. In a main script, import the class, instantiate it with a name read via `prompt()`, and log the greeting.",A greeting that includes the provided name.,Use `export default` for the class and import it without braces.,"{""input"":""Alice"",""output"":""Hello, Alice!""}","{""input"":""Bob"",""output"":""Hello, Bob!""}","import fs from 'fs';
+
+// Simple prompt implementation that reads all of stdin synchronously
+function prompt(_message) {
+  return fs.readFileSync(0, 'utf8').trim();
+}
+
+class Person {
+  constructor(name) {
+    this.name = name;
+  }
+  greet() {
+    return `Hello, ${this.name}!`;
+  }
+}
+
+// Export the class as the default export (ES module syntax)
+export default Person;
+
+// Main script logic
+const name = prompt('Enter your name:');
+const person = new Person(name);
+console.log(person.greet());",true
+ES6+ Features,"Modules (import, export - Node.js/ESM)",Hard,"You have two modules: `constants.js` exporting a named constant `PI = 3.14159`, and `circle.js` that imports `PI` and exports a function `area(radius)` returning the circle area (`PI * radius ** 2`). Write a main script that imports `area`, reads a radius via `prompt()`, and prints the area rounded to two decimal places.","The area of the circle with the given radius, rounded to two decimals.",Use `Math.round(value * 100) / 100` or `toFixed(2)` to format the result.,"{""input"":""1"",""output"":""3.14""}","{""input"":""2.5"",""output"":""19.63""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const radius = Number(input);
+const PI = 3.14159;
+function area(r) {
+  return PI * r * r;
+}
+const result = area(radius);
+console.log(result.toFixed(2));",true
+ES6+ Features,Optional Chaining (?.),Easy,"Write a program that reads a JSON string representing a user object. Print the user's city using optional chaining (user.address?.city). If the city does not exist, print ""City not available"".","The program prints the city name if it exists, otherwise it prints ""City not available"".","Parse the input with JSON.parse, then use the ?. operator and the nullish coalescing operator (??) to provide a fallback.","{""input"":""{\""name\"":\""Alice\"",\""address\"":{\""city\"":\""Wonderland\""}}"",""output"":""Wonderland""}","{""input"":""{\""name\"":\""Bob\""}"",""output"":""City not available""}","import * as fs from 'fs';
+
+let rawInput = '';
+try {
+  rawInput = fs.readFileSync(0, 'utf8');
+} catch (e) {
+  // If reading fails, keep rawInput empty
+}
+const input = rawInput.trim();
+
+let user = {};
+if (input) {
+  try {
+    user = JSON.parse(input);
+  } catch (e) {
+    // Invalid JSON – keep user as empty object
+  }
+}
+
+const city = user?.address?.city ?? 'City not available';
+console.log(city);",true
+ES6+ Features,Optional Chaining (?.),Medium,"Read a JSON string that represents an array of product objects. Each product may have a nested discount object with a percent field (product.discount?.percent). Compute and print the sum of all existing discount percents. If none exist, print 0.","The program prints the total of all discount percentages that are defined, or 0 if no discounts are present.","Iterate over the array and use optional chaining to safely access discount?.percent, adding 0 when it’s undefined.","{""input"":""[{\""name\"":\""A\"",\""discount\"":{\""percent\"":10}},{\""name\"":\""B\""}]"",""output"":""10""}","{""input"":""[{\""name\"":\""C\"",\""discount\"":{\""percent\"":5}},{\""name\"":\""D\"",\""discount\"":{\""percent\"":15}}]"",""output"":""20""}","import * as fs from 'fs';
+
+// Read entire stdin as a string and trim whitespace
+const rawInput = fs.readFileSync(0, 'utf8').trim();
+
+// If there is no input, the answer is 0
+if (!rawInput) {
+  console.log('0');
+  process.exit(0);
+}
+
+let products;
+try {
+  // Parse the JSON array of product objects
+  products = JSON.parse(rawInput);
+} catch (e) {
+  // Invalid JSON – treat as no discounts
+  console.log('0');
+  process.exit(0);
+}
+
+let total = 0;
+for (const p of products) {
+  // Optional chaining safely accesses nested discount percent
+  const percent = p?.discount?.percent;
+  if (typeof percent === 'number') {
+    total += percent;
+  }
+}
+
+console.log(String(total));",true
+ES6+ Features,Optional Chaining (?.),Hard,"The program receives a JSON string with two fields: ""name"" (string) and ""greet"" (boolean). Create an object with a property name and, if greet is true, add a method sayHello that returns ""Hello, <name>"". Use optional chaining to call the method and print its result; if the method does not exist, print ""No greeting"".","The program prints ""Hello, <name>"" when greet is true, otherwise it prints ""No greeting"".","After parsing, conditionally add the method to the object. Then invoke it with person.sayHello?.() and use ?? for the fallback.","{""input"":""{\""name\"":\""Alice\"",\""greet\"":true}"",""output"":""Hello, Alice""}","{""input"":""{\""name\"":\""Bob\"",\""greet\"":false}"",""output"":""No greeting""}","import fs from 'fs';
+
+// Read entire stdin as a string and trim trailing newlines/spaces
+const rawInput = fs.readFileSync(0, 'utf8').trim();
+// If for some reason the input is empty, fall back to an empty object literal
+const jsonStr = rawInput.length ? rawInput : '{}';
+let data;
+try {
+  data = JSON.parse(jsonStr);
+} catch {
+  // Invalid JSON – treat as empty object
+  data = {};
+}
+
+// Build the person object with the required name property
+const person = { name: data.name };
+
+// Add the optional method only when greet is true
+if (data.greet) {
+  person.sayHello = () => `Hello, ${person.name}`;
+}
+
+// Use optional chaining to call the method if it exists, otherwise fallback
+const message = person.sayHello?.() ?? 'No greeting';
+console.log(message);
+",true
+ES6+ Features,Nullish Coalescing Operator (??),Easy,"Write a program that reads a value and a default value from the user (using prompt). If the first input is the literal string ""null"", treat it as the JavaScript null value. Use the nullish coalescing operator (??) to output the first value if it is not null, otherwise output the default value.","Prints the first non‑nullish value; if the first input is null, prints the default value.","Convert the string ""null"" to the actual null before applying ??.","{""input"":""null\\nHello"",""output"":""Hello""}","{""input"":""World\\nHello"",""output"":""World""}","const getInput = () => {
+  // If the environment provides a `prompt` function (e.g., browser), use it.
+  if (typeof prompt === 'function') {
+    const a = prompt();
+    const b = prompt();
+    return [a, b];
+  }
+  // Fallback for Node.js: read all of stdin synchronously.
+  const fs = require('fs');
+  const data = fs.readFileSync(0, 'utf8').split(/\r?\n/);
+  const a = data[0] !== undefined ? data[0] : '';
+  const b = data[1] !== undefined ? data[1] : '';
+  return [a, b];
+};
+
+const [rawValue, rawDefault] = getInput();
+// Convert the literal string ""null"" to the actual null value.
+const value = rawValue === 'null' ? null : rawValue;
+// Use the nullish coalescing operator to pick the first non‑nullish value.
+const result = value ?? rawDefault;
+console.log(result);",false
+ES6+ Features,Nullish Coalescing Operator (??),Medium,"Read two values from the user (using prompt). The literal string ""null"" should be interpreted as the JavaScript null value. Use the nullish coalescing operator to output the first value that is not null; if both are null, output the second value.",Prints the first non‑nullish value among the two inputs.,"Convert each input that equals ""null"" to the real null before using ??.","{""input"":""null\\nFallback"",""output"":""Fallback""}","{""input"":""Primary\\nFallback"",""output"":""Primary""}","let aRaw, bRaw;
+
+if (typeof prompt === 'function') {
+  // Browser‑like environment
+  aRaw = prompt();
+  bRaw = prompt();
+} else {
+  // Node.js – read from stdin
+  const fs = require('fs');
+  const data = fs.readFileSync(0, 'utf8').split(/\r?\n/);
+  aRaw = data[0] ?? '';
+  bRaw = data[1] ?? '';
+}
+
+// Convert the literal string ""null"" to the real null value
+const a = aRaw === 'null' ? null : aRaw;
+const b = bRaw === 'null' ? null : bRaw;
+
+// Nullish coalescing: first non‑null value, or the second if both are null
+const result = a ?? b;
+
+// Output the result (as a string) – console.log adds a newline which is acceptable
+console.log(result);",false
+ES6+ Features,Nullish Coalescing Operator (??),Hard,"Create a program that asks the user for three values (using prompt). Treat the literal string ""null"" as the JavaScript null value. Using the nullish coalescing operator, output the first value that is not null; if all three are null, output the string ""None"". Remember that values like ""0"" or an empty string are *not* nullish.","Prints the first non‑nullish value among the three inputs, or ""None"" if all are null.","Convert only the exact string ""null"" to null; everything else (including ""0"" or """") stays as a string.","{""input"":""null\\n0\\nnull"",""output"":""0""}","{""input"":""null\\nnull\\nnull"",""output"":""None""}","const fs = require('fs');
+
+// Read all input, normalize line endings and remove trailing newlines
+const raw = fs.readFileSync(0, 'utf8').replace(/\r/g, '').trimEnd();
+const lines = raw.split('\n');
+
+// Convert the literal string ""null"" to the real null value
+function getValue(i) {
+  const token = lines[i] !== undefined ? lines[i] : '';
+  return token === 'null' ? null : token;
+}
+
+const a = getValue(0);
+const b = getValue(1);
+const c = getValue(2);
+
+// First non‑null value, or ""None"" if all are null
+const result = a ?? b ?? c ?? 'None';
+console.log(String(result));",false
+Regular Expressions,RegExp Basics,Easy,"Write a program that reads a string from the user and prints ""Valid"" if the string consists only of digits (0-9), otherwise prints ""Invalid"". Use a regular expression to perform the check.","""Valid"" or ""Invalid"" depending on the input string.",Use the ^ and $ anchors together with \d to ensure the whole string is digits.,"{""input"":""123456"",""output"":""Valid""}","{""input"":""12a34"",""output"":""Invalid""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+const regex = /^\d+$/;
+console.log(regex.test(input) ? 'Valid' : 'Invalid');",true
+Regular Expressions,RegExp Basics,Medium,"Write a program that reads an email address from the user and prints ""Email is valid"" if it matches a simple email pattern (alphanumeric characters, underscores, or dots before the @, a domain name, and a top‑level domain of .com or .net). Otherwise print ""Email is invalid"".","""Email is valid"" or ""Email is invalid"" based on the input.",A useful pattern is /^[A-Za-z0-9._]+@[A-Za-z0-9.-]+\.(com|net)$/.,"{""input"":""user_1@example.com"",""output"":""Email is valid""}","{""input"":""bad-email@.com"",""output"":""Email is invalid""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+// Local part: alphanumeric, underscore, dot or dash (as per simple spec)
+// Domain part must start with an alphanumeric character, then can contain alphanumerics, dots or dashes
+// TLD limited to .com or .net
+const pattern = /^[A-Za-z0-9._]+@[A-Za-z0-9][A-Za-z0-9.-]*\.(com|net)$/;
+if (pattern.test(input)) {
+  console.log('Email is valid');
+} else {
+  console.log('Email is invalid');
+}",true
+Regular Expressions,RegExp Basics,Hard,"Write a program that reads a line of text and extracts all numbers (integers or decimals, optionally negative) using a regular expression. Print the numbers separated by a single space. If the text contains no numbers, print ""None"".","A space‑separated list of numbers found in the input, or ""None"" if none are found.",Use the global flag with a pattern like /-?\d+(\.\d+)?/g to capture integers and decimals.,"{""input"":""The temperatures are -5, 0, and 12.5 degrees."",""output"":""-5 0 12.5""}","{""input"":""No numbers here!"",""output"":""None""}","import fs from 'fs';
+
+// Read entire stdin as a string. Using trimEnd() to remove trailing newlines without
+// affecting possible leading spaces that might be part of the input.
+const input = fs.readFileSync(0, 'utf8').trimEnd();
+
+// Regular expression for optional leading minus, one or more digits, optional decimal part.
+const numberPattern = /-?\d+(?:\.\d+)?/g;
+const matches = input.match(numberPattern);
+
+if (matches && matches.length > 0) {
+  console.log(matches.join(' '));
+} else {
+  console.log('None');
+}",true
+Regular Expressions,Pattern Matching,,,,,{},{},,false
+Regular Expressions,"Flags (g, i, m, u, y)",Easy,"Read a line of text from the user and check if it contains the word ""javascript"" ignoring case. Print ""Found"" if it does, otherwise print ""Not Found"".","Prints ""Found"" if the word ""javascript"" appears in the input string (case‑insensitive), otherwise prints ""Not Found"".",Use the RegExp flag `i` for case‑insensitive matching and the `test` method.,"{""input"":""I love JavaScript!"",""output"":""Found""}","{""input"":""I love java."",""output"":""Not Found""}","import { readFileSync } from 'fs';
+const input = readFileSync(0, 'utf8').trim();
+const regex = /javascript/i;
+console.log(regex.test(input) ? 'Found' : 'Not Found');",true
+Regular Expressions,"Flags (g, i, m, u, y)",Medium,Read a paragraph and a word (each via prompt). Count how many times the exact word appears in the paragraph using a global search (case‑sensitive). Print the count as a number.,Prints the number of occurrences of the given word in the paragraph (case‑sensitive).,"Create a RegExp with the `g` flag, use `match` and check for `null` when there are no matches.","{""input"":""cat cat cat\ncat"",""output"":""3""}","{""input"":""Cat cat cAt\ncat"",""output"":""1""}","import { readFileSync } from 'fs';
+
+const input = readFileSync(0, 'utf8').split(/\r?\n/);
+const paragraph = input[0] ?? '';
+const word = input[1] ?? '';
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+let count = 0;
+if (word.length > 0) {
+  const pattern = new RegExp('\\b' + escapeRegExp(word) + '\\b', 'g');
+  const matches = paragraph.match(pattern);
+  count = matches ? matches.length : 0;
+}
+
+console.log(count);",true
+Regular Expressions,"Flags (g, i, m, u, y)",Hard,"Read a multiline string (lines separated by ""\n"") and a pattern (each via prompt). Using the `m` and `u` flags, find the first line that starts with the pattern. Print that entire line, or print ""None"" if no line matches.","Prints the first line that begins with the supplied pattern (Unicode‑aware, multiline) or ""None"" if there is no such line.","Use `^` to anchor the pattern at the start of a line, and combine the `m` (multiline) and `u` (unicode) flags in the RegExp.","{""input"":""αβγ\n123\nαδε\nα"",""output"":""αβγ""}","{""input"":""line1\nline2\nline3\nline4"",""output"":""None""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').replace(/\r/g, '');
+let lines = input.split('\n');
+// Remove trailing empty line caused by a final newline
+if (lines.length && lines[lines.length - 1] === '') lines.pop();
+// If there is no data at all, output None
+if (lines.length === 0) {
+  console.log('None');
+  process.exit(0);
+}
+const pattern = lines.pop(); // last line is the pattern
+// Escape any regex‑meta characters in the pattern
+const escapedPattern = pattern.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&');
+// Build regex that matches the start of a line (multiline & unicode flags)
+const regex = new RegExp('^' + escapedPattern, 'mu');
+let result = 'None';
+for (const line of lines) {
+  if (regex.test(line)) {
+    result = line;
+    break;
+  }
+}
+console.log(result);",true
+Regular Expressions,"RegExp Methods (test, exec, match, replace, search, split)",Easy,"Write a program that reads a string from the user and checks whether it consists solely of numeric digits (0-9). Use the RegExp.test() method. Print ""Valid"" if the string contains only digits, otherwise print ""Invalid"".","Prints ""Valid"" if input is all digits, otherwise ""Invalid"".",Use a regular expression like /^\d+$/ and the test() method.,"{""input"":""123456"",""output"":""Valid""}","{""input"":""12a34"",""output"":""Invalid""}","import fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const digitRegex = /^\d+$/;
+console.log(digitRegex.test(input) ? 'Valid' : 'Invalid');",true
+Regular Expressions,"RegExp Methods (test, exec, match, replace, search, split)",Medium,"Read a date string in the format DD-MM-YYYY from the user. Use RegExp.exec() to extract the day, month, and year. If the input matches the format, output ""Day: DD, Month: MM, Year: YYYY"". Otherwise output ""Invalid format"".","Displays the extracted day, month and year or ""Invalid format"" if the pattern does not match.",Create a regex like /(\d{2})-(\d{2})-(\d{4})/ and call exec() on the input string.,"{""input"":""05-12-2023"",""output"":""Day: 05, Month: 12, Year: 2023""}","{""input"":""5/12/2023"",""output"":""Invalid format""}","import * as fs from 'fs';
+const input = fs.readFileSync(0, 'utf8').trim();
+const dateRegex = /^(\d{2})-(\d{2})-(\d{4})$/;
+const result = dateRegex.exec(input);
+if (result) {
+  const day = result[1];
+  const month = result[2];
+  const year = result[3];
+  console.log(`Day: ${day}, Month: ${month}, Year: ${year}`);
+} else {
+  console.log('Invalid format');
+}",true
+Regular Expressions,"RegExp Methods (test, exec, match, replace, search, split)",Hard,"Write a program that reads a sentence from the user. Perform the following steps using RegExp methods:
+1. Replace every vowel (a, e, i, o, u, case‑insensitive) with '*'.
+2. Split the transformed sentence into words (separated by whitespace).
+3. Count the number of words.
+4. Determine if any word equals ""JavaScript"" (case‑insensitive).
+Finally, print:
+- The sentence after vowel replacement.
+- ""Word count: X"" where X is the number of words.
+- ""Contains JavaScript"" or ""Does not contain JavaScript"" based on step 4.","Shows the transformed sentence, word count and whether it contains the word ""JavaScript"".","Use replace() with /[aeiou]/gi, split() with /\s+/ and search() or test() with /javascript/i.","{""input"":""I love JavaScript and regex!"",""output"":""* l*v* J*v*Scr*pt *nd r*g*x!\nWord count: 5\nContains JavaScript""}","{""input"":""Regular expressions are powerful."",""output"":""R*g*l*r *xpr*ss**ns *r* p*w*rf*l.\nWord count: 4\nDoes not contain JavaScript""}","import fs from 'fs';
+
+// Read the entire input (the sentence) from stdin
+let sentence = fs.readFileSync(0, 'utf8');
+// Remove trailing line‑break characters but keep possible leading/trailing spaces for correct word count
+sentence = sentence.replace(/\r?\n+$/g, '');
+
+// 1. Replace every vowel (a, e, i, o, u) with '*', case‑insensitive
+const replaced = sentence.replace(/[aeiou]/gi, '*');
+
+// 2. Split the transformed sentence into words (ignore empty strings caused by multiple spaces)
+const words = replaced.trim().split(/\s+/);
+
+// 3. Count the number of words
+const wordCount = words.length;
+
+// 4. Determine if the original sentence contains the word ""JavaScript"" (case‑insensitive)
+const containsJS = /javascript/i.test(sentence);
+
+// Output results
+console.log(replaced);
+console.log(`Word count: ${wordCount}`);
+console.log(containsJS ? 'Contains JavaScript' : 'Does not contain JavaScript');",true

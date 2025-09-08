@@ -1,0 +1,1263 @@
+topic,subtopic,description,example_question,expected_output,solution,test_cases,note,test_result
+C++ Basics,"Input and Output (cin, cout)",The C++ standard library provides std::cin for reading formatted input from the standard input stream and std::cout for writing formatted output to the standard output stream. They work together with the extraction (>> ) and insertion (<< ) operators to handle various data types easily.,Write a program that reads two integers from the input and prints their sum.,15,"#include <iostream>
+int main() {
+    int a, b;
+    std::cin >> a >> b;
+    std::cout << a + b;
+    return 0;
+}","[{""input"":""7 8"",""output"":""15"",""explanation"":""The program reads 7 and 8, adds them, and outputs 15.""},{""input"":""10 -3"",""output"":""7"",""explanation"":""The program reads 10 and -3, adds them, and outputs 7.""}]",Never print extra prompts when using cin/cout in competitive programming; only output the required result so the judge can match it exactly.,true
+C++ Basics,Comments,Comments are annotations in C++ code that are ignored by the compiler. They can be single-line using // or multi-line using /* */ and are useful for explaining logic or temporarily disabling code.,Write a program that reads two integers and prints their sum. Include both single-line and multi-line comments in your source code.,"The program should output the sum of the two input integers, without any additional text.","#include <iostream>
+
+int main() {
+    // Read the first integer
+    int a, b; /* variables to store the two numbers */
+    std::cin >> a >> b; // read both numbers from standard input
+    int sum = a + b; // calculate the sum
+    std::cout << sum; // output the result
+    return 0;
+}","[{""input"":""3 5"",""output"":""8"",""explanation"":""3 + 5 equals 8, which the program prints.""},{""input"":""10 -4"",""output"":""6"",""explanation"":""10 + (-4) equals 6, which the program prints.""}]",Comments do not affect program execution but improve readability and maintainability. Remember that multi-line comments cannot be nested.,true
+C++ Basics,"Keywords, Identifiers, Constants","Keywords are reserved words that have special meaning in C++. Identifiers are names created by the programmer for variables, functions, etc. Constants are fixed values defined using the const keyword or literals that cannot be changed during program execution.","Define a constant integer LIMIT = 10, read an integer x from standard input, and print ""Within limit"" if x is less than LIMIT, otherwise print ""Out of limit"".",Within limit,"#include <iostream>
+
+int main() {
+    const int LIMIT = 10; // constant keyword
+    int x;                // identifier
+    std::cin >> x;
+    if (x < LIMIT) {
+        std::cout << ""Within limit"";
+    } else {
+        std::cout << ""Out of limit"";
+    }
+    return 0;
+}","[{""input"":""5"",""output"":""Within limit"",""explanation"":""5 is less than the constant LIMIT (10), so the program prints \""Within limit\"".""},{""input"":""12"",""output"":""Out of limit"",""explanation"":""12 is not less than LIMIT, therefore the program prints \""Out of limit\"".""}]",Keywords cannot be used as identifiers. Identifiers must start with a letter or underscore and are case‑sensitive. Use the const keyword to create immutable constants.,true
+C++ Basics,Variables and Scope,"Variables in C++ have a defined lifetime and visibility determined by their scope. A block (enclosed by { }) creates a new scope, limiting the accessibility of variables declared inside it to that block only.","Read three integers a, b, and c. Inside a nested block, compute and print the sum of a and b. After the block, compute and print the sum of a, b, and c.","5
+10","#include <iostream>
+
+int main() {
+    int a, b, c;
+    std::cin >> a >> b >> c;
+    {
+        int sum = a + b; // sum is scoped to this block
+        std::cout << sum << '\n';
+    }
+    int total = a + b + c; // total is visible in the outer scope
+    std::cout << total;
+    return 0;
+}
+","[{""input"":""2 3 5"",""output"":""5\n10"",""explanation"":""First block computes 2+3=5, outer scope computes 2+3+5=10.""},{""input"":""10 20 30"",""output"":""30\n60"",""explanation"":""First block computes 10+20=30, outer scope computes 10+20+30=60.""}]","Variables declared inside a block disappear once the block ends, preventing accidental misuse outside their intended region.",false
+C++ Basics,"Data Types (int, float, char, double, bool)","Data types define the kind of data a variable can hold, such as whole numbers (int), decimal numbers (float, double), single characters (char), and logical values (bool). Understanding each type's size and behavior is essential for correct memory usage and program logic.","Write a program that reads an integer, a float, a character, a double, and a boolean (enter 0 for false, 1 for true) from standard input, then prints each value on a separate line. The boolean should be displayed as true or false.","The program should echo the five values in the order they were entered, each on its own line, with the boolean shown as true/false.","#include <iostream>
+
+int main() {
+    int i;
+    float f;
+    char c;
+    double d;
+    bool b;
+    if (!(std::cin >> i >> f >> c >> d >> b)) return 0;
+    std::cout << i << std::endl;
+    std::cout << f << std::endl;
+    std::cout << c << std::endl;
+    std::cout << d << std::endl;
+    std::cout << std::boolalpha << b;
+    return 0;
+}","[{""input"":""10 2.5 x 3.14159 0"",""output"":""10\n2.5\nx\n3.14159\nfalse"",""explanation"":""The integer 10, float 2.5, character x, double 3.14159, and boolean 0 (false) are printed in the same order.""},{""input"":""-7 -0.75 Z -1.23 1"",""output"":""-7\n-0.75\nZ\n-1.23\ntrue"",""explanation"":""The values -7, -0.75, Z, -1.23, and boolean 1 (true) are echoed exactly as read.""}]","Use std::boolalpha to output bool as true/false. Float and double differ in precision: float ~7 decimal digits, double ~15.",true
+Operators,Arithmetic Operators,"Arithmetic operators perform basic mathematical calculations on numeric operands. C++ provides +, -, *, /, and % for addition, subtraction, multiplication, division, and modulus respectively.","Read two integers a and b from standard input and print their sum, difference (a-b), product, integer quotient (a/b), and remainder (a%b) separated by spaces.","For the given input, the program should output five numbers: sum, difference, product, quotient, and remainder, each separated by a single space.","#include <iostream>
+
+int main() {
+    long long a, b;
+    if (!(std::cin >> a >> b)) return 0;
+    std::cout << a + b << ' '
+              << a - b << ' '
+              << a * b << ' '
+              << a / b << ' '
+              << a % b;
+    return 0;
+}
+","[{""input"":""15 4"",""output"":""19 11 60 3 3"",""explanation"":""Sum=15+4=19, Difference=15-4=11, Product=15*4=60, Quotient=15/4=3, Remainder=15%4=3.""},{""input"":""7 -2"",""output"":""5 9 -14 -3 1"",""explanation"":""Sum=7+(-2)=5, Difference=7-(-2)=9, Product=7*(-2)=-14, Quotient=7/(-2)=-3 (integer division truncates toward zero), Remainder=7%(-2)=1.""}]","The division (/) and modulus (%) operators work with integers; division truncates toward zero, and the remainder has the same sign as the dividend.",true
+Operators,Logical Operators,"Logical operators (&&, ||, !) combine or invert boolean expressions. They are essential for making decisions based on multiple conditions in C++ programs.","Write a program that reads two integers and prints ""Yes"" if the first integer is greater than the second **and** the first integer is even; otherwise print ""No"".","The program prints either ""Yes"" or ""No"" depending on the evaluated logical condition.","#include <iostream>
+
+int main() {
+    int a, b;
+    if(!(std::cin >> a >> b)) return 0;
+    bool result = (a > b) && (a % 2 == 0);
+    std::cout << (result ? ""Yes"" : ""No"");
+    return 0;
+}
+","[{""input"":""8 5"",""output"":""Yes"",""explanation"":""8 is greater than 5 and 8 is even, so the combined condition is true.""},{""input"":""7 10"",""output"":""No"",""explanation"":""7 is not greater than 10, so the logical AND evaluates to false.""}]","Remember that && has higher precedence than ||, and you can use parentheses to control evaluation order.",true
+Operators,Assignment Operators,"Assignment operators assign values to variables. Compound assignment operators (+=, -=, *=, /=, %=) combine an arithmetic operation with assignment, updating the left-hand variable in a single step.",Read an integer x. Apply the following compound assignment operators sequentially: x += 5; x -= 2; x *= 3; x /= 4; x %= 3; Output the final value of x.,The program prints the final integer value of x after all compound assignments have been performed.,"#include <iostream>
+
+int main() {
+    int x;
+    if (!(std::cin >> x)) return 0;
+    x += 5;
+    x -= 2;
+    x *= 3;
+    x /= 4;
+    x %= 3;
+    std::cout << x;
+    return 0;
+}
+","[{""input"":""7"",""output"":""1"",""explanation"":""Starting with 7: 7+5=12, 12-2=10, 10*3=30, 30/4=7 (integer division), 7%3=1.""},{""input"":""0"",""output"":""2"",""explanation"":""Starting with 0: 0+5=5, 5-2=3, 3*3=9, 9/4=2, 2%3=2.""}]","Compound assignment operators modify the variable in place, reducing code verbosity and often improving readability.",true
+Operators,Increment and Decrement,"The increment (++) and decrement (--) operators change a variable's value by one. They can be used in prefix form, which updates the variable before the expression is evaluated, or postfix form, which updates it after the expression is evaluated.","Read an integer n and output the results of applying prefix increment, postfix increment, prefix decrement, and postfix decrement on n, in that order, separated by spaces.",For input 5 the program should output: 6 6 6 6,"#include <iostream>
+using namespace std;
+int main() {
+    int n;
+    if (!(cin >> n)) return 0;
+    int a = n;
+    cout << ++a << ' ' << a++ << ' ' << --a << ' ' << a-- << endl;
+    return 0;
+}","[{""input"":""5"",""output"":""6 6 6 6"",""explanation"":""Prefix ++ makes a = 6 and prints 6. Postfix a++ prints 6 then a becomes 7. Prefix -- brings a back to 6 and prints 6. Postfix a-- prints 6 then a returns to 5.""},{""input"":""0"",""output"":""1 1 1 1"",""explanation"":""Starting from 0, ++a makes it 1 (printed). a++ prints 1 then becomes 2. --a brings it back to 1 (printed). a-- prints 1 then returns to 0.""}]","Prefix form returns the value after the change, while postfix returns the original value before the change.",true
+Operators,Bitwise Operators,"Bitwise operators perform operations directly on the binary bits of integer values. They are useful for low‑level manipulation, masks, and performance‑critical code.","Read two integers a and b and output the results of a & b, a | b, and a ^ b separated by spaces.",1 7 6,"#include <iostream>
+
+int main() {
+    long long a, b;
+    if(!(std::cin >> a >> b)) return 0;
+    std::cout << (a & b) << ' ' << (a | b) << ' ' << (a ^ b);
+    return 0;
+}","[{""input"":""5 3"",""output"":""1 7 6"",""explanation"":""5 (101) & 3 (011) = 1; 5 | 3 = 7; 5 ^ 3 = 6.""},{""input"":""12 10"",""output"":""8 14 6"",""explanation"":""12 (1100) & 10 (1010) = 8; 12 | 10 = 14; 12 ^ 10 = 6.""}]",Bitwise operators work on the binary representation of integers and are typically faster than their arithmetic counterparts.,true
+Operators,Conditional (Ternary) Operator,"The conditional (ternary) operator ?: provides a compact way to select one of two expressions based on a boolean condition. It is useful for simple decisions and can be nested for multiple branches, reducing the need for explicit if‑else statements.","Read an integer from input and print ""Positive"" if it is greater than zero, ""Zero"" if it is exactly zero, or ""Negative"" otherwise, using the conditional (ternary) operator.","For input 7 the program prints: Positive
+For input 0 the program prints: Zero
+For input -4 the program prints: Negative","#include <iostream>
+
+int main() {
+    long long n;
+    if (!(std::cin >> n)) return 0;
+    std::cout << (n > 0 ? ""Positive"" : (n == 0 ? ""Zero"" : ""Negative""));
+    return 0;
+}
+","[{""input"":""7"",""output"":""Positive"",""explanation"":""The number 7 is greater than zero, so the ternary expression selects \""Positive\"".""},{""input"":""0"",""output"":""Zero"",""explanation"":""The number equals zero, causing the middle branch of the nested ternary to be chosen.""},{""input"":""-4"",""output"":""Negative"",""explanation"":""The number is less than zero, so the final branch of the ternary operator is selected.""}]","The ternary operator returns a value, so it can be used directly inside std::cout or to initialize variables. Be cautious with readability when nesting multiple ternaries.",true
+Operators,sizeof Operator,The sizeof operator returns the size in bytes of a type or an expression. It is evaluated at compile time and yields a value of type std::size_t.,Read an integer from input and output the size (in bytes) of its type using the sizeof operator.,4,"#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n; // read an integer (value is not used)
+    std::cout << sizeof(n);
+    return 0;
+}
+","[{""input"":""10"",""output"":""4"",""explanation"":""The program reads an int (value 10) and prints sizeof(int), which is 4 bytes on typical platforms.""},{""input"":""0"",""output"":""4"",""explanation"":""Even with a different integer value, the size of the int type remains 4 bytes.""}]","sizeof can be applied to both types (e.g., sizeof(int)) and expressions (e.g., sizeof(variable)). The result is a compile‑time constant of type std::size_t.",true
+Control Flow,"if, else if, else","The if, else if, and else statements allow a program to choose different execution paths based on conditions. They evaluate boolean expressions sequentially and execute the first block whose condition is true, otherwise the else block runs.","Write a program that reads an integer and prints ""Positive"" if it is greater than zero, ""Negative"" if it is less than zero, and ""Zero"" if it equals zero.","Prints Positive, Negative, or Zero according to the input value.","#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+    if (n > 0) {
+        std::cout << ""Positive"";
+    } else if (n < 0) {
+        std::cout << ""Negative"";
+    } else {
+        std::cout << ""Zero"";
+    }
+    return 0;
+}","[{""input"":""7"",""output"":""Positive"",""explanation"":""The input number is greater than zero, so the first if branch is taken.""},{""input"":""-3"",""output"":""Negative"",""explanation"":""The input number is less than zero, so the else‑if branch is taken.""}]",Use else if for mutually exclusive conditions; the final else provides a default case when none of the previous conditions are true.,true
+Control Flow,Nested if,"Nested if statements let you place an if inside another if, allowing decisions that depend on previous conditions. This structure is handy when a secondary check should be performed only after the first condition is satisfied.","Write a program that reads an integer and classifies it as ""Positive Even"", ""Positive Odd"", ""Negative Even"", ""Negative Odd"", or ""Zero"" using nested if statements.","For input 5 the program prints ""Positive Odd"". For input -8 it prints ""Negative Even"". For input 0 it prints ""Zero"".","#include <iostream>
+
+int main() {
+    int n;
+    if(!(std::cin >> n)) return 0;
+    if (n > 0) {
+        if (n % 2 == 0)
+            std::cout << ""Positive Even"";
+        else
+            std::cout << ""Positive Odd"";
+    } else if (n < 0) {
+        if (n % 2 == 0)
+            std::cout << ""Negative Even"";
+        else
+            std::cout << ""Negative Odd"";
+    } else {
+        std::cout << ""Zero"";
+    }
+    return 0;
+}","[{""input"":""5"",""output"":""Positive Odd"",""explanation"":""5 is greater than 0 and not divisible by 2, so it is classified as Positive Odd.""},{""input"":""-8"",""output"":""Negative Even"",""explanation"":""-8 is less than 0 and divisible by 2, so it is classified as Negative Even.""},{""input"":""0"",""output"":""Zero"",""explanation"":""The number is exactly zero, triggering the final else branch.""}]","Each inner if is evaluated only when its outer condition holds true, so the order of the checks determines the program's logic.",true
+Control Flow,switch Case,The switch statement allows branching based on the value of an integral or enumeration expression. It provides a cleaner alternative to multiple if‑else statements when handling discrete cases. Each case label represents a possible value and execution jumps to the matching block.,"Read an integer (1‑7) representing a day of the week and print the corresponding name (1 = Monday, …, 7 = Sunday). If the number is outside this range, print ""Invalid"".",Wednesday,"#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    switch (n) {\n        case 1: std::cout << \""Monday\""; break;\n        case 2: std::cout << \""Tuesday\""; break;\n        case 3: std::cout << \""Wednesday\""; break;\n        case 4: std::cout << \""Thursday\""; break;\n        case 5: std::cout << \""Friday\""; break;\n        case 6: std::cout << \""Saturday\""; break;\n        case 7: std::cout << \""Sunday\""; break;\n        default: std::cout << \""Invalid\""; break;\n    }\n    return 0;\n}\n","[{""input"":""3"",""output"":""Wednesday"",""explanation"":""3 corresponds to Wednesday.""},{""input"":""9"",""output"":""Invalid"",""explanation"":""9 is outside 1‑7, so the default case is executed.""}]","Each case should end with a break (or another control statement) to prevent unintended fall‑through, unless you deliberately want that behavior.",false
+Control Flow,"Loop Control (break, continue, goto)","Loop control statements allow you to modify the execution of loops. `break` terminates the loop immediately, `continue` skips to the next iteration, and `goto` jumps to a labeled statement (its use is generally discouraged).","Write a program that reads integers until a negative number is entered. Add each positive integer to a sum, skip zeros, and stop the loop early with `break` when a negative number is read. If the sum ever exceeds 100, exit the loop using `goto`. Finally, print the sum.",The program prints the final sum of the processed numbers.,"#include <iostream>
+
+int main() {
+    int x;
+    int sum = 0;
+    while (true) {
+        std::cin >> x;
+        if (x < 0) {
+            break; // stop reading when a negative number is encountered
+        }
+        if (x == 0) {
+            continue; // ignore zeros
+        }
+        sum += x;
+        if (sum > 100) {
+            goto END; // exit loop when sum exceeds 100
+        }
+    }
+END:
+    std::cout << sum;
+    return 0;
+}
+","[{""input"":""10 20 0 30 -1"",""output"":""60"",""explanation"":""10 + 20 + 30 = 60; the zero is skipped; the loop ends when -1 is read.""},{""input"":""50 60 0 -1"",""output"":""110"",""explanation"":""50 + 60 = 110 exceeds 100, so `goto` jumps to the end before reading -1; the sum printed is 110.""}]","Use `break` to exit loops early, `continue` to skip the rest of the current iteration, and avoid `goto` unless absolutely necessary, as it can make code harder to understand.",true
+Functions,Defining and Calling Functions,"Functions allow you to encapsulate reusable logic. Defining a function specifies its return type, name, and parameters, while calling a function executes its code with given arguments.",Write a program that reads a non‑negative integer n and prints its factorial using a separate function.,Prints the factorial of the given non‑negative integer.,"#include <iostream>
+
+long long factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::cout << factorial(n);
+    return 0;
+}","[{""input"":""5"",""output"":""120"",""explanation"":""5! = 5 × 4 × 3 × 2 × 1 = 120""},{""input"":""0"",""output"":""1"",""explanation"":""By definition, 0! = 1""}]","Place the function prototype before main or define the function above main. Ensure the return type matches the value you return, and pass arguments in the same order as the parameters.",true
+Functions,Default Arguments,"Default arguments allow a function to have predefined values for parameters when the caller omits them. They are specified in the function declaration and are used at compile time, simplifying function calls and reducing overloads.","Write a program that reads an integer n and optionally a second integer factor. Use a function multiply(int a, int factor = 2) that returns a * factor. Print the result of multiply using the default factor when the second number is not provided.","For input ""5"" the program should output ""10"".","#include <iostream>
+
+int multiply(int a, int factor = 2) {
+    return a * factor;
+}
+
+int main() {
+    int n;
+    if (!(std::cin >> n)) return 0;
+    int f;
+    if (std::cin >> f) {
+        std::cout << multiply(n, f);
+    } else {
+        std::cout << multiply(n);
+    }
+    return 0;
+}","[{""input"":""5"",""output"":""10"",""explanation"":""Only one number is provided, so the function uses the default factor 2, yielding 5 * 2 = 10.""},{""input"":""5 3"",""output"":""15"",""explanation"":""Both numbers are provided; the function uses the supplied factor 3, yielding 5 * 3 = 15.""}]","Default arguments are evaluated at the call site, so they must be known at compile time and cannot depend on runtime values.",true
+Functions,Inline Functions,"Inline functions suggest to the compiler to replace a function call with the function code, reducing call overhead. They are defined with the keyword 'inline' and are typically used for small, frequently called functions. The compiler may ignore the hint, but it often results in faster code for simple operations.",Write a program that reads two integers and prints their sum using an inline function.,8,"#include <iostream>
+
+inline int add(int x, int y) {
+    return x + y;
+}
+
+int main() {
+    int a, b;
+    if (!(std::cin >> a >> b)) return 0;
+    std::cout << add(a, b);
+    return 0;
+}","[{""input"":""3 5"",""output"":""8"",""explanation"":""The sum of 3 and 5 is 8, which the inline function returns.""},{""input"":""-2 10"",""output"":""8"",""explanation"":""The sum of -2 and 10 is 8, demonstrating that the inline function works with negative numbers.""}]","Inline functions are best for short, performance‑critical code; they avoid the overhead of a regular function call.",true
+Object-Oriented Programming (OOP),Classes and Objects,"Classes encapsulate data and functions, serving as blueprints for objects. Objects are instances of classes that hold their own state and can invoke the class's member functions.","Define a class `Rectangle` with private members for length and width. Read two integers from input, create a `Rectangle` object, and output its area.",15,"#include <iostream>
+
+class Rectangle {
+private:
+    int length;
+    int width;
+public:
+    Rectangle(int l, int w) : length(l), width(w) {}
+    int area() const { return length * width; }
+};
+
+int main() {
+    int l, w;
+    std::cin >> l >> w;
+    Rectangle rect(l, w);
+    std::cout << rect.area();
+    return 0;
+}
+","[{""input"":""5 3"",""output"":""15"",""explanation"":""The rectangle has length 5 and width 3, so area = 5 * 3 = 15.""},{""input"":""7 4"",""output"":""28"",""explanation"":""The rectangle has length 7 and width 4, so area = 7 * 4 = 28.""}]","Keep data members private and provide public member functions (e.g., a constructor and an area() method) to manipulate the object's state.",true
+Object-Oriented Programming (OOP),Constructors and Destructors,"Constructors are special member functions that initialize objects when they are created, while destructors clean up resources when objects go out of scope. Understanding their automatic invocation helps manage memory and other resources safely in C++.","Write a program that reads an integer n, creates n objects of a class `Demo`, and prints a message from the constructor for each creation and from the destructor for each destruction. The messages must appear in the order objects are constructed and then destroyed.","For an input of 3, the program should output:
+Constructor called
+Constructor called
+Constructor called
+Destructor called
+Destructor called
+Destructor called","#include <iostream>
+#include <vector>
+
+class Demo {
+public:
+    Demo() {
+        std::cout << ""Constructor called"" << std::endl;
+    }
+    ~Demo() {
+        std::cout << ""Destructor called"" << std::endl;
+    }
+};
+
+int main() {
+    int n;
+    if (!(std::cin >> n)) return 0;
+    std::vector<Demo> objects;
+    objects.reserve(n);
+    for (int i = 0; i < n; ++i) {
+        objects.emplace_back();
+    }
+    // objects go out of scope here, invoking destructors
+    return 0;
+}
+","[{""input"":""2"",""output"":""Constructor called\nConstructor called\nDestructor called\nDestructor called"",""explanation"":""Two objects are created, so the constructor message appears twice, followed by two destructor messages when the vector is destroyed.""},{""input"":""4"",""output"":""Constructor called\nConstructor called\nConstructor called\nConstructor called\nDestructor called\nDestructor called\nDestructor called\nDestructor called"",""explanation"":""Four objects trigger four constructor messages, and upon program exit the four destructor messages are printed in reverse order of creation.""}]","Destructors are called automatically when an object leaves its scope, even for objects stored in containers like std::vector.",true
+Object-Oriented Programming (OOP),"Access Specifiers (public, private, protected)","Access specifiers control the visibility of class members. Private members are accessible only within the class, protected members are accessible in derived classes, and public members are accessible from any code. Understanding these specifiers is essential for proper encapsulation and inheritance in C++.","Write a program that reads an integer, stores it in a class that has a private and a protected member, uses public methods to set and get the private value, uses a derived class to double the protected value, and then prints the private value followed by the doubled protected value.","The program prints the private value on the first line and the doubled protected value on the second line, each followed by a newline.","#include <iostream>
+
+class Base {
+private:
+    int privateVal;
+protected:
+    int protectedVal;
+public:
+    void setPrivate(int v) { privateVal = v; }
+    int getPrivate() const { return privateVal; }
+    void setProtected(int v) { protectedVal = v; }
+    int getProtected() const { return protectedVal; }
+};
+
+class Derived : public Base {
+public:
+    void doubleProtected() { protectedVal *= 2; }
+};
+
+int main() {
+    int x;
+    if (!(std::cin >> x)) return 0;
+    Derived d;
+    d.setPrivate(x);
+    d.setProtected(x);
+    d.doubleProtected();
+    std::cout << d.getPrivate() << std::endl;
+    std::cout << d.getProtected() << std::endl;
+    return 0;
+}","[{""input"":""3"",""output"":""3\n6\n"",""explanation"":""The private member stores 3 and is printed unchanged. The protected member is set to 3, doubled to 6 by the derived class, and then printed.""},{""input"":""10"",""output"":""10\n20\n"",""explanation"":""The private member stores 10. The protected member becomes 10, is doubled to 20, and the program prints both values.""}]","Use 'private' for data that must not be exposed, 'protected' for members needed in subclasses, and 'public' for the interface that external code interacts with.",true
+Object-Oriented Programming (OOP),Member Functions,Member functions are functions that belong to a class and operate on its data members. They can access private members and provide behavior for objects. Defining and using member functions is essential for encapsulation in OOP.,"Define a class `Rectangle` with member functions `setDimensions(int length, int width)` and `area()` that returns the rectangle's area. Read length and width from standard input and output the area.",The program should output a single integer representing the area of the rectangle.,"#include <iostream>
+
+class Rectangle {
+private:
+    int length;
+    int width;
+public:
+    void setDimensions(int l, int w) {
+        length = l;
+        width = w;
+    }
+    int area() const {
+        return length * width;
+    }
+};
+
+int main() {
+    int l, w;
+    if (!(std::cin >> l >> w)) return 0;
+    Rectangle rect;
+    rect.setDimensions(l, w);
+    std::cout << rect.area();
+    return 0;
+}","[{""input"":""5 3"",""output"":""15"",""explanation"":""Length 5 and width 3 give area 5*3 = 15.""},{""input"":""10 7"",""output"":""70"",""explanation"":""Length 10 and width 7 give area 10*7 = 70.""}]",Member functions can be defined inside the class body or later using the scope resolution operator. They can be const-qualified to guarantee they do not modify the object.,true
+Object-Oriented Programming (OOP),Static Members,"Static members belong to the class itself rather than any particular object. All instances share the same static data, making it useful for information that must be common across objects, such as counting how many objects have been created.","Write a program that reads an integer n, creates n objects of a class that has a static member counting how many objects have been instantiated, and then prints the final count.",The program prints the total number of objects created (which equals the input value).,"#include <iostream>
+
+class Counter {
+public:
+    static int count;
+    Counter() { ++count; }
+    static int getCount() { return count; }
+};
+
+int Counter::count = 0;
+
+int main() {
+    int n;
+    std::cin >> n;
+    for (int i = 0; i < n; ++i) {
+        Counter obj;
+    }
+    std::cout << Counter::getCount();
+    return 0;
+}
+","[{""input"":""3"",""output"":""3"",""explanation"":""Three Counter objects are created, so the static count becomes 3.""},{""input"":""5"",""output"":""5"",""explanation"":""Five Counter objects are created, resulting in a static count of 5.""}]",Static members are shared by all instances; they exist even if no objects are created and can be accessed using the class name.,true
+Object-Oriented Programming (OOP),Friend Functions and Friend Classes,"Friend functions and friend classes allow external functions or classes to access the private and protected members of a class. They are declared with the keyword `friend` inside the class definition, granting privileged access without breaking encapsulation.","Write a program that reads two integers, creates an object holding them as private members, then uses a friend function to compute their sum and a friend class to compute their product. Output the sum and product separated by a space.","For input ""3 4"" the program should output:
+7 12","#include <iostream>
+
+class Number {
+private:
+    int x, y;
+public:
+    Number(int a, int b) : x(a), y(b) {}
+    // Friend function declaration
+    friend int add(const Number& n);
+    // Friend class declaration
+    friend class Multiplier;
+};
+
+// Friend function definition (can access private members)
+int add(const Number& n) {
+    return n.x + n.y;
+}
+
+// Friend class definition (all its members can access private members of Number)
+class Multiplier {
+public:
+    int multiply(const Number& n) {
+        return n.x * n.y;
+    }
+};
+
+int main() {
+    int a, b;
+    if (!(std::cin >> a >> b)) return 0;
+    Number obj(a, b);
+    int sum = add(obj);
+    Multiplier mul;
+    int product = mul.multiply(obj);
+    std::cout << sum << "" "" << product;
+    return 0;
+}
+","[{""input"":""3 4"",""output"":""7 12"",""explanation"":""The sum of 3 and 4 is 7; their product is 12.""},{""input"":""-2 5"",""output"":""3 -10"",""explanation"":""The sum of -2 and 5 is 3; their product is -10.""}]",A friend function can be defined outside the class but still access its private data. Declaring an entire class as a friend gives all its member functions access to the class's private members.,true
+Object-Oriented Programming (OOP),this Pointer,The `this` pointer in C++ is an implicit pointer available inside non-static member functions that points to the object for which the function is called. It allows explicit access to the object's members and can be used to differentiate between member variables and parameters with the same name.,"Write a program that reads an integer, stores it in an object of class `Number` using a member function that utilizes the `this` pointer, and then prints the stored value.","The integer that was read from input, printed on a single line.","#include <iostream>
+
+class Number {
+    int value;
+public:
+    void set(int v) {
+        // Use the this pointer to assign to the member variable
+        this->value = v;
+    }
+    int get() const {
+        return this->value;
+    }
+};
+
+int main() {
+    int n;
+    if (!(std::cin >> n)) return 0;
+    Number obj;
+    obj.set(n);
+    std::cout << obj.get();
+    return 0;
+}
+","[{""input"":""5"",""output"":""5"",""explanation"":""The program reads 5, stores it via the set method that uses `this`, and prints 5.""},{""input"":""-12"",""output"":""-12"",""explanation"":""The program reads -12, stores it, and outputs -12, demonstrating that `this` works with negative values as well.""}]","Inside any non-static member function, `this` is a pointer of type `ClassName*` pointing to the object that invoked the function. Use it to resolve naming conflicts or to return the object itself for method chaining.",true
+Inheritance,Single Inheritance,"Single inheritance is a relationship where a derived class inherits from only one base class, acquiring its data members and member functions. This allows the derived class to reuse and extend the functionality of the base class.","Write a C++ program that demonstrates single inheritance. Create a base class `Base` with a protected integer member and functions to set and get it. Derive a class `Derived` that adds another integer member, provides a setter for it, and a function to return the sum of both integers. Read two integers from standard input, use the derived class to store them, and output their sum.","The program should output the sum of the two input integers, without any additional text.","#include <iostream>
+
+class Base {
+protected:
+    int a;
+public:
+    void setA(int x) { a = x; }
+    int getA() const { return a; }
+};
+
+class Derived : public Base {
+private:
+    int b;
+public:
+    void setB(int x) { b = x; }
+    int getSum() const { return a + b; }
+};
+
+int main() {
+    int x, y;
+    std::cin >> x >> y;
+    Derived d;
+    d.setA(x);
+    d.setB(y);
+    std::cout << d.getSum();
+    return 0;
+}","[{""input"":""3 7"",""output"":""10"",""explanation"":""The first number (3) is stored in the base part, the second (7) in the derived part; their sum is 10.""},{""input"":""0 5"",""output"":""5"",""explanation"":""0 from the base and 5 from the derived give a sum of 5.""}]","In single inheritance the derived class can directly access protected members of the base class, enabling easy extension of functionality.",true
+Inheritance,Multiple Inheritance,"Multiple inheritance allows a derived class to inherit members from more than one base class. It enables combining functionalities of distinct classes, but care must be taken to avoid ambiguities such as the diamond problem.","Create two base classes that each store an integer and display it. Derive a class that inherits from both bases, reads two integers from input, and prints their sum using the inherited data members.","The program should output only the sum of the two input integers, e.g., for input ""3 5"" the output is ""8"".","#include <iostream>
+
+class BaseA {
+public:
+    int a;
+    BaseA(int val = 0) : a(val) {}
+    void showA() const {
+        std::cout << a << std::endl;
+    }
+};
+
+class BaseB {
+public:
+    int b;
+    BaseB(int val = 0) : b(val) {}
+    void showB() const {
+        std::cout << b << std::endl;
+    }
+};
+
+class Derived : public BaseA, public BaseB {
+public:
+    Derived(int x, int y) : BaseA(x), BaseB(y) {}
+    void displaySum() const {
+        std::cout << (a + b);
+    }
+};
+
+int main() {
+    int x, y;
+    if (!(std::cin >> x >> y)) return 0;
+    Derived obj(x, y);
+    obj.displaySum();
+    return 0;
+}
+","[{""input"":""3 5"",""output"":""8"",""explanation"":""BaseA stores 3, BaseB stores 5; their sum is 8.""},{""input"":""10 20"",""output"":""30"",""explanation"":""BaseA stores 10, BaseB stores 20; their sum is 30.""}]","When multiple base classes share a common ancestor, use virtual inheritance to avoid duplicate copies of the shared base.",true
+Inheritance,Multilevel Inheritance,"Multilevel inheritance is a form of inheritance where a class is derived from a derived class, forming a chain of inheritance. It allows a class to inherit attributes and behaviors from multiple ancestor classes in a hierarchical manner.","Write a C++ program that uses multilevel inheritance to calculate the volume of a box. The base class should represent a generic shape, the first derived class a rectangle (with length and breadth), and the second derived class a box (adding height). Read length, breadth, and height from input and output the volume.",The program should output only the computed volume as an integer.,"#include <iostream>
+
+class Shape {
+public:
+    // Base class can be empty for this example
+};
+
+class Rectangle : public Shape {
+protected:
+    int length;
+    int breadth;
+public:
+    Rectangle(int l = 0, int b = 0) : length(l), breadth(b) {}
+    void setDimensions(int l, int b) {
+        length = l;
+        breadth = b;
+    }
+    int area() const {
+        return length * breadth;
+    }
+};
+
+class Box : public Rectangle {
+private:
+    int height;
+public:
+    Box(int l = 0, int b = 0, int h = 0) : Rectangle(l, b), height(h) {}
+    void setAll(int l, int b, int h) {
+        setDimensions(l, b);
+        height = h;
+    }
+    int volume() const {
+        return length * breadth * height; // length and breadth are protected in Rectangle
+    }
+};
+
+int main() {
+    int l, b, h;
+    if (!(std::cin >> l >> b >> h)) return 0;
+    Box box(l, b, h);
+    std::cout << box.volume();
+    return 0;
+}
+","[{""input"":""2 3 4"",""output"":""24"",""explanation"":""Length=2, Breadth=3, Height=4 → Volume = 2*3*4 = 24.""},{""input"":""5 6 7"",""output"":""210"",""explanation"":""Length=5, Breadth=6, Height=7 → Volume = 5*6*7 = 210.""}]","Multilevel inheritance forms a chain (Base → Derived → FurtherDerived), allowing each level to add or extend functionality.",true
+Inheritance,Hierarchical Inheritance,Hierarchical inheritance is a type of inheritance where multiple derived classes inherit from a single base class. It allows sharing common attributes and behaviors while enabling specialized functionality in each derived class.,"Write a program that defines a base class Shape and two derived classes Circle and Rectangle. Read a choice (1 for Circle, 2 for Rectangle) and the required dimensions, then output the area of the selected shape with two decimal places.","The program prints the computed area of the chosen shape, formatted to two decimal places (e.g., 78.50).","#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class Shape {
+public:
+    virtual double area() const = 0;
+};
+
+class Circle : public Shape {
+    double r;
+public:
+    Circle(double r) : r(r) {}
+    double area() const override { return 3.14 * r * r; }
+};
+
+class Rectangle : public Shape {
+    double l, b;
+public:
+    Rectangle(double l, double b) : l(l), b(b) {}
+    double area() const override { return l * b; }
+};
+
+int main() {
+    int choice;
+    if (!(cin >> choice)) return 0;
+    Shape* s = nullptr;
+    if (choice == 1) {
+        double r; cin >> r;
+        s = new Circle(r);
+    } else if (choice == 2) {
+        double l, b; cin >> l >> b;
+        s = new Rectangle(l, b);
+    }
+    if (s) {
+        cout << fixed << setprecision(2) << s->area();
+        delete s;
+    }
+    return 0;
+}","[{""input"":""1 5"",""output"":""78.50"",""explanation"":""Choice 1 selects Circle. Radius 5 gives area = 3.14 * 5 * 5 = 78.5, printed as 78.50.""},{""input"":""2 4 3"",""output"":""12.00"",""explanation"":""Choice 2 selects Rectangle. Length 4 and breadth 3 give area = 4 * 3 = 12, printed as 12.00.""}]","Hierarchical inheritance promotes code reuse; all derived classes share the base class interface, enabling polymorphic behavior through a common pointer.",true
+Inheritance,Virtual Base Classes,Virtual base classes allow a derived class to share a single base‑class subobject when multiple inheritance creates a diamond pattern. Declaring the inheritance as virtual prevents duplicate copies of the base and resolves ambiguity in member access.,"Write a program that reads an integer ID, stores it in a TeachingAssistant object that inherits virtually from Person via Student and Employee, and then prints the ID.",The program prints the integer ID that was read from input.,"#include <iostream>
+
+class Person {
+protected:
+    int id;
+public:
+    void setID(int x) { id = x; }
+    int getID() const { return id; }
+};
+
+class Student : virtual public Person {
+public:
+    void setStudentID(int x) { setID(x); }
+};
+
+class Employee : virtual public Person {
+public:
+    void setEmployeeID(int x) { setID(x); }
+};
+
+class TeachingAssistant : public Student, public Employee {
+public:
+    int getTAID() const { return id; }
+};
+
+int main() {
+    int id;
+    if (!(std::cin >> id)) return 0;
+    TeachingAssistant ta;
+    // Use either Student or Employee interface to set the ID
+    ta.setStudentID(id);
+    std::cout << ta.getTAID();
+    return 0;
+}","[{""input"":""123"",""output"":""123"",""explanation"":""The ID 123 is stored in the single Person subobject and printed.""},{""input"":""-7"",""output"":""-7"",""explanation"":""Negative IDs are also handled correctly; the same virtual base is used.""}]","Virtual inheritance ensures only one instance of the base class exists, eliminating the diamond problem and avoiding ambiguous member references.",true
+Polymorphism,Compile-Time Polymorphism (Function and Operator Overloading),"Compile‑time polymorphism in C++ is achieved through function overloading and operator overloading, allowing the compiler to select the appropriate function or operator implementation based on argument types and counts. Both techniques are resolved during compilation, providing type‑safe and efficient polymorphic behavior.","Write a program that overloads a function named sum to handle two or three integers and overloads the '+' operator for a simple Point class. The program reads a choice value: 1 for adding two integers, 2 for adding three integers, and 3 for adding two points. Output the result of the selected operation.","For input ""1 7 8"" the program prints ""Sum: 15"". For input ""3 2 5 7 3"" the program prints ""Point: (9, 8)"".","#include <iostream>
+
+class Point {
+public:
+    int x, y;
+    Point(int x = 0, int y = 0) : x(x), y(y) {}
+    // operator+ overload to add two points
+    Point operator+(const Point& other) const {
+        return Point(x + other.x, y + other.y);
+    }
+};
+
+// function overloads for sum
+int sum(int a, int b) {
+    return a + b;
+}
+
+int sum(int a, int b, int c) {
+    return a + b + c;
+}
+
+int main() {
+    int choice;
+    if (!(std::cin >> choice)) return 0;
+    if (choice == 1) {
+        int a, b;
+        std::cin >> a >> b;
+        std::cout << ""Sum: "" << sum(a, b);
+    } else if (choice == 2) {
+        int a, b, c;
+        std::cin >> a >> b >> c;
+        std::cout << ""Sum: "" << sum(a, b, c);
+    } else if (choice == 3) {
+        int x1, y1, x2, y2;
+        std::cin >> x1 >> y1 >> x2 >> y2;
+        Point p1(x1, y1), p2(x2, y2);
+        Point p3 = p1 + p2; // uses overloaded operator+
+        std::cout << ""Point: ("" << p3.x << "", "" << p3.y << "")"";
+    }
+    return 0;
+}
+","[{""input"":""1 7 8"",""output"":""Sum: 15"",""explanation"":""Choice 1 triggers sum(int,int); 7 + 8 = 15.""},{""input"":""3 2 5 7 3"",""output"":""Point: (9, 8)"",""explanation"":""Choice 3 creates Point(2,5) and Point(7,3); operator+ adds coordinates to (9,8).""}]","Function overloading lets you define multiple functions with the same name but different parameter lists, while operator overloading lets you give built‑in operators new meanings for user‑defined types, both resolved at compile time.",true
+Polymorphism,Run-Time Polymorphism (Virtual Functions),"Run-time polymorphism in C++ is achieved using virtual functions, allowing a base class pointer to invoke the overridden function of a derived class at execution time. This enables flexible and extensible designs where the exact behavior is decided by the actual object type.",Write a program that reads the name of an animal (Dog or Cat) and uses a virtual function to print the animal's sound.,"Woof! (if the input is ""Dog"") or Meow! (if the input is ""Cat"")","#include <iostream>
+#include <string>
+
+class Animal {
+public:
+    virtual void sound() const = 0; // pure virtual function
+    virtual ~Animal() = default;
+};
+
+class Dog : public Animal {
+public:
+    void sound() const override {
+        std::cout << ""Woof!"";
+    }
+};
+
+class Cat : public Animal {
+public:
+    void sound() const override {
+        std::cout << ""Meow!"";
+    }
+};
+
+int main() {
+    std::string name;
+    std::cin >> name;
+    Animal* a = nullptr;
+    if (name == ""Dog"") {
+        a = new Dog();
+    } else if (name == ""Cat"") {
+        a = new Cat();
+    }
+    if (a) {
+        a->sound();
+        delete a;
+    }
+    return 0;
+}","[{""input"":""Dog"",""output"":""Woof!"",""explanation"":""The program creates a Dog object and calls its overridden sound() method, printing \""Woof!\"".""},{""input"":""Cat"",""output"":""Meow!"",""explanation"":""The program creates a Cat object and calls its overridden sound() method, printing \""Meow!\"".""}]",A virtual function provides a contract for derived classes; the actual function invoked is chosen at runtime based on the object's dynamic type.,true
+Polymorphism,Pure Virtual Functions and Abstract Classes,"Pure virtual functions define an interface without implementation, making a class abstract. Derived classes must override these functions, enabling runtime polymorphism through base class pointers or references.","Write a program that reads a shape type and its dimensions, then prints the area. Use an abstract base class `Shape` with a pure virtual function `area()`. For a rectangle ('R') read width and height; for a circle ('C') read radius. Output the area with two decimal places.","The program should print the computed area of the given shape, formatted to two decimal places, without any extra text.","#include <iostream>
+#include <iomanip>
+#include <cmath>
+
+class Shape {
+public:
+    virtual double area() const = 0; // pure virtual function
+    virtual ~Shape() = default;
+};
+
+class Rectangle : public Shape {
+    double width, height;
+public:
+    Rectangle(double w, double h) : width(w), height(h) {}
+    double area() const override { return width * height; }
+};
+
+class Circle : public Shape {
+    double radius;
+public:
+    Circle(double r) : radius(r) {}
+    double area() const override { return M_PI * radius * radius; }
+};
+
+int main() {
+    char type;
+    if (!(std::cin >> type)) return 0;
+    Shape* shape = nullptr;
+    if (type == 'R') {
+        double w, h; std::cin >> w >> h;
+        shape = new Rectangle(w, h);
+    } else if (type == 'C') {
+        double r; std::cin >> r;
+        shape = new Circle(r);
+    }
+    if (shape) {
+        std::cout << std::fixed << std::setprecision(2) << shape->area();
+        delete shape;
+    }
+    return 0;
+}
+","[{""input"":""R\n3 4\n"",""output"":""12.00"",""explanation"":""Rectangle with width 3 and height 4 has area 3*4 = 12.""},{""input"":""C\n5\n"",""output"":""78.54"",""explanation"":""Circle with radius 5 has area π*5² ≈ 78.5398, printed as 78.54.""}]",A class containing at least one pure virtual function cannot be instantiated; it serves as a contract for derived classes to implement the specified behavior.,true
+Encapsulation and Abstraction,Getters and Setters,Getters and setters are member functions that provide controlled access to private data members of a class. They encapsulate the internal representation while allowing external code to read or modify values safely.,"Define a class `Student` with private members `id` (int) and `grade` (double). Provide public setter and getter functions for each member. Read an id and a grade from standard input, store them using the setters, and then print the id and grade using the getters.",101 89.5,"#include <iostream>
+#include <string>
+
+class Student {
+private:
+    int id;
+    double grade;
+public:
+    void setId(int i) { id = i; }
+    int getId() const { return id; }
+    void setGrade(double g) { grade = g; }
+    double getGrade() const { return grade; }
+};
+
+int main() {
+    Student s;
+    int idInput;
+    double gradeInput;
+    std::cin >> idInput >> gradeInput;
+    s.setId(idInput);
+    s.setGrade(gradeInput);
+    std::cout << s.getId() << "" "" << s.getGrade();
+    return 0;
+}","[{""input"":""101 89.5"",""output"":""101 89.5"",""explanation"":""The program stores id=101 and grade=89.5 via setters and prints them using getters.""},{""input"":""202 76"",""output"":""202 76"",""explanation"":""The program stores id=202 and grade=76, then outputs the same values.""}]","Getters should be const whenever possible, and setters can include validation logic to keep the object in a valid state.",true
+Encapsulation and Abstraction,Access Modifiers,"Access modifiers control the visibility of class members. Public members are accessible from anywhere, protected members are accessible within the class and its derived classes, and private members are hidden from external code. Using them enforces encapsulation by exposing only necessary interfaces.","Write a program that reads an integer, stores it in a private member of a class using a public setter, and then prints the stored value using a public getter.","The program prints the integer that was read from input, demonstrating access to a private member via public methods.","#include <iostream>
+
+class Box {
+private:
+    int value;
+public:
+    void setValue(int v) { value = v; }
+    int getValue() const { return value; }
+};
+
+int main() {
+    int n;
+    if(!(std::cin >> n)) return 0;
+    Box b;
+    b.setValue(n);
+    std::cout << b.getValue();
+    return 0;
+}","[{""input"":""10"",""output"":""10"",""explanation"":""The input 10 is stored in the private member via setValue and retrieved with getValue, so 10 is printed.""},{""input"":""-3"",""output"":""-3"",""explanation"":""The negative number -3 is handled the same way; it is stored privately and then printed.""}]",Use public methods to manipulate private data; this preserves encapsulation while allowing controlled access.,true
+Encapsulation and Abstraction,Data Hiding,"Data hiding restricts direct access to an object's internal state by declaring data members as private. Public member functions (getters/setters) provide controlled interaction, preserving integrity and encapsulation.","Read an initial account balance and a deposit amount, use a class with a private balance member to add the deposit, and print the updated balance.",The program should output only the new balance after the deposit.,"#include <iostream>
+
+class BankAccount {
+private:
+    int balance;
+public:
+    BankAccount(int b) : balance(b) {}
+    void deposit(int amount) {
+        if (amount > 0) balance += amount;
+    }
+    int getBalance() const {
+        return balance;
+    }
+};
+
+int main() {
+    int init, dep;
+    if (!(std::cin >> init >> dep)) return 0;
+    BankAccount acc(init);
+    acc.deposit(dep);
+    std::cout << acc.getBalance();
+    return 0;
+}","[{""input"":""1000 250"",""output"":""1250"",""explanation"":""Starting balance 1000 plus deposit 250 results in 1250.""},{""input"":""5000 0"",""output"":""5000"",""explanation"":""No deposit is added, so the balance remains unchanged.""}]",Keep data members private to prevent unintended modifications. Use public methods to enforce validation and maintain class invariants.,true
+Templates,Function Templates,Function templates allow a single function definition to operate with different data types. The compiler generates the appropriate function instance based on the argument types used at each call site.,"Write a program that reads a character indicating the data type ('i' for integer, 'd' for double) followed by two numbers of that type, and prints their sum using a function template.","The program should output the sum of the two numbers. For integer input the result is printed as an integer, for double input it is printed with one decimal place.","#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
+template <typename T>
+T add(T a, T b) {
+    return a + b;
+}
+
+int main() {
+    char type;
+    if (!(cin >> type)) return 0;
+    if (type == 'i') {
+        long long x, y;
+        cin >> x >> y;
+        cout << add(x, y);
+    } else if (type == 'd') {
+        double x, y;
+        cin >> x >> y;
+        cout << fixed << setprecision(1) << add(x, y);
+    }
+    return 0;
+}","[{""input"":""i\n7 5\n"",""output"":""12"",""explanation"":""The type is integer, so 7 + 5 = 12 is printed.""},{""input"":""d\n3.2 4.8\n"",""output"":""8.0"",""explanation"":""The type is double, so 3.2 + 4.8 = 8.0 is printed with one decimal place.""}]","Function templates are instantiated at compile time, enabling type‑safe generic code without runtime overhead.",true
+Templates,Class Templates,"Class templates let you write a single class definition that works with any data type. The actual type is supplied when an object is instantiated, providing type‑safe reuse without code duplication.","Define a class template `Pair` that stores two values of the same type. Read two integers, create a `Pair<int>` (or any integral type) with them, and output the stored values separated by a space.",5 10,"#include <iostream>
+
+template <class T>
+class Pair {
+public:
+    T first;
+    T second;
+    Pair(T f, T s) : first(f), second(s) {}
+    void print() const {
+        std::cout << first << ' ' << second;
+    }
+};
+
+int main() {
+    long long a, b;
+    if (!(std::cin >> a >> b)) return 0;
+    Pair<long long> p(a, b);
+    p.print();
+    return 0;
+}
+","[{""input"":""5 10"",""output"":""5 10"",""explanation"":""The program reads the two integers 5 and 10, stores them in a Pair<long long>, and prints them separated by a space.""},{""input"":""0 -7"",""output"":""0 -7"",""explanation"":""The program works for any integer values; it prints the read numbers 0 and -7.""}]","Class templates are instantiated at compile time, so the compiler generates a separate class for each type you use.",true
+Templates,Template Specialization,Template specialization allows you to define a custom implementation of a template for a specific type while keeping the generic version for other types. It is useful when the generic algorithm needs to be altered for particular data types.,"Write a program that reads a type identifier (""int"" or ""string"") followed by two values of that type. Use a function template add<T> to add the values, and provide a specialization for std::string that concatenates the strings. Output the result.","The program prints the sum of two integers or the concatenation of two strings, depending on the input type.","#include <iostream>
+#include <string>
+
+// Generic template
+template <typename T>
+T add(T a, T b) {
+    return a + b;
+}
+
+// Specialization for std::string
+template <>
+std::string add<std::string>(std::string a, std::string b) {
+    return a + b;
+}
+
+int main() {
+    std::string type;
+    if (!(std::cin >> type)) return 0;
+    if (type == ""int"") {
+        int x, y;
+        std::cin >> x >> y;
+        std::cout << add<int>(x, y);
+    } else if (type == ""string"") {
+        std::string s1, s2;
+        std::cin >> s1 >> s2;
+        std::cout << add<std::string>(s1, s2);
+    }
+    return 0;
+}
+","[{""input"":""int 3 5"",""output"":""8"",""explanation"":""The generic template add<int> adds the two integers, producing 8.""},{""input"":""string hello world"",""output"":""helloworld"",""explanation"":""The specialized template add<std::string> concatenates the two strings.""}]","Specializations replace the generic implementation only for the specified type, leaving other types to use the primary template.",true
+STL (Standard Template Library),Vectors,"std::vector is a sequence container that encapsulates dynamic size arrays. It provides random access, automatic resizing, and a rich set of member functions for insertion, deletion, and traversal. Vectors are stored contiguously, making them compatible with C-style arrays and efficient for cache usage.","Read an integer N followed by N integers, store them in a vector, and then print the elements in the same order separated by a single space.",1 2 3 4 5,"#include <iostream>
+#include <vector>
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::vector<int> v(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> v[i];
+    }
+    for (size_t i = 0; i < v.size(); ++i) {
+        if (i) std::cout << ' ';
+        std::cout << v[i];
+    }
+    return 0;
+}","[{""input"":""5\n1 2 3 4 5\n"",""output"":""1 2 3 4 5"",""explanation"":""The program reads 5 numbers, stores them in a vector, and prints them in the original order.""},{""input"":""3\n10 -2 7\n"",""output"":""10 -2 7"",""explanation"":""Even with negative values, the vector holds the elements and outputs them correctly.""}]",Vectors automatically manage memory; use v.push_back(val) to append elements when the size is not known beforehand.,true
+STL (Standard Template Library),Lists,"The std::list container implements a doubly linked list, allowing constant‑time insertion and removal of elements anywhere in the sequence. It provides bidirectional iterators and functions such as push_front, push_back, splice, and reverse.","Given an integer N followed by N integers, store them in a std::list, reverse the list, and print the elements separated by a space.","The numbers in reverse order, separated by a single space.","#include <iostream>
+#include <list>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    if (!(cin >> n)) return 0;
+    list<int> lst;
+    for (int i = 0; i < n; ++i) {
+        int x; cin >> x;
+        lst.push_back(x);
+    }
+    lst.reverse();
+
+    bool first = true;
+    for (int val : lst) {
+        if (!first) cout << ' ';
+        cout << val;
+        first = false;
+    }
+    return 0;
+}
+","[{""input"":""5\n1 2 3 4 5\n"",""output"":""5 4 3 2 1"",""explanation"":""The list is built as [1,2,3,4,5]; after reversing it becomes [5,4,3,2,1] and is printed.""},{""input"":""3\n10 20 30\n"",""output"":""30 20 10"",""explanation"":""Original list [10,20,30] reversed to [30,20,10] and printed.""}]","std::list provides O(1) insertion/deletion at any position, but random access is O(n); use it when frequent modifications in the middle are required.",true
+STL (Standard Template Library),Stacks and Queues,The C++ Standard Template Library provides ready‑made container adapters such as stack and queue to model LIFO and FIFO data structures. They are built on underlying containers and offer efficient push/pop operations without exposing the internal implementation.,"Given an integer n followed by n numbers, print the numbers in reverse order using a stack and then in original order using a queue.","5 4 3 2 1
+1 2 3 4 5",#include <iostream>\n#include <stack>\n#include <queue>\nusing namespace std;\nint main(){\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    if(!(cin>>n)) return 0;\n    stack<int> st;\n    queue<int> qu;\n    for(int i=0;i<n;++i){\n        int x; cin>>x;\n        st.push(x);\n        qu.push(x);\n    }\n    bool first=true;\n    while(!st.empty()){\n        if(!first) cout<<' ';\n        cout<<st.top();\n        st.pop();\n        first=false;\n    }\n    cout<<'\\n';\n    first=true;\n    while(!qu.empty()){\n        if(!first) cout<<' ';\n        cout<<qu.front();\n        qu.pop();\n        first=false;\n    }\n    return 0;\n},"[{""input"":""5\n1 2 3 4 5\n"",""output"":""5 4 3 2 1\n1 2 3 4 5"",""explanation"":""The stack reverses the order producing \""5 4 3 2 1\""; the queue preserves the original order producing \""1 2 3 4 5\"".""},{""input"":""3\n10 20 30\n"",""output"":""30 20 10\n10 20 30"",""explanation"":""Stack output is the reverse of the input, while the queue output matches the input sequence.""}]",Use std::stack for LIFO access and std::queue for FIFO access. Both adapters can be built on any underlying container that meets the required interface.,false
+STL (Standard Template Library),Maps and Sets,"Maps and sets are associative containers in the STL that store elements in sorted order. A map provides key‑value pairs with fast lookup, while a set stores unique keys. Both offer logarithmic time complexity for insertion, deletion, and search operations.","Given an integer N followed by N integers, output the number of distinct integers and, for each distinct integer in ascending order, print the integer and its frequency.","First line: the count of distinct integers.
+Next lines: each distinct integer and its frequency separated by a space, ordered increasingly.","#include <iostream>
+#include <map>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int n;
+    if (!(std::cin >> n)) return 0;
+    std::map<int, int> freq;
+    for (int i = 0; i < n; ++i) {
+        int x;
+        std::cin >> x;
+        ++freq[x];
+    }
+
+    std::cout << freq.size() << '\n';
+    for (const auto &p : freq) {
+        std::cout << p.first << ' ' << p.second << '\n';
+    }
+    return 0;
+}
+","[{""input"":""6\n4 2 5 2 4 3\n"",""output"":""4\n2 2\n3 1\n4 2\n5 1\n"",""explanation"":""The distinct numbers are 2, 3, 4, 5. Their frequencies are 2, 1, 2, and 1 respectively.""},{""input"":""5\n1 1 1 1 1\n"",""output"":""1\n1 5\n"",""explanation"":""Only the number 1 appears, and it occurs 5 times.""}]",Use std::map when you need to associate values with keys; use std::set when you only need unique keys without extra data.,false
+STL (Standard Template Library),Iterators,"Iterators are objects that enable a uniform way to traverse the elements of STL containers. They behave like pointers, supporting operations such as increment, dereference, and comparison. Using iterators makes algorithms independent of the underlying container type.",Read an integer N followed by N integers. Use iterators to compute the sum of the N integers and print the sum.,The program prints the sum of the N integers.,"#include <iostream>
+#include <vector>
+
+int main() {
+    int n;
+    if (!(std::cin >> n)) return 0;
+    std::vector<int> v(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> v[i];
+    }
+    long long sum = 0;
+    for (auto it = v.begin(); it != v.end(); ++it) {
+        sum += *it;
+    }
+    std::cout << sum;
+    return 0;
+}","[{""input"":""5\n1 2 3 4 5\n"",""output"":""15"",""explanation"":""The sum of 1+2+3+4+5 equals 15.""},{""input"":""3\n-1 0 1\n"",""output"":""0"",""explanation"":""The sum of -1+0+1 equals 0.""}]","Iterators abstract container traversal, allowing the same algorithm to work with vectors, lists, sets, etc., without changing the code.",true
+STL (Standard Template Library),"Algorithms (sort, find, count, etc.)","The <algorithm> header provides a collection of generic functions such as sort, find, and count that operate on containers via iterators. These algorithms enable efficient manipulation of data without writing explicit loops, making code shorter and less error‑prone.","Given an integer n followed by n integers, sort the numbers in non‑decreasing order. Then read an integer x and output the sorted list and how many times x appears in the list.","Sorted numbers separated by a single space on the first line, and the count of x on the second line.
+For example, for input:
+5
+3 1 4 1 5
+1
+the output should be:
+1 1 3 4 5
+2","#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int n;
+    if (!(std::cin >> n)) return 0;
+    std::vector<int> a(n);
+    for (int i = 0; i < n; ++i) {
+        std::cin >> a[i];
+    }
+    std::sort(a.begin(), a.end());
+
+    int x;
+    std::cin >> x;
+    int cnt = std::count(a.begin(), a.end(), x);
+
+    for (size_t i = 0; i < a.size(); ++i) {
+        if (i) std::cout << ' ';
+        std::cout << a[i];
+    }
+    std::cout << '\n' << cnt;
+    return 0;
+}
+","[{""input"":""5\n3 1 4 1 5\n1"",""output"":""1 1 3 4 5\n2"",""explanation"":""After sorting the array becomes [1, 1, 3, 4, 5]; the value 1 occurs twice.""},{""input"":""4\n10 20 10 30\n15"",""output"":""10 10 20 30\n0"",""explanation"":""Sorted array is [10, 10, 20, 30]; the value 15 does not appear, so the count is 0.""}]","All STL algorithms work with iterator ranges, so they can be applied to vectors, arrays, deques, etc. Remember to include <algorithm> and use std:: before each function.",false
+Pointers and Dynamic Memory,Pointer Basics,"Pointers store memory addresses of variables, allowing indirect access to data. Understanding how to declare, assign, and dereference pointers is fundamental for working with dynamic memory and low‑level operations.","Write a program that reads an integer, stores its address in a pointer, and then prints the integer value using the pointer.","The program prints the integer value entered by the user, accessed via the pointer.","#include <iostream>
+
+int main() {
+    int num;
+    if (!(std::cin >> num)) return 0;
+    int *ptr = &num;
+    std::cout << *ptr;
+    return 0;
+}
+","[{""input"":""42"",""output"":""42"",""explanation"":""The user enters 42; the pointer points to the variable holding 42, and dereferencing it prints 42.""},{""input"":""-7"",""output"":""-7"",""explanation"":""The user enters -7; the pointer correctly references the variable, and dereferencing outputs -7.""}]","Remember that the * operator both declares a pointer (e.g., int *p) and dereferences it (e.g., *p). The & operator obtains the address of a variable.",true
+Pointers and Dynamic Memory,Pointer Arithmetic,"Pointer arithmetic allows you to move a pointer by a number of elements rather than raw bytes. Adding an integer to a pointer advances it by that many elements, taking the size of the pointed‑to type into account. This makes it easy to traverse arrays using only pointers.","Given an integer n, followed by n integers, and then an integer k (0‑based), use pointer arithmetic to output the k‑th element of the array.",40,"#include <iostream>
+
+int main() {
+    int n;
+    if (!(std::cin >> n)) return 0;
+    int* arr = new int[n];
+    for (int i = 0; i < n; ++i) {
+        std::cin >> arr[i];
+    }
+    int k;
+    std::cin >> k;
+    int* p = arr;               // pointer to the first element
+    int value = *(p + k);       // pointer arithmetic: move k elements forward
+    std::cout << value;
+    delete[] arr;
+    return 0;
+}
+","[{""input"":""5\n10 20 30 40 50\n3"",""output"":""40"",""explanation"":""The array is [10, 20, 30, 40, 50]; k = 3 refers to the fourth element, which is 40.""},{""input"":""4\n-1 0 1 2\n0"",""output"":""-1"",""explanation"":""k = 0 selects the first element of the array, which is -1.""}]","When you add 1 to an int* it advances by sizeof(int) bytes, so pointer arithmetic automatically respects the element size.",true
+Pointers and Dynamic Memory,Pointers to Objects,"Pointers to objects let you work with dynamically allocated class instances using the arrow (->) operator. This subtopic shows how to allocate an object with new, access its members through a pointer, and correctly release the memory.","Write a program that reads the length and width of a rectangle, creates a Rectangle object dynamically, and prints its area using a pointer to the object.",The program prints the area of the rectangle as an integer.,"#include <iostream>
+
+class Rectangle {
+public:
+    int length;
+    int width;
+    Rectangle(int l, int w) : length(l), width(w) {}
+    int area() const { return length * width; }
+};
+
+int main() {
+    int l, w;
+    std::cin >> l >> w;
+    Rectangle* ptr = new Rectangle(l, w);
+    std::cout << ptr->area();
+    delete ptr;
+    return 0;
+}","[{""input"":""5 3"",""output"":""15"",""explanation"":""Length 5 and width 3 give an area of 5*3 = 15.""},{""input"":""7 4"",""output"":""28"",""explanation"":""Length 7 and width 4 give an area of 7*4 = 28.""}]",Use the -> operator to access members of an object through a pointer; always delete the object to avoid memory leaks.,true
+Pointers and Dynamic Memory,"Smart Pointers (unique_ptr, shared_ptr, weak_ptr)","Smart pointers automate memory management by ensuring proper destruction of dynamically allocated objects. unique_ptr provides exclusive ownership, shared_ptr enables reference‑counted shared ownership, and weak_ptr offers a non‑owning reference to a shared_ptr.","Read an integer n, store it in a unique_ptr, create a shared_ptr holding 2*n, obtain a weak_ptr from the shared_ptr, and print the values held by the unique_ptr and the weak_ptr.",5 10,"#include <iostream>
+#include <memory>
+
+int main() {
+    int n;
+    if(!(std::cin >> n)) return 0;
+    // exclusive ownership
+    std::unique_ptr<int> uptr = std::make_unique<int>(n);
+    // shared ownership
+    std::shared_ptr<int> sptr = std::make_shared<int>(n * 2);
+    // non‑owning reference
+    std::weak_ptr<int> wptr = sptr;
+    int weakValue = 0;
+    if (auto locked = wptr.lock()) {
+        weakValue = *locked;
+    }
+    std::cout << *uptr << "" "" << weakValue;
+    return 0;
+}
+","[{""input"":""5"",""output"":""5 10"",""explanation"":""unique_ptr holds 5, shared_ptr (and thus weak_ptr) holds 10; both values are printed.""},{""input"":""0"",""output"":""0 0"",""explanation"":""Both pointers store 0, so the output is \""0 0\"".""}]","unique_ptr cannot be copied, only moved; shared_ptr uses a reference count that is increased on copy; weak_ptr does not affect the reference count and must be locked to access the object safely.",true
+Strings,C-Style Strings (char arrays),"C‑Style strings are arrays of characters terminated by a null character ('\0'). They are the original way to handle text in C and C++, requiring manual management of size and termination.",Read a single word (no spaces) into a char array and output its length without using any library functions like strlen.,The program should print only the integer length of the entered word.,"#include <iostream>
+int main() {
+    char str[101];
+    std::cin >> str;
+    int len = 0;
+    while (str[len] != '\0') {
+        ++len;
+    }
+    std::cout << len;
+    return 0;
+}
+","[{""input"":""Hello"",""output"":""5"",""explanation"":""The word \""Hello\"" contains 5 characters, so the program prints 5.""},{""input"":""Programming"",""output"":""11"",""explanation"":""The word \""Programming\"" has 11 characters; the program correctly counts and prints 11.""}]",Always ensure the array is large enough for the expected input plus the terminating '\0'. Forgetting the null terminator can cause undefined behavior.,true
+Strings,std::string Class,"The std::string class offers a flexible way to handle text in C++. It manages dynamic memory automatically, supports common operations like concatenation, comparison, and provides many useful member functions for manipulation.",Read a single word from standard input and print its characters in reverse order.,"If the input is ""hello"", the program should output ""olleh"".","#include <iostream>
+#include <algorithm>
+#include <string>
+
+int main() {
+    std::string s;
+    if(!(std::cin >> s)) return 0;
+    std::reverse(s.begin(), s.end());
+    std::cout << s;
+    return 0;
+}","[{""input"":""hello"",""output"":""olleh"",""explanation"":""The word \""hello\"" is reversed to \""olleh\"".""},{""input"":""OpenAI"",""output"":""IAnepO"",""explanation"":""The word \""OpenAI\"" is reversed to \""IAnepO\"".""}]","std::string stores characters contiguously, provides .size() for length, and works seamlessly with standard algorithms like std::reverse.",true
+Strings,"String Functions (length, substr, find, etc.)","This subtopic covers common C++ string member functions such as length(), substr(), and find(). These functions let you query a string’s size, extract portions of it, and locate characters or substrings.","Given a single line string S, output its length, the first half of S (floor of length/2 characters), and the 0‑based index of the first occurrence of the character 'z' (or -1 if not present).","For input ""amazingly"" the program should print:
+9
+amaz
+4","#include <iostream>
+#include <string>
+
+int main() {
+    std::string s;
+    std::getline(std::cin, s);
+    std::size_t len = s.length();
+    std::size_t half = len / 2;
+    std::string firstHalf = s.substr(0, half);
+    std::size_t pos = s.find('z');
+    if (pos == std::string::npos) {
+        std::cout << len << ""\n"" << firstHalf << ""\n"" << -1;
+    } else {
+        std::cout << len << ""\n"" << firstHalf << ""\n"" << pos;
+    }
+    return 0;
+}","[{""input"":""hello"",""output"":""5\nhe\n-1"",""explanation"":""Length is 5, first half (floor(5/2)=2) is \""he\"", and there is no 'z' so the index is -1.""},{""input"":""amazingly"",""output"":""9\namaz\n4"",""explanation"":""Length is 9, first half (floor(9/2)=4) is \""amaz\"", and the first 'z' appears at position 4.""}]","Use length() to get size, substr(pos, len) to extract a segment, and find(ch) which returns npos when the character is absent.",false
+Strings,String Concatenation and Comparison,"String concatenation combines two strings into one, while comparison checks if two strings have the same sequence of characters. In C++, the '+' operator concatenates std::string objects and the '==' operator tests for equality.","Read two words, print their concatenation on one line and then print ""Equal"" if the original words are identical or ""Not Equal"" otherwise.","ConcatenatedString
+EqualOrNotEqual","#include <iostream>
+#include <string>
+
+int main() {
+    std::string s1, s2;
+    std::cin >> s1 >> s2;
+    std::string concatenated = s1 + s2;
+    std::cout << concatenated << std::endl;
+    if (s1 == s2) {
+        std::cout << ""Equal"";
+    } else {
+        std::cout << ""Not Equal"";
+    }
+    return 0;
+}","[{""input"":""Hello World"",""output"":""HelloWorld\nNot Equal"",""explanation"":""The two inputs differ, so they are concatenated to \""HelloWorld\"" and the comparison yields \""Not Equal\"".""},{""input"":""abc abc"",""output"":""abcabc\nEqual"",""explanation"":""Both inputs are identical; after concatenation the result is \""abcabc\"" and the equality test prints \""Equal\"".""}]","Use '+' for concatenating std::string objects and '==' to compare them. Both operators work directly with std::string, no need for C‑style functions.",true
+File Handling,"ifstream, ofstream, fstream","The C++ standard library provides three file stream classes: ifstream for reading files, ofstream for writing files, and fstream for both reading and writing. They behave like standard streams, allowing you to use >> and << operators to process data from or to files.","Write a program that reads the name of a text file from standard input, opens the file with ifstream, reads all integer values, computes their sum, writes the sum to a file named ""output.txt"" using ofstream, and finally prints the sum to the console.","The program should print only the computed sum (e.g., ""60""). The file ""output.txt"" must contain the same sum.","#include <iostream>
+#include <fstream>
+#include <string>
+
+int main() {
+    std::string filename;
+    if (!(std::cin >> filename)) return 0;
+
+    std::ifstream inFile(filename);
+    if (!inFile) {
+        // If the file cannot be opened, print 0 as sum (or could exit silently)
+        std::cout << 0;
+        return 0;
+    }
+
+    long long sum = 0;
+    long long value;
+    while (inFile >> value) {
+        sum += value;
+    }
+    inFile.close();
+
+    std::ofstream outFile(""output.txt"");
+    if (outFile) {
+        outFile << sum;
+    }
+    outFile.close();
+
+    std::cout << sum;
+    return 0;
+}
+","[{""input"":""numbers.txt"",""output"":""60"",""explanation"":""The file \""numbers.txt\"" contains \""10 20 30\"". The program reads these three integers, computes 10+20+30 = 60, writes 60 to \""output.txt\"", and prints 60.""},{""input"":""vals.txt"",""output"":""9"",""explanation"":""The file \""vals.txt\"" contains \""5\\n-3\\n7\"" (each number on a separate line). The sum is 5 + (-3) + 7 = 9, which is written to \""output.txt\"" and printed.""}]","Use ifstream for input-only files, ofstream for output-only files, and fstream when you need both read and write capabilities on the same file.",false
+File Handling,Reading and Writing Text Files,"This subtopic covers how to open, read from, and write to text files using C++ file streams. It demonstrates storing data in a file, retrieving it, and processing the contents.","Write a program that reads a sequence of integers from standard input, saves them to a file named ""numbers.txt"", then reads the numbers back, computes their sum, writes the sum to ""sum.txt"", and finally prints the sum to the console.","The program should output only the computed sum (e.g., ""15""). No additional prompts or text should be printed.","#include <iostream>
+#include <fstream>
+#include <vector>
+
+int main() {
+    std::vector<int> numbers;
+    int value;
+    // Read integers from standard input
+    while (std::cin >> value) {
+        numbers.push_back(value);
+    }
+
+    // Write the numbers to a text file
+    std::ofstream outFile(""numbers.txt"");
+    for (size_t i = 0; i < numbers.size(); ++i) {
+        outFile << numbers[i];
+        if (i + 1 < numbers.size()) outFile << ' ';
+    }
+    outFile.close();
+
+    // Read the numbers back and calculate the sum
+    std::ifstream inFile(""numbers.txt"");
+    long long sum = 0;
+    while (inFile >> value) {
+        sum += value;
+    }
+    inFile.close();
+
+    // Write the sum to another file
+    std::ofstream sumFile(""sum.txt"");
+    sumFile << sum;
+    sumFile.close();
+
+    // Output the sum
+    std::cout << sum;
+    return 0;
+}
+","[{""input"":""1 2 3 4 5"",""output"":""15"",""explanation"":""The program writes \""1 2 3 4 5\"" to numbers.txt, reads them back, computes 1+2+3+4+5 = 15, writes 15 to sum.txt, and prints 15.""},{""input"":""10\\n20\\n30"",""output"":""60"",""explanation"":""Numbers are stored as \""10 20 30\"" in numbers.txt, the sum 10+20+30 = 60 is written to sum.txt and printed.""}]",Always close file streams (or let destructors handle it) to ensure data is flushed. Use ios::app to append without overwriting existing content.,false
+File Handling,Binary Files,"Binary files store data in raw byte format without any translation, making them suitable for preserving exact memory representations. In C++, binary I/O is performed using file streams opened with the ios::binary flag, allowing you to write and read primitive types directly.","Write a program that reads an integer N followed by N integers, stores them in a binary file named ""data.bin"", then reads the numbers back from the file and prints their sum.",The sum of the N integers.,"#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main(){\n    int n;\n    if(!(cin >> n)) return 0;\n    ofstream out(\""data.bin\"", ios::binary);\n    for(int i = 0; i < n; ++i){\n        int x;\n        cin >> x;\n        out.write(reinterpret_cast<char*>(&x), sizeof(x));\n    }\n    out.close();\n    ifstream in(\""data.bin\"", ios::binary);\n    long long sum = 0;\n    for(int i = 0; i < n; ++i){\n        int x;\n        in.read(reinterpret_cast<char*>(&x), sizeof(x));\n        sum += x;\n    }\n    in.close();\n    cout << sum;\n    return 0;\n}\n","[{""input"":""5\n1 2 3 4 5\n"",""output"":""15"",""explanation"":""Writes five integers to a binary file and reads them back; their sum is 15.""},{""input"":""3\n10 20 30\n"",""output"":""60"",""explanation"":""Sum of the three numbers stored in the binary file.""}]","Always open files with ios::binary for binary I/O, and use the same data type sizes when writing and reading to avoid corruption.",false
+Exception Handling,"try, catch, throw","The try block contains code that may generate an exception. If an exception occurs, control is transferred to the matching catch block, where the error can be handled. The throw statement is used to signal an exceptional condition by raising an exception object.","Read an integer from standard input. If the integer is negative, throw an exception and catch it to print an error message; otherwise, print the square of the number.","For a positive input, the program prints ""Square: <value>"". For a negative input, it prints ""Error: Negative number"".","#include <iostream>
+
+int main() {
+    int n;
+    if(!(std::cin >> n)) return 0;
+    try {
+        if(n < 0) {
+            throw n;
+        }
+        std::cout << ""Square: "" << n * n;
+    } catch(int) {
+        std::cout << ""Error: Negative number"";
+    }
+    return 0;
+}
+","[{""input"":""5"",""output"":""Square: 25"",""explanation"":""5 is non‑negative, so the program computes 5*5 and prints the result.""},{""input"":""-3"",""output"":""Error: Negative number"",""explanation"":""-3 triggers the throw; the catch block handles it and prints the error message.""}]","Use throw to signal an error, try to enclose risky code, and catch to recover gracefully. The type of the thrown object must match the catch parameter.",true
+Exception Handling,Multiple Catch Blocks,"Multiple catch blocks let a program handle different exception types separately. By placing several catch clauses after a try block, each clause can respond to a specific exception, providing more precise error handling.","Write a program that reads two integers a and b, computes a / b, and uses multiple catch blocks to handle division by zero and invalid input.","If the second number is zero, prints ""Error: Division by zero""; if the input cannot be parsed as two integers, prints ""Error: Invalid input""; otherwise prints the integer result of a / b.","#include <iostream>
+#include <stdexcept>
+
+int main() {
+    try {
+        int a, b;
+        if(!(std::cin >> a >> b)) {
+            throw std::invalid_argument(""Invalid input"");
+        }
+        if(b == 0) {
+            throw std::runtime_error(""Division by zero"");
+        }
+        std::cout << a / b;
+    } catch(const std::runtime_error& e) {
+        std::cout << ""Error: "" << e.what();
+    } catch(const std::invalid_argument& e) {
+        std::cout << ""Error: "" << e.what();
+    } catch(...) {
+        std::cout << ""Error: Unknown exception"";
+    }
+    return 0;
+}","[{""input"":""10 0"",""output"":""Error: Division by zero"",""explanation"":""The divisor is zero, so the program throws a runtime_error and the corresponding catch block prints the specific error message.""},{""input"":""abc 5"",""output"":""Error: Invalid input"",""explanation"":""The first token cannot be read as an integer, causing an invalid_argument exception, which is caught and reported.""}]","Place the most specific catch blocks first; more general catches (e.g., catch(...)) should be last to avoid hiding earlier handlers.",true
+Exception Handling,Standard Exceptions,"Standard exceptions are predefined exception classes in the C++ Standard Library, such as std::out_of_range, std::invalid_argument, and std::runtime_error. They provide a uniform way to report common error conditions and can be caught using catch blocks.","Write a program that reads the size of a vector, its elements, and an index, then prints the element at that index. Use std::out_of_range to handle an invalid index.","Prints the element at the given index or the message ""Index out of range"" if the index is invalid.","#include <iostream>
+#include <vector>
+#include <stdexcept>
+
+int main() {
+    int n;
+    if(!(std::cin >> n)) return 0;
+    std::vector<int> v(n);
+    for(int i = 0; i < n; ++i) std::cin >> v[i];
+    int idx;
+    std::cin >> idx;
+    try {
+        if(idx < 0 || idx >= n) throw std::out_of_range(""Index out of range"");
+        std::cout << v[idx];
+    } catch(const std::out_of_range& e) {
+        std::cout << ""Index out of range"";
+    }
+    return 0;
+}","[{""input"":""5 10 20 30 40 50 2"",""output"":""30"",""explanation"":""The vector has 5 elements; index 2 refers to the third element, which is 30.""},{""input"":""3 1 2 3 5"",""output"":""Index out of range"",""explanation"":""The vector size is 3, so index 5 is invalid and triggers std::out_of_range.""}]","All standard exceptions inherit from std::exception, allowing e.what() to retrieve a descriptive message. Catch specific exceptions before a generic std::exception for finer-grained error handling.",true
+Exception Handling,Custom Exceptions,"Custom exceptions let you define error types that describe specific failure conditions in your program. By inheriting from std::exception and overriding what(), you can provide clear messages and catch them separately from built‑in exceptions.","Write a program that reads two integers a and b, prints a/b, and throws a custom DivideByZero exception when b is zero.","Result: 5   // for input 10 2
+Error: Division by zero   // for input 7 0","#include <iostream>
+#include <exception>
+
+class DivideByZero : public std::exception {
+public:
+    const char* what() const noexcept override {
+        return ""Division by zero"";
+    }
+};
+
+int main() {
+    int a, b;
+    if (!(std::cin >> a >> b)) return 0;
+    try {
+        if (b == 0) {
+            throw DivideByZero();
+        }
+        int result = a / b;
+        std::cout << ""Result: "" << result;
+    } catch (const DivideByZero& e) {
+        std::cout << ""Error: "" << e.what();
+    }
+    return 0;
+}","[{""input"":""10 2"",""output"":""Result: 5"",""explanation"":""Both numbers are valid; division proceeds normally.""},{""input"":""7 0"",""output"":""Error: Division by zero"",""explanation"":""Denominator is zero, so the custom DivideByZero exception is thrown and caught.""}]",Always inherit from std::exception for custom exceptions and override what() to supply a helpful message; this makes them compatible with standard catch blocks.,true

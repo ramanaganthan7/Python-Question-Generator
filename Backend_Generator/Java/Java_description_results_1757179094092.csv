@@ -1,0 +1,1691 @@
+topic,subtopic,description,example_question,expected_output,solution,test_cases,note,test_result
+Java Basics,"Input and Output (Scanner, BufferedReader, System.out)","Java provides several ways to handle input and output. The Scanner class offers convenient methods for reading primitive types and strings from the console, while BufferedReader can be used for fast reading of text. System.out (especially System.out.println) is used to display results to the standard output.",Write a program that reads two integers from standard input and prints their sum.,The program prints a single line containing the sum of the two input integers.,"import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int sum = a + b;
+        System.out.println(sum);
+        sc.close();
+    }
+}","[{""input"":""3 5"",""output"":""8"",""explanation"":""3 + 5 equals 8, which is printed on a single line.""},{""input"":""10 -4"",""output"":""6"",""explanation"":""10 plus -4 equals 6, which is printed on a single line.""}]","Use Scanner for simple console input; BufferedReader is faster for large data but requires handling IOException. Always print only the result, not prompts.",true
+Java Basics,Comments,Comments are annotations that the Java compiler ignores. Java provides single‑line comments using // and multi‑line comments enclosed in /* … */. They are useful for documentation and temporarily disabling code.,Write a program that reads an integer from standard input and prints the same integer. Include at least one single‑line comment and one multi‑line comment in your source code.,"The integer that was read, printed on a single line.","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        // Create a Scanner to read from standard input
+        Scanner scanner = new Scanner(System.in);
+        /* Read the integer value. The comment above explains the purpose
+           of the scanner object. */
+        int n = scanner.nextInt();
+        // Output the read value
+        System.out.println(n);
+        scanner.close();
+    }
+}","[{""input"":""7"",""output"":""7"",""explanation"":""The program reads the integer 7 and prints it unchanged.""},{""input"":""12345"",""output"":""12345"",""explanation"":""The program reads the integer 12345 and prints it unchanged.""}]",Comments do not affect program execution; they are stripped out during compilation. Use // for short notes and /* … */ for longer explanations or to comment out blocks of code.,true
+Java Basics,"Keywords, Identifiers, Constants","Keywords are reserved words that have special meaning in Java, such as `final` used to declare constants. Identifiers are names given to variables, classes, and methods following naming rules. Constants are variables declared with the `final` keyword whose values cannot be changed after initialization.",Write a program that reads an integer radius from standard input and prints the area of a circle using the constant PI = 3.14159.,"The program prints the computed area as a double value (e.g., 78.53975 for radius 5).","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int radius = scanner.nextInt();
+        final double PI = 3.14159; // constant declaration using the keyword final
+        double area = PI * radius * radius; // identifier names follow Java naming rules
+        System.out.println(area);
+    }
+}","[{""input"":""5"",""output"":""78.53975"",""explanation"":""Area = 3.14159 * 5 * 5 = 78.53975, printed as a double.""},{""input"":""0"",""output"":""0.0"",""explanation"":""Any radius of 0 results in an area of 0.0.""}]","Use `final` to create immutable constants. Identifier names must start with a letter, underscore, or dollar sign and cannot be a Java keyword.",true
+Java Basics,Variables and Scope,"Variables in Java exist at different levels such as class (static), method parameters, and block-local. A variable declared in an inner scope can hide a variable with the same name from an outer scope, a concept called shadowing.",A class contains a static integer x initialized to 5. Write a program that reads an integer from standard input into a local variable also named x and prints the sum of the local x and the static x.,The program prints a single integer – the sum of the input value and 5.,"import java.util.Scanner;
+
+public class TempSolution {
+    static int x = 5;
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int x = sc.nextInt(); // local variable shadows the static field
+        int sum = x + TempSolution.x;
+        System.out.println(sum);
+        sc.close();
+    }
+}","[{""input"":""3"",""output"":""8"",""explanation"":""Local x = 3, static x = 5, sum = 8.""},{""input"":""10"",""output"":""15"",""explanation"":""Local x = 10, static x = 5, sum = 15.""}]",Reusing a variable name in a nested scope hides the outer variable; always be aware which version is being accessed.,true
+Java Basics,"Data Types (int, float, char, double, boolean)","Java provides several primitive data types to represent simple values. The most common are int for whole numbers, float and double for decimal numbers, char for single characters, and boolean for true/false values.","Write a program that reads an int, a float, a char, a double, and a boolean from standard input and prints each value on a separate line in the same order.","The program should output the entered values, each on its own line, preserving the original order (int, float, char, double, boolean).","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int i = sc.nextInt();
+        float f = sc.nextFloat();
+        char c = sc.next().charAt(0);
+        double d = sc.nextDouble();
+        boolean b = sc.nextBoolean();
+        System.out.println(i);
+        System.out.println(f);
+        System.out.println(c);
+        System.out.println(d);
+        System.out.println(b);
+        sc.close();
+    }
+}","[{""input"":""10 3.14 A 2.718 true"",""output"":""10\n3.14\nA\n2.718\ntrue"",""explanation"":""The program reads the five values and prints them exactly as they were entered, each on a new line.""},{""input"":""-5 -0.5 z -100.0 false"",""output"":""-5\n-0.5\nz\n-100.0\nfalse"",""explanation"":""Negative numbers and a different character are handled correctly; the output mirrors the input order.""}]","Remember that float literals need an 'f' suffix when written as literals, but Scanner handles input without it. Use charAt(0) to extract a single character from the next token.",true
+Java Basics,Type Conversion and Casting,"Type conversion allows Java to automatically convert compatible primitive types, while casting is used for explicit conversion between incompatible or larger to smaller types. Understanding how and when to cast prevents data loss and runtime errors.","Read an integer and a double from input, cast the double to int, add them, and print the result.",10,"public class TempSolution {
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        int intVal = sc.nextInt();
+        double doubleVal = sc.nextDouble();
+        int casted = (int) doubleVal;
+        int sum = intVal + casted;
+        System.out.println(sum);
+        sc.close();
+    }
+}","[{""input"":""7 3.9"",""output"":""10"",""explanation"":""Double 3.9 cast to int becomes 3; 7 + 3 = 10.""},{""input"":""12 5.6"",""output"":""17"",""explanation"":""Double 5.6 cast to int becomes 5; 12 + 5 = 17.""}]",Casting truncates the fractional part; use explicit casting to convert from larger to smaller primitive types.,true
+Operators,Arithmetic Operators,"Arithmetic operators perform basic mathematical calculations on primitive numeric types. They include addition (+), subtraction (-), multiplication (*), division (/), and modulus (%), each following Java's operator precedence rules.","Write a program that reads two integers a and b, then prints the sum, difference, product, integer quotient, and remainder of a divided by b, each on a separate line.","For input ""15 4"" the program should output:
+19
+11
+60
+3
+3","public class TempSolution {
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        System.out.println(a + b);
+        System.out.println(a - b);
+        System.out.println(a * b);
+        System.out.println(a / b);
+        System.out.println(a % b);
+    }
+}","[{""input"":""15 4"",""output"":""19\n11\n60\n3\n3"",""explanation"":""Sum=15+4=19, Difference=15-4=11, Product=15*4=60, Quotient=15/4=3 (integer division), Remainder=15%4=3.""},{""input"":""7 2"",""output"":""9\n5\n14\n3\n1"",""explanation"":""Sum=7+2=9, Difference=7-2=5, Product=7*2=14, Quotient=7/2=3, Remainder=7%2=1.""}]","Division (/) with integers discards the fractional part, while modulus (%) yields the remainder after integer division.",true
+Operators,Relational Operators,"Relational operators compare two operands and produce a boolean result (true or false). In Java, the operators are >, <, ==, !=, >=, and <=. They are commonly used in conditional statements and loops to control program flow.","Write a program that reads two integers and prints the result of each relational operator ( >, <, ==, !=, >=, <= ) applied to them, each on a separate line.","false
+true
+false
+true
+false
+true","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        System.out.println(a > b);
+        System.out.println(a < b);
+        System.out.println(a == b);
+        System.out.println(a != b);
+        System.out.println(a >= b);
+        System.out.println(a <= b);
+    }
+}","[{""input"":""5 10"",""output"":""false\ntrue\nfalse\ntrue\nfalse\ntrue"",""explanation"":""a = 5, b = 10; a>b is false, a<b is true, a==b false, a!=b true, a>=b false, a<=b true.""},{""input"":""20 20"",""output"":""false\nfalse\ntrue\nfalse\ntrue\ntrue"",""explanation"":""a = 20, b = 20; both numbers are equal, so only equality and >=, <= are true.""}]",Relational operators return boolean values and are essential for making decisions in if‑else statements and loops.,true
+Operators,Logical Operators,"Logical operators combine boolean expressions. In Java, && (AND) requires both operands to be true, || (OR) requires at least one true, and ! (NOT) inverts a boolean value. They are essential for controlling program flow based on multiple conditions.","Read three integers a, b and c. Print true if the numbers are in strictly increasing order (a < b < c) or strictly decreasing order (a > b > c); otherwise print false.",true if the numbers are strictly increasing or decreasing; otherwise false,"import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+        boolean result = (a > b && b > c) || (a < b && b < c);
+        System.out.println(result);
+    }
+}","[{""input"":""5 3 1"",""output"":""true"",""explanation"":""5 > 3 and 3 > 1, so the numbers are strictly decreasing; the expression evaluates to true.""},{""input"":""1 2 3"",""output"":""true"",""explanation"":""1 < 2 and 2 < 3, so the numbers are strictly increasing; the expression evaluates to true.""},{""input"":""3 5 2"",""output"":""false"",""explanation"":""The numbers are neither strictly increasing nor strictly decreasing; the expression evaluates to false.""}]","&& has higher precedence than ||, so parentheses are often needed to express the intended logic clearly.",true
+Operators,Assignment Operators,"Assignment operators combine an operation with assignment in a single step, such as +=, -=, *=, /=, and %=. They simplify code by updating a variable based on its current value and another operand.",Read two integers a and b. Update a with a += b and then update b with b *= 2. Print the new values of a and b separated by a space.,8 6,"import java.util.*;\n\npublic class TempSolution {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        a += b;\n        b *= 2;\n        System.out.println(a + \"" \"" + b);\n    }\n}","[{""input"":""5 3"",""output"":""8 6"",""explanation"":""a becomes 5+3=8; b becomes 3*2=6; the program prints \""8 6\"".""},{""input"":""10 -2"",""output"":""8 -4"",""explanation"":""a becomes 10+(-2)=8; b becomes -2*2=-4; the program prints \""8 -4\"".""}]","Compound assignment operators first evaluate the right‑hand side, then assign the result, which can affect side‑effects in more complex expressions.",false
+Operators,Increment and Decrement,"The increment (++) and decrement (--) operators increase or decrease a variable's value by one. They can be used in prefix form (e.g., ++x) which changes the value before the expression is evaluated, or postfix form (e.g., x--) which changes the value after evaluation.","Read an integer n. Apply the prefix increment operator to n and store the result in a. Then apply the postfix decrement operator to n and store the result in b. Finally, print a, b, and the current value of n, each on a separate line.","For input 5 the program should output:
+6
+6
+5","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int a = ++n; // prefix increment
+        int b = n--; // postfix decrement
+        System.out.println(a);
+        System.out.println(b);
+        System.out.println(n);
+        sc.close();
+    }
+}","[{""input"":""5"",""output"":""6\n6\n5"",""explanation"":""n becomes 6 after ++n, a = 6. Then b = n-- stores 6, and n becomes 5. Final n is 5.""},{""input"":""-1"",""output"":""0\n0\n-1"",""explanation"":""++n changes -1 to 0, a = 0. b = n-- stores 0, then n becomes -1. Final n is -1.""}]",Prefix changes the variable before the expression is used; postfix changes it after. Choose the form based on when you need the updated value.,true
+Operators,Bitwise Operators,"Bitwise operators allow direct manipulation of individual bits of integer types. They include AND (&), OR (|), XOR (^), NOT (~) and shift operators (<<, >>, >>>).","Given an integer n, write a program that prints the number of 1‑bits in its binary representation using bitwise operators.",The program should output a single integer representing the count of set bits.,"public class TempSolution {
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        int n = sc.nextInt();
+        int count = 0;
+        while (n != 0) {
+            count += n & 1;
+            n >>>= 1;
+        }
+        System.out.println(count);
+    }
+}","[{""input"":""13"",""output"":""3"",""explanation"":""13 in binary is 1101, which contains three 1‑bits.""},{""input"":""0"",""output"":""0"",""explanation"":""0 has no set bits.""}]","Bitwise operations are fast and often used in low‑level programming, masks, and performance‑critical code.",true
+Operators,Conditional (Ternary) Operator,"The conditional (ternary) operator provides a concise way to select one of two values based on a boolean expression. Its syntax is condition ? valueIfTrue : valueIfFalse, allowing simple if‑else logic to be written in a single line.","Read an integer from standard input and print ""Even"" if it is divisible by 2, otherwise print ""Odd"", using the ternary operator.",Even,"import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        String result = (n % 2 == 0) ? ""Even"" : ""Odd"";
+        System.out.println(result);
+        sc.close();
+    }
+}","[{""input"":""4"",""output"":""Even"",""explanation"":""4 is divisible by 2, so the condition (n % 2 == 0) is true and the ternary operator yields \""Even\"".""},{""input"":""7"",""output"":""Odd"",""explanation"":""7 is not divisible by 2, so the condition is false and the ternary operator yields \""Odd\"".""}]",Use the ternary operator for simple two‑branch decisions; it improves readability when the logic fits on one line.,true
+Operators,instanceof Operator,"The instanceof operator checks whether an object is an instance of a specific class or interface at runtime. It returns true if the object can be cast to the given type, otherwise false. It is useful for safe type casting and polymorphic behavior.","Write a program that reads an integer n. If n is even, create an Integer object with value n; otherwise create a Double object with value n + 0.5. Use the instanceof operator to determine whether the created object is an instance of Number and of Integer, and print the results.","For input 4 the program should output:
+true
+true
+For input 3 the program should output:
+true
+false","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) {
+            sc.close();
+            return;
+        }
+        int n = sc.nextInt();
+        Object obj;
+        if (n % 2 == 0) {
+            obj = Integer.valueOf(n);
+        } else {
+            obj = Double.valueOf(n + 0.5);
+        }
+        boolean isNumber = obj instanceof Number;
+        boolean isInteger = obj instanceof Integer;
+        System.out.println(isNumber);
+        System.out.println(isInteger);
+        sc.close();
+    }
+}","[{""input"":""4"",""output"":""true\ntrue"",""explanation"":""4 is even, so an Integer object is created. It is an instance of Number (true) and also of Integer (true).""},{""input"":""3"",""output"":""true\nfalse"",""explanation"":""3 is odd, so a Double object is created. It is an instance of Number (true) but not of Integer (false).""}]","instanceof returns false for null references and checks the actual runtime type, not the reference type.",true
+Control Flow,"if, else if, else","The if‑else statement enables conditional execution of code blocks based on boolean expressions. Using else if allows checking multiple exclusive conditions sequentially, while else provides a fallback when none of the prior conditions match.","Read an integer from standard input and print ""Positive"" if it is greater than zero, ""Negative"" if it is less than zero, or ""Zero"" if it equals zero.","The program prints either Positive, Negative, or Zero depending on the input value.","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        if (n > 0) {
+            System.out.println(""Positive"");
+        } else if (n < 0) {
+            System.out.println(""Negative"");
+        } else {
+            System.out.println(""Zero"");
+        }
+        sc.close();
+    }
+}","[{""input"":""5"",""output"":""Positive"",""explanation"":""5 is greater than zero, so the first branch of the if‑else chain is taken.""},{""input"":""-3"",""output"":""Negative"",""explanation"":""-3 is less than zero, so the else‑if branch is executed.""},{""input"":""0"",""output"":""Zero"",""explanation"":""The value equals zero, none of the previous conditions are true, so the else block runs.""}]","Only one branch of an if‑else‑if chain runs; conditions are evaluated from top to bottom, and the else block is optional but useful for handling all remaining cases.",true
+Control Flow,Nested if,"Nested if statements allow you to place an if‑else block inside another if or else block, enabling multi‑level decision making. They are useful when a decision depends on more than one condition evaluated sequentially.","Read an integer from standard input. If the number is positive, print ""Positive Even"" if it is even or ""Positive Odd"" if it is odd. If the number is zero, print ""Zero"". If the number is negative, print ""Negative"".",For input 5 the program prints: Positive Odd,"import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        if (n > 0) {
+            if (n % 2 == 0) {
+                System.out.println(""Positive Even"");
+            } else {
+                System.out.println(""Positive Odd"");
+            }
+        } else if (n == 0) {
+            System.out.println(""Zero"");
+        } else {
+            System.out.println(""Negative"");
+        }
+    }
+}","[{""input"":""5"",""output"":""Positive Odd"",""explanation"":""5 is greater than 0, so the outer if is true; 5 % 2 != 0, so the inner else prints \""Positive Odd\"".""},{""input"":""-2"",""output"":""Negative"",""explanation"":""-2 is not greater than 0 and not equal to 0, so the outer else branch executes, printing \""Negative\"".""}]",Only the innermost condition is evaluated when the outer condition is true; otherwise the else part of the outer if runs.,true
+Control Flow,"switch Case (String, Enum support)","The switch statement in Java can evaluate String values (since Java 7) and enum constants, providing a clean alternative to long if‑else chains. This example demonstrates classifying a day name as a weekday or weekend using a String‑based switch.","Read a day name (e.g., Monday) and print ""Weekday"" if it is Monday‑Friday, ""Weekend"" if it is Saturday or Sunday, otherwise print ""Invalid day"".",Weekday,"import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String day = sc.nextLine().trim();
+        String result;
+        switch (day.toLowerCase()) {
+            case ""monday"":
+            case ""tuesday"":
+            case ""wednesday"":
+            case ""thursday"":
+            case ""friday"":
+                result = ""Weekday"";
+                break;
+            case ""saturday"":
+            case ""sunday"":
+                result = ""Weekend"";
+                break;
+            default:
+                result = ""Invalid day"";
+        }
+        System.out.println(result);
+    }
+}","[{""input"":""Monday"",""output"":""Weekday"",""explanation"":""Monday is a weekday, so the program prints \""Weekday\"".""},{""input"":""Sunday"",""output"":""Weekend"",""explanation"":""Sunday is a weekend day, so the program prints \""Weekend\"".""}]","Switch can directly work with String (since Java 7) and with enums, making code clearer than multiple if‑else statements.",true
+Control Flow,"Loops (for, while, do-while, for-each)","Loops allow repetitive execution of a block of code. Java provides several loop constructs such as for, while, do-while, and the enhanced for-each loop to iterate over ranges or collections.","Write a program that reads an integer N and prints the numbers from 1 to N (inclusive), each on its own line.","For example, if N = 5 the program should output:
+1
+2
+3
+4
+5","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        for (int i = 1; i <= n; i++) {
+            System.out.println(i);
+        }
+        sc.close();
+    }
+}","[{""input"":""5"",""output"":""1\n2\n3\n4\n5"",""explanation"":""The program prints numbers from 1 up to 5, each on a separate line.""},{""input"":""1"",""output"":""1"",""explanation"":""With N = 1 the loop runs once, printing only the number 1.""}]","Use a for loop when the number of iterations is known. While and do-while are handy for condition‑driven loops, and for-each simplifies iterating over arrays or collections.",true
+Control Flow,"Loop Control (break, continue)","Loop control statements like break and continue allow you to alter the normal flow of loops. break exits the loop immediately, while continue skips the current iteration and proceeds with the next one.","Write a program that reads integers (one per line) until a negative integer is encountered. While reading, ignore any numbers that are multiples of 3. After the loop ends, output the sum of the remaining numbers.",9,"public class TempSolution {
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        int sum = 0;
+        while (true) {
+            if (!sc.hasNextInt()) {
+                break;
+            }
+            int n = sc.nextInt();
+            if (n < 0) {
+                break; // stop reading when a negative number appears
+            }
+            if (n % 3 == 0) {
+                continue; // skip multiples of 3
+            }
+            sum += n;
+        }
+        System.out.println(sum);
+    }
+}","[{""input"":""5\n6\n9\n4\n-1\n"",""output"":""9\n"",""explanation"":""Numbers read: 5,6,9,4. 6 and 9 are multiples of 3 and are skipped. Sum = 5 + 4 = 9. Loop stops at -1.""},{""input"":""10\n12\n15\n7\n2\n-5\n"",""output"":""19\n"",""explanation"":""12 and 15 are multiples of 3 and are ignored. Sum = 10 + 7 + 2 = 19. Loop stops when -5 is read.""}]","Use break to exit a loop early (e.g., upon a sentinel value) and continue to skip specific iterations without terminating the loop.",true
+Methods,Defining and Calling Methods,"Methods allow you to encapsulate reusable code blocks. Defining a method specifies its name, parameters, return type, and body, while calling a method executes that code and optionally uses its returned value.","Define a method named `factorial` that takes an integer `n` and returns its factorial. In `main`, read an integer from standard input, call `factorial`, and print the result.","If the input is 5, the program should output:
+120","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        System.out.println(factorial(n));
+        sc.close();
+    }
+
+    private static long factorial(int n) {
+        if (n == 0) {
+            return 1;
+        }
+        return n * factorial(n - 1);
+    }
+}","[{""input"":""5"",""output"":""120"",""explanation"":""5! = 5 × 4 × 3 × 2 × 1 = 120""},{""input"":""0"",""output"":""1"",""explanation"":""By definition, 0! = 1""}]",A method must be declared before it is called (or the compiler must see its signature). Use `static` for methods accessed from `static main` without creating an object.,true
+Methods,Method Overloading,"Method overloading allows a class to have multiple methods with the same name but different parameter lists. The compiler determines which method to invoke based on the number, type, and order of arguments provided at the call site.","Write a program that demonstrates method overloading by providing two overloaded methods named 'multiply' – one that multiplies two integers and another that multiplies three integers. The program should read three integers a, b, c and print the result of multiply(a,b) and multiply(a,b,c) each on a new line.","The first line contains the product of a and b. The second line contains the product of a, b, and c.","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+        System.out.println(multiply(a, b));
+        System.out.println(multiply(a, b, c));
+    }
+
+    private static int multiply(int x, int y) {
+        return x * y;
+    }
+
+    private static int multiply(int x, int y, int z) {
+        return x * y * z;
+    }
+}","[{""input"":""2 3 4"",""output"":""6\n24"",""explanation"":""multiply(2,3) = 6 is printed first; multiply(2,3,4) = 24 is printed second.""},{""input"":""5 0 7"",""output"":""0\n0"",""explanation"":""Any multiplication involving 0 yields 0, so both results are 0.""}]","Overloaded methods must differ in parameter type, count, or order; the return type alone cannot distinguish them.",true
+Methods,Method Overriding,"Method overriding allows a subclass to provide a specific implementation of a method that is already defined in its superclass. The overridden method has the same name, return type, and parameters, enabling polymorphic behavior at runtime.","Write a program that reads an animal name (Dog, Cat, or any other) and prints the sound it makes using method overriding.","The program prints the overridden sound of the given animal (e.g., ""Woof"" for Dog, ""Meow"" for Cat, or ""Generic sound"" for unknown animals).","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String animal = sc.nextLine().trim();
+        Animal a;
+        if (animal.equalsIgnoreCase(""Dog"")) {
+            a = new Dog();
+        } else if (animal.equalsIgnoreCase(""Cat"")) {
+            a = new Cat();
+        } else {
+            a = new Animal();
+        }
+        a.sound();
+        sc.close();
+    }
+}
+
+class Animal {
+    void sound() {
+        System.out.println(""Generic sound"");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println(""Woof"");
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    void sound() {
+        System.out.println(""Meow"");
+    }
+}","[{""input"":""Dog"",""output"":""Woof"",""explanation"":""The input matches the Dog subclass, whose overridden sound() method prints \""Woof\"".""},{""input"":""Cat"",""output"":""Meow"",""explanation"":""The input matches the Cat subclass, whose overridden sound() method prints \""Meow\"".""},{""input"":""Elephant"",""output"":""Generic sound"",""explanation"":""No specific subclass matches, so the base class Animal's sound() method is used.""}]",Overriding requires the same method signature; using @Override helps catch mismatches at compile time.,true
+Methods,"Recursion (Factorial, Fibonacci, GCD)","Recursion allows a method to call itself to solve a problem by breaking it into smaller sub‑problems. In Java you can implement classic mathematical functions such as factorial, Fibonacci and greatest common divisor (GCD) using simple recursive definitions.","Write a program that reads an integer n, computes n! using recursion, computes the nth Fibonacci number using recursion, then reads two integers a and b and prints their GCD using recursion.",For the sample input\n5\n7\n48 18\nthe program should output:\n120\n13\n6,"import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        long nFact = sc.nextLong();   // for factorial
+        long nFib = sc.nextLong();    // for fibonacci
+        long a = sc.nextLong();       // first number for GCD
+        long b = sc.nextLong();       // second number for GCD
+        System.out.println(factorial(nFact));
+        System.out.println(fibonacci(nFib));
+        System.out.println(gcd(a, b));
+        sc.close();
+    }
+
+    private static long factorial(long n) {
+        if (n <= 1) {
+            return 1;
+        }
+        return n * factorial(n - 1);
+    }
+
+    private static long fibonacci(long n) {
+        if (n == 0) {
+            return 0;
+        }
+        if (n == 1) {
+            return 1;
+        }
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+
+    private static long gcd(long x, long y) {
+        if (y == 0) {
+            return x;
+        }
+        return gcd(y, x % y);
+    }
+}","[{""input"":""5\n7\n48 18\n"",""output"":""120\n13\n6\n"",""explanation"":""5! = 120, the 7th Fibonacci number (starting with 0,1) is 13, and GCD(48,18) = 6.""},{""input"":""0\n0\n100 25\n"",""output"":""1\n0\n25\n"",""explanation"":""0! is defined as 1, the 0th Fibonacci number is 0, and GCD(100,25) = 25.""}]",Recursive solutions are elegant but can cause stack overflow for very large inputs; consider iterative versions for production code.,true
+Methods,Pass by Value (Java mechanism),"Java always uses pass‑by‑value. When a primitive type is passed to a method, a copy of the value is made, so modifications inside the method do not affect the original variable. This can be demonstrated by attempting to swap two numbers inside a method and observing that the caller's variables stay unchanged.","Write a program that reads two integers, calls a method that tries to swap them, and then prints the integers after the method call. Explain why the printed values are the same as the input.","The program prints the two integers in the same order as they were entered, demonstrating that the values were not swapped.","import java.util.*;
+
+public class TempSolution {
+    // Attempts to swap the two parameters, but works on copies only
+    public static void swap(int x, int y) {
+        int temp = x;
+        x = y;
+        y = temp;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        swap(a, b); // values are passed by value, so a and b stay unchanged
+        System.out.println(a + "" "" + b);
+        sc.close();
+    }
+}","[{""input"":""5 10"",""output"":""5 10"",""explanation"":""swap receives copies of 5 and 10, swaps the copies, but a and b in main remain 5 and 10.""},{""input"":""-3 7"",""output"":""-3 7"",""explanation"":""Even with negative numbers, the method works on copies, so the original values are unchanged.""}]","Java never passes references themselves; objects are passed as copies of their reference values, while primitives are passed as copies of the actual value.",true
+Methods,Static Methods,Static methods belong to the class itself rather than any particular object. They can be called without creating an instance and can only directly access other static members. Use them for utility functions that do not depend on instance state.,Write a program that reads an integer n and prints the factorial of n using a static method.,120,"import java.util.Scanner;
+
+public class TempSolution {
+    public static long factorial(int n) {
+        if (n <= 1) return 1;
+        return n * factorial(n - 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        System.out.println(factorial(n));
+        sc.close();
+    }
+}","[{""input"":""5"",""output"":""120"",""explanation"":""5! = 5×4×3×2×1 = 120""},{""input"":""0"",""output"":""1"",""explanation"":""By definition, 0! = 1""}]",Static methods can be invoked using ClassName.methodName() and are ideal for operations that don't require object state.,true
+Object-Oriented Programming (OOP),Classes and Objects,"Classes and Objects allow you to define blueprints (classes) that encapsulate data and behavior, and then create concrete instances (objects) from those blueprints. A class declares fields, constructors, and methods, while an object holds its own state based on that definition.","Write a program that defines a class `Book` with fields `title` (String) and `pages` (int). Read a title and the number of pages from standard input, create a Book object, and print the information in the format: ""Title: <title>, Pages: <pages>"".","The program prints the book's title and page count exactly as: Title: <title>, Pages: <pages>","public class TempSolution {
+    static class Book {
+        String title;
+        int pages;
+        Book(String title, int pages) {
+            this.title = title;
+            this.pages = pages;
+        }
+    }
+
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        String title = sc.nextLine();
+        int pages = sc.nextInt();
+        Book b = new Book(title, pages);
+        System.out.println(""Title: "" + b.title + "", Pages: "" + b.pages);
+        sc.close();
+    }
+}","[{""input"":""Effective Java\n416\n"",""output"":""Title: Effective Java, Pages: 416"",""explanation"":""The program reads the title \""Effective Java\"" and page count 416, creates a Book object, and prints the formatted string.""},{""input"":""Clean Code\n464\n"",""output"":""Title: Clean Code, Pages: 464"",""explanation"":""The program reads the title \""Clean Code\"" and page count 464, creates a Book object, and prints the formatted string.""}]",A class defines the structure and behavior; an object is a specific instance with its own state. Use constructors to initialize fields when creating objects.,true
+Object-Oriented Programming (OOP),Constructors,"Constructors are special methods used to initialize new objects. They share the class name, have no return type, and can be overloaded to provide different ways of creating instances.","Create a class Person with a default constructor that sets name to ""Unknown"" and age to 0, and a parameterized constructor that accepts a name and age. Read a name and an integer age from standard input, instantiate a Person using the parameterized constructor, and print the details as ""Name: <name>, Age: <age>"".","Name: Alice, Age: 30","import java.util.*;
+
+public class TempSolution {
+    static class Person {
+        String name;
+        int age;
+        Person() {
+            this.name = ""Unknown"";
+            this.age = 0;
+        }
+        Person(String name, int age) {
+            this.name = name;
+            this.age = age;
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name = sc.nextLine();
+        int age = sc.nextInt();
+        Person p = new Person(name, age);
+        System.out.println(""Name: "" + p.name + "", Age: "" + p.age);
+    }
+}","[{""input"":""Alice\n30\n"",""output"":""Name: Alice, Age: 30"",""explanation"":""The program reads \""Alice\"" and 30, creates a Person with those values, and prints them.""},{""input"":""Bob\n0\n"",""output"":""Name: Bob, Age: 0"",""explanation"":""Even with age 0, the parameterized constructor stores the values and the output reflects them.""}]","A class can have multiple constructors (overloading). If no constructor is defined, Java provides a default no‑arg constructor automatically.",true
+Object-Oriented Programming (OOP),"Access Modifiers (public, private, protected, default)","Access modifiers control the visibility of classes, methods, and fields in Java. public members are accessible everywhere, private members only within the defining class, protected members within the same package and subclasses, and default (package‑private) members only within the same package.","If the program reads a name from input and prints the name using a public getter, a protected method, and a default method, what will be the output for the input ""Alice""?","Alice
+ProtectedInfo
+DefaultInfo","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name = sc.nextLine();
+        Person p = new Person(name);
+        System.out.println(p.getName());
+        System.out.println(p.getProtectedInfo());
+        System.out.println(p.getDefaultInfo());
+        sc.close();
+    }
+}
+
+class Person {
+    private String name;
+
+    public Person(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    protected String getProtectedInfo() {
+        return ""ProtectedInfo"";
+    }
+
+    String getDefaultInfo() {
+        return ""DefaultInfo"";
+    }
+}","[{""input"":""Alice"",""output"":""Alice\nProtectedInfo\nDefaultInfo"",""explanation"":""The public getter returns the entered name, the protected method returns a fixed string, and the default‑access method returns another fixed string.""},{""input"":""Bob"",""output"":""Bob\nProtectedInfo\nDefaultInfo"",""explanation"":""Same logic applies for any input name; only the public getter reflects the provided value.""}]","Use the appropriate modifier to expose only what is necessary: public for API, private for internal state, protected for inheritance, and default for package‑level sharing.",true
+Object-Oriented Programming (OOP),this Keyword,The `this` keyword in Java refers to the current object instance. It is commonly used to differentiate instance variables from parameters with the same name and to invoke other constructors. Understanding `this` helps avoid naming conflicts and improves code readability.,"Write a program that reads two integers, creates an object using a constructor that assigns the values to instance variables with the help of the `this` keyword, and then prints the stored values.",The program prints the two stored integer values separated by a single space.,"import java.util.Scanner;
+
+public class TempSolution {
+    static class Pair {
+        private int first;
+        private int second;
+
+        public Pair(int first, int second) {
+            this.first = first;   // 'this' distinguishes the instance variable from the parameter
+            this.second = second;
+        }
+
+        public void display() {
+            System.out.println(first + "" "" + second);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int a = scanner.nextInt();
+        int b = scanner.nextInt();
+        Pair p = new Pair(a, b);
+        p.display();
+        scanner.close();
+    }
+}","[{""input"":""5 7"",""output"":""5 7"",""explanation"":""The program reads 5 and 7, assigns them to the object's fields using `this`, and prints \""5 7\"".""},{""input"":""10 20"",""output"":""10 20"",""explanation"":""The program reads 10 and 20, stores them via `this` in the constructor, and outputs \""10 20\"".""}]",`this` always points to the current object; use it to resolve naming conflicts and to call another constructor with `this(...)`.,true
+Object-Oriented Programming (OOP),static Keyword,"The static keyword in Java allows members to belong to the class itself rather than any instance. Static methods can be called without creating an object, and static variables are shared across all instances of the class.",Write a program that reads an integer n and prints the nth Fibonacci number (0‑indexed) using a static method named fibonacci.,The program prints the nth Fibonacci number as a single integer.,"import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        System.out.println(fibonacci(n));
+        sc.close();
+    }
+
+    // Static method to compute the nth Fibonacci number iteratively
+    public static long fibonacci(int n) {
+        if (n <= 0) return 0;
+        if (n == 1) return 1;
+        long a = 0;
+        long b = 1;
+        long result = 0;
+        for (int i = 2; i <= n; i++) {
+            result = a + b;
+            a = b;
+            b = result;
+        }
+        return result;
+    }
+}","[{""input"":""0"",""output"":""0"",""explanation"":""The 0th Fibonacci number is defined as 0.""},{""input"":""7"",""output"":""13"",""explanation"":""The sequence starts 0,1,1,2,3,5,8,13; the 7th element (0‑indexed) is 13.""}]","Static members are loaded once per class, making them ideal for utility methods like fibonacci that don't rely on object state.",true
+Object-Oriented Programming (OOP),final Keyword,"The final keyword in Java is used to declare constants, prevent method overriding, and stop inheritance. Once a final variable is assigned, its value cannot be changed, and final methods or classes cannot be altered in subclasses.",Write a program that reads the radius of a circle (as a double) and prints its area. Use a final variable to store the value of π (3.14159).,"The program should output the computed area of the circle as a double, e.g., for radius 1 it prints 3.14159.","public class TempSolution {
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        double radius = sc.nextDouble();
+        final double PI = 3.14159;
+        double area = PI * radius * radius;
+        System.out.println(area);
+    }
+}","[{""input"":""1.0"",""output"":""3.14159"",""explanation"":""Area = π * 1² = 3.14159.""},{""input"":""2"",""output"":""12.56636"",""explanation"":""Area = π * 2² = 3.14159 * 4 = 12.56636.""}]",Declare constants with final to make code more readable and safe; attempting to reassign a final variable causes a compile‑time error.,true
+Inheritance,Single Inheritance,Single inheritance in Java allows a class to inherit properties and behaviors from exactly one superclass. This promotes code reuse and establishes an is-a relationship between the derived class and its base class.,Write a program that reads a person's name and a student's roll number. Create a base class Person with a name field and a display method. Derive a class Student that adds a roll number and overrides display to print both name and roll number.,"Name: Alice, Roll No: 101","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name = sc.nextLine();
+        int roll = sc.nextInt();
+        Student s = new Student(name, roll);
+        s.display();
+    }
+}
+
+class Person {
+    protected String name;
+    Person(String name) {
+        this.name = name;
+    }
+    void display() {
+        System.out.println(""Name: "" + name);
+    }
+}
+
+class Student extends Person {
+    private int rollNo;
+    Student(String name, int rollNo) {
+        super(name);
+        this.rollNo = rollNo;
+    }
+    @Override
+    void display() {
+        System.out.println(""Name: "" + name + "", Roll No: "" + rollNo);
+    }
+}","[{""input"":""Alice\n101"",""output"":""Name: Alice, Roll No: 101"",""explanation"":""The program reads the name \""Alice\"" and roll number 101, then prints them in the required format.""},{""input"":""Bob\n202"",""output"":""Name: Bob, Roll No: 202"",""explanation"":""The program reads the name \""Bob\"" and roll number 202, then prints them in the required format.""}]","Single inheritance lets a subclass extend only one superclass, enabling straightforward method overriding and field inheritance.",true
+Inheritance,Multilevel Inheritance,"Multilevel inheritance is a form of inheritance where a class is derived from a subclass, forming a chain of inheritance (e.g., class C extends B, and B extends A). It allows a class to inherit members from multiple levels of its ancestry, promoting code reuse and hierarchical relationships.","Write a Java program that reads three integers and uses multilevel inheritance to compute and display their sum. The base class should store the first integer, the derived class the second, and the most derived class the third and the sum operation.","The program prints the sum of the three input integers prefixed by ""Sum = "". For example, if the inputs are 1 2 3, the output is:
+Sum = 6","import java.util.*;
+
+public class TempSolution {
+    static class A {
+        int a;
+        void setA(int a) { this.a = a; }
+    }
+
+    static class B extends A {
+        int b;
+        void setB(int b) { this.b = b; }
+    }
+
+    static class C extends B {
+        int c;
+        void setC(int c) { this.c = c; }
+        int sum() { return a + b + c; }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        C obj = new C();
+        obj.setA(sc.nextInt());
+        obj.setB(sc.nextInt());
+        obj.setC(sc.nextInt());
+        System.out.println(""Sum = "" + obj.sum());
+    }
+}","[{""input"":""1 2 3"",""output"":""Sum = 6"",""explanation"":""The three numbers 1, 2 and 3 are read, stored across three levels of inheritance, and their sum (6) is printed.""},{""input"":""10 20 30"",""output"":""Sum = 60"",""explanation"":""Numbers 10, 20 and 30 are processed similarly, resulting in the sum 60.""}]","Multilevel inheritance builds a hierarchy of classes, each adding its own state or behavior. Use it when you need a clear, step‑by‑step extension of functionality across several levels.",true
+Inheritance,Hierarchical Inheritance,Hierarchical inheritance is a form of inheritance where several subclasses inherit from a single superclass. The subclasses share the common attributes and methods of the parent while providing their own specific implementations.,Write a program that demonstrates hierarchical inheritance using a superclass Animal and two subclasses Dog and Cat. Each subclass should override a method sound() to print its own sound. Read a word (dog or cat) from standard input and output the corresponding sound.,Woof,"import java.util.*;
+
+class Animal {
+    void sound() {
+        // default implementation (none)
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println(""Woof"");
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    void sound() {
+        System.out.println(""Meow"");
+    }
+}
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNext()) {
+            return;
+        }
+        String type = sc.next();
+        Animal a;
+        if (type.equalsIgnoreCase(""dog"")) {
+            a = new Dog();
+        } else if (type.equalsIgnoreCase(""cat"")) {
+            a = new Cat();
+        } else {
+            return;
+        }
+        a.sound();
+    }
+}","[{""input"":""dog"",""output"":""Woof"",""explanation"":""The input 'dog' creates a Dog object; its overridden sound() method prints \""Woof\"".""},{""input"":""cat"",""output"":""Meow"",""explanation"":""The input 'cat' creates a Cat object; its overridden sound() method prints \""Meow\"".""}]","All derived classes share the same parent, so any change in the superclass (e.g., adding a new method) is automatically available to every subclass.",true
+Inheritance,Use of super Keyword,"The super keyword lets a subclass refer to its immediate superclass. It is used to call superclass constructors, methods, or access fields that are hidden by the subclass.","Create a base class Animal with a field species and a method displayInfo that prints the species. Create a subclass Dog that adds a field name, uses super in its constructor to set species to ""Dog"", and overrides displayInfo to first call the superclass method using super.displayInfo() and then print the dog's name. Read the dog's name from input and output the information.","Species: Dog
+Name: Buddy","public class TempSolution {
+    static class Animal {
+        String species;
+        Animal(String species) {
+            this.species = species;
+        }
+        void displayInfo() {
+            System.out.println(""Species: "" + species);
+        }
+    }
+    static class Dog extends Animal {
+        String name;
+        Dog(String name) {
+            super(""Dog"");
+            this.name = name;
+        }
+        @Override
+        void displayInfo() {
+            super.displayInfo();
+            System.out.println(""Name: "" + name);
+        }
+    }
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        String name = sc.nextLine();
+        Dog d = new Dog(name);
+        d.displayInfo();
+    }
+}","[{""input"":""Buddy"",""output"":""Species: Dog\nName: Buddy"",""explanation"":""The program reads the name \""Buddy\"", constructs a Dog object (super sets species to \""Dog\""), and displayInfo prints the species then the name.""},{""input"":""Max"",""output"":""Species: Dog\nName: Max"",""explanation"":""Similarly, with name \""Max\"" the superclass method prints the species and the overridden method adds the dog's name.""}]","super is essential for invoking the parent class's constructor or methods, ensuring proper initialization and reuse of existing behavior when extending classes.",true
+Polymorphism,Compile-Time Polymorphism (Method Overloading),"Compile‑time polymorphism in Java is achieved through method overloading, where multiple methods share the same name but differ in parameter lists. The compiler selects the appropriate method based on the arguments supplied at the call site.","Create a program that reads a choice (1‑circle, 2‑rectangle, 3‑triangle) and the required dimensions, then prints the area using overloaded methods named `area`.","For input:
+1
+5
+the program should output:
+78.53981633974483","import java.util.*;
+
+public class TempSolution {
+    // Circle area
+    static double area(double radius) {
+        return Math.PI * radius * radius;
+    }
+
+    // Rectangle area
+    static double area(double length, double breadth) {
+        return length * breadth;
+    }
+
+    // Triangle area (overloaded with an extra boolean to differentiate signature)
+    static double area(double base, double height, boolean isTriangle) {
+        return 0.5 * base * height;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int choice = sc.nextInt();
+        double result = 0;
+        if (choice == 1) { // Circle
+            double r = sc.nextDouble();
+            result = area(r);
+        } else if (choice == 2) { // Rectangle
+            double l = sc.nextDouble();
+            double b = sc.nextDouble();
+            result = area(l, b);
+        } else if (choice == 3) { // Triangle
+            double base = sc.nextDouble();
+            double height = sc.nextDouble();
+            result = area(base, height, true);
+        }
+        System.out.println(result);
+        sc.close();
+    }
+}","[{""input"":""1\n5"",""output"":""78.53981633974483"",""explanation"":""Choice 1 selects the circle; radius 5 gives area π·5² = 78.53981633974483.""},{""input"":""2\n4 6"",""output"":""24.0"",""explanation"":""Choice 2 selects the rectangle; length 4 and breadth 6 give area 4·6 = 24.0.""}]","Method overloading is resolved at compile time, so the exact method to invoke is known before the program runs. Different parameter types or counts distinguish the overloaded methods.",true
+Polymorphism,"Run-Time Polymorphism (Method Overriding, Dynamic Dispatch)","Run‑time polymorphism lets the JVM decide which overridden method to execute based on the actual object type, not the reference type. It is realized through method overriding and dynamic method dispatch using a superclass reference.","Write a program that reads an integer (1 or 2). If the value is 1, instantiate a Dog; otherwise instantiate a Cat. Both classes extend Animal and override makeSound(). Using an Animal reference, call makeSound() and print the result.","For input 1 → Woof
+For input 2 → Meow","public class TempSolution {
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        int choice = sc.nextInt();
+        Animal animal;
+        if (choice == 1) {
+            animal = new Dog();
+        } else {
+            animal = new Cat();
+        }
+        System.out.println(animal.makeSound());
+        sc.close();
+    }
+}
+
+class Animal {
+    public String makeSound() {
+        return ""Some sound"";
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    public String makeSound() {
+        return ""Woof"";
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    public String makeSound() {
+        return ""Meow"";
+    }
+}","[{""input"":""1"",""output"":""Woof"",""explanation"":""Choice 1 creates a Dog object; the overridden makeSound() returns \""Woof\"".""},{""input"":""2"",""output"":""Meow"",""explanation"":""Choice 2 creates a Cat object; the overridden makeSound() returns \""Meow\"".""}]",Dynamic dispatch picks the method implementation at runtime based on the object's actual class. The overriding method must have the same signature (including access level) as the superclass method.,true
+Polymorphism,Abstract Classes,An abstract class provides a base definition that cannot be instantiated but can contain abstract methods to be implemented by subclasses. It enables polymorphic behavior by allowing code to work with a superclass reference while invoking subclass-specific implementations.,"Define an abstract class Animal with an abstract method sound(). Create subclasses Dog and Cat that implement sound() to return ""Woof!"" and ""Meow!"" respectively. Read an animal type from input and print the corresponding sound.","The program prints the sound of the given animal, e.g., ""Woof!"" for Dog and ""Meow!"" for Cat.","import java.util.*;
+
+abstract class Animal {
+    abstract String sound();
+}
+
+class Dog extends Animal {
+    @Override
+    String sound() {
+        return ""Woof!"";
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    String sound() {
+        return ""Meow!"";
+    }
+}
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNext()) return;
+        String type = sc.next();
+        Animal animal;
+        if (type.equalsIgnoreCase(""Dog"")) {
+            animal = new Dog();
+        } else {
+            animal = new Cat();
+        }
+        System.out.println(animal.sound());
+        sc.close();
+    }
+}","[{""input"":""Dog"",""output"":""Woof!"",""explanation"":""Input \""Dog\"" creates a Dog object; its sound() method returns \""Woof!\"" which is printed.""},{""input"":""Cat"",""output"":""Meow!"",""explanation"":""Input \""Cat\"" creates a Cat object; its sound() method returns \""Meow!\"" which is printed.""}]","Abstract classes cannot be instantiated directly; they serve as templates for subclasses, allowing shared code and enforcing method implementation for polymorphic behavior.",true
+Polymorphism,Interfaces,"An interface defines a contract that multiple classes can implement, allowing them to be used interchangeably. In Java, interfaces enable polymorphic behavior without requiring a class hierarchy.","Write a program that reads an operation keyword (ADD or MUL) and two integers, uses an interface to perform the corresponding operation, and prints the result.","The program prints the integer result of the selected operation (e.g., 8 for ADD 3 5).","import java.util.*;
+
+public class TempSolution {
+    interface Operation {
+        int apply(int a, int b);
+    }
+
+    static class AddOperation implements Operation {
+        public int apply(int a, int b) {
+            return a + b;
+        }
+    }
+
+    static class MulOperation implements Operation {
+        public int apply(int a, int b) {
+            return a * b;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String op = sc.next();
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        Operation operation;
+        if (op.equalsIgnoreCase(""ADD"")) {
+            operation = new AddOperation();
+        } else {
+            operation = new MulOperation();
+        }
+        System.out.println(operation.apply(a, b));
+        sc.close();
+    }
+}","[{""input"":""ADD\n3 5"",""output"":""8"",""explanation"":""The program selects the AddOperation and computes 3 + 5 = 8.""},{""input"":""MUL\n4 7"",""output"":""28"",""explanation"":""The program selects the MulOperation and computes 4 * 7 = 28.""}]","An interface can contain abstract methods, default methods, and static methods, and a class can implement multiple interfaces to achieve multiple inheritance of type.",true
+Encapsulation and Abstraction,Getters and Setters,Getters and setters allow controlled access to private fields of a class. They encapsulate data by providing public methods to read (get) and modify (set) the values.,"Write a program that reads a person's name and age, stores them in a Person object using setters, and then prints the name and age using getters.","Alice
+30","import java.util.*;
+
+public class TempSolution {
+    static class Person {
+        private String name;
+        private int age;
+        public String getName() { return name; }
+        public void setName(String name) { this.name = name; }
+        public int getAge() { return age; }
+        public void setAge(int age) { this.age = age; }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name = sc.nextLine();
+        int age = sc.nextInt();
+        Person p = new Person();
+        p.setName(name);
+        p.setAge(age);
+        System.out.println(p.getName());
+        System.out.println(p.getAge());
+    }
+}","[{""input"":""Alice\n30"",""output"":""Alice\n30"",""explanation"":""The program reads \""Alice\"" and 30, sets them in the Person object, and prints them using getters.""},{""input"":""Bob\n25"",""output"":""Bob\n25"",""explanation"":""Similarly, the name \""Bob\"" and age 25 are stored and retrieved via getters.""}]","Getters provide read‑only access, while setters can include validation before changing a field.",true
+Encapsulation and Abstraction,Access Modifiers,"Access modifiers determine the visibility of classes, methods, and variables. In Java, the four levels are public, protected, default (package‑private), and private, each providing a different degree of encapsulation.","Write a program that reads an integer, stores it in a private field of a class, and prints the value using a public getter method.",Value: <input_number>,"import java.util.Scanner;
+
+public class TempSolution {
+    // Class demonstrating different access levels
+    static class Sample {
+        private int value; // private: accessible only within Sample
+
+        public Sample(int value) {
+            this.value = value;
+        }
+
+        // public getter allows external code to read the private field
+        public int getValue() {
+            return value;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int num = scanner.nextInt();
+        Sample obj = new Sample(num);
+        System.out.println(""Value: "" + obj.getValue());
+        scanner.close();
+    }
+}","[{""input"":""10"",""output"":""Value: 10"",""explanation"":""The integer 10 is read, stored in the private field, and retrieved via the public getter.""},{""input"":""0"",""output"":""Value: 0"",""explanation"":""Even a zero value is correctly encapsulated and displayed using the getter.""}]","Use private to hide implementation details, protected for subclass access, default for package‑level sharing, and public for unrestricted access.",true
+Encapsulation and Abstraction,Data Hiding,Data Hiding restricts direct access to class fields by declaring them private and exposing only controlled methods. This protects the internal state and enforces validation or invariants.,"Write a program that reads an initial bank account balance, then a series of deposit (D) and withdrawal (W) operations, and finally prints the resulting balance. Use a class with a private balance field to demonstrate data hiding.",The program should output only the final balance after applying all transactions.,"import java.util.*;\n\npublic class TempSolution {\n    static class Account {\n        private int balance;\n        public Account(int balance) {\n            this.balance = balance;\n        }\n        public void deposit(int amount) {\n            this.balance += amount;\n        }\n        public void withdraw(int amount) {\n            this.balance -= amount;\n        }\n        public int getBalance() {\n            return this.balance;\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int initial = sc.nextInt();\n        int n = sc.nextInt();\n        Account acc = new Account(initial);\n        for (int i = 0; i < n; i++) {\n            String type = sc.next();\n            int amount = sc.nextInt();\n            if (type.equalsIgnoreCase(""D"")) {\n                acc.deposit(amount);\n            } else if (type.equalsIgnoreCase(""W"")) {\n                acc.withdraw(amount);\n            }\n        }\n        System.out.println(acc.getBalance());\n    }\n}","[{""input"":""1000 3 D 200 W 150 D 50"",""output"":""1100"",""explanation"":""Start with 1000, deposit 200 → 1200, withdraw 150 → 1050, deposit 50 → 1100.""},{""input"":""500 2 W 100 W 200"",""output"":""200"",""explanation"":""Start with 500, withdraw 100 → 400, withdraw 200 → 200.""}]","Keeping fields private forces all modifications to go through methods, allowing validation and preserving object integrity.",true
+Encapsulation and Abstraction,Abstract Classes,An abstract class provides a common base that cannot be instantiated on its own but can define abstract methods to be implemented by subclasses. It helps achieve abstraction by exposing only the essential behavior while hiding implementation details.,"Create an abstract class Shape with an abstract method area(). Implement two concrete subclasses, Rectangle and Circle, that compute their areas. The program should read a shape type and its dimensions, then output the integer area of the shape.","The program prints the computed area of the specified shape as an integer, without any additional text.","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNext()) {
+            sc.close();
+            return;
+        }
+        String shape = sc.next();
+        int area = 0;
+        switch (shape) {
+            case ""RECTANGLE"":
+                int length = sc.nextInt();
+                int width = sc.nextInt();
+                area = length * width;
+                break;
+            case ""CIRCLE"":
+                int radius = sc.nextInt();
+                area = (int) (Math.PI * radius * radius);
+                break;
+            default:
+                // Unknown shape; area remains 0
+                break;
+        }
+        System.out.println(area);
+        sc.close();
+    }
+}","[{""input"":""RECTANGLE\n4 5"",""output"":""20"",""explanation"":""Rectangle with length 4 and width 5 has area 4*5 = 20.""},{""input"":""CIRCLE\n7"",""output"":""153"",""explanation"":""Circle with radius 7 has area π*7^2 ≈ 153.94, which is cast to int resulting in 153.""}]",Abstract classes can contain both abstract methods (no body) and concrete methods. Subclasses must implement all abstract methods unless they are also abstract.,true
+Encapsulation and Abstraction,Interfaces as Abstraction,"Interfaces define a contract without specifying implementation, allowing different classes to provide their own behavior. By using an interface, you can abstract the common operations (e.g., calculating area) and work with any implementing class uniformly.","Create a program that reads a shape type (CIRCLE or RECTANGLE) and its dimensions, uses an interface to compute the shape's area, and prints the result formatted to two decimal places.","The program prints the area of the specified shape, rounded to two decimal places.","import java.util.*;
+
+public class TempSolution {
+    interface Shape {
+        double area();
+    }
+
+    static class Circle implements Shape {
+        double r;
+        Circle(double r) { this.r = r; }
+        public double area() { return Math.PI * r * r; }
+    }
+
+    static class Rectangle implements Shape {
+        double l, w;
+        Rectangle(double l, double w) { this.l = l; this.w = w; }
+        public double area() { return l * w; }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String type = sc.next().trim().toUpperCase();
+        Shape shape;
+        if (type.equals(""CIRCLE"")) {
+            double r = sc.nextDouble();
+            shape = new Circle(r);
+        } else if (type.equals(""RECTANGLE"")) {
+            double l = sc.nextDouble();
+            double w = sc.nextDouble();
+            shape = new Rectangle(l, w);
+        } else {
+            sc.close();
+            return;
+        }
+        System.out.println(String.format(""%.2f"", shape.area()));
+        sc.close();
+    }
+}","[{""input"":""CIRCLE\n2\n"",""output"":""12.57\n"",""explanation"":""A circle with radius 2 has area π·r² ≈ 12.566, which is printed as 12.57.""},{""input"":""RECTANGLE\n3\n4\n"",""output"":""12.00\n"",""explanation"":""A rectangle 3×4 has area 12, formatted to two decimal places.""}]","An interface provides pure abstraction; classes that implement it must supply concrete behavior, enabling polymorphic use without knowing the exact class.",true
+Packages and Access Control,Creating and Using Packages,"Packages group related classes and interfaces, providing a namespace and access control. You can create your own package, place classes inside it, and import those classes in other parts of the program.","Write a program that reads an integer n and prints the square of n using a static method defined in a class that belongs to a custom package named ""myutils"".","If the input is 7, the program should output:
+49","import java.util.Scanner;
+
+// In a real project, this class would be placed in a file named SquareUtil.java
+// inside a directory named ""myutils"" and would start with the statement ""package myutils;"".
+class SquareUtil {
+    public static int square(int x) {
+        return x * x;
+    }
+}
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int result = SquareUtil.square(n);
+        System.out.println(result);
+    }
+}","[{""input"":""7"",""output"":""49"",""explanation"":""The square of 7 is 49.""},{""input"":""-3"",""output"":""9"",""explanation"":""The square of -3 is 9.""}]","When you create a package, the source file must be placed in a matching directory and start with a package declaration. Use import statements to access classes from other packages.",true
+Packages and Access Control,Importing Packages,"Importing packages lets a Java program use classes defined in other libraries without fully qualifying their names. By adding an import statement, classes such as java.util.Scanner or java.math.BigInteger become directly accessible in your code.",Write a program that reads a non‑negative integer n and prints n! (the factorial of n) using java.math.BigInteger.,"The factorial of the given number (e.g., for input 5 the output is 120).","import java.util.Scanner;
+import java.math.BigInteger;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        BigInteger result = BigInteger.ONE;
+        for (int i = 2; i <= n; i++) {
+            result = result.multiply(BigInteger.valueOf(i));
+        }
+        System.out.println(result);
+    }
+}","[{""input"":""5"",""output"":""120"",""explanation"":""5! = 5 × 4 × 3 × 2 × 1 = 120""},{""input"":""0"",""output"":""1"",""explanation"":""By definition, 0! = 1""}]","Import statements must be placed after any package declaration and before the class definition. Importing a specific class (e.g., java.math.BigInteger) is preferred over wildcard imports for clarity.",true
+Packages and Access Control,"Access Levels (default, public, private, protected)","Java provides four access levels for class members: public (accessible everywhere), protected (accessible in the same package and subclasses), default (no modifier, accessible only within the same package), and private (accessible only within the declaring class). Understanding these levels is essential for designing encapsulated and maintainable code.","Create a program that reads an integer n, then adds n to the sum of the public, protected, and default fields of a base class and prints the result. The private field must not be included in the sum.","The program prints the sum of the public, protected, and default fields of the base class plus the entered integer.","class Base {
+    public int pub = 1;
+    protected int prot = 2;
+    int def = 3; // default access
+    private int pri = 4; // not accessible outside Base
+}
+
+class Sub extends Base {
+    int accessibleSum() {
+        // can access pub, prot, and def, but not pri
+        return pub + prot + def;
+    }
+}
+
+public class TempSolution {
+    public static void main(String[] args) {
+        java.util.Scanner scanner = new java.util.Scanner(System.in);
+        int n = scanner.nextInt();
+        Sub sub = new Sub();
+        int result = sub.accessibleSum() + n;
+        System.out.println(result);
+        scanner.close();
+    }
+}","[{""input"":""0"",""output"":""6"",""explanation"":""The sum of public (1), protected (2), and default (3) fields is 6; adding input 0 yields 6.""},{""input"":""5"",""output"":""11"",""explanation"":""The accessible fields sum to 6; adding input 5 results in 11.""}]","Private members are hidden from all other classes, even subclasses. Protected members are visible to subclasses and classes in the same package, while default members are visible only within the same package.",true
+Exception Handling,"try, catch, finally, throw, throws","The try‑catch‑finally construct lets you handle exceptions gracefully. The throw statement creates an exception object, and the throws clause declares that a method may propagate it. Together they enable robust error handling in Java.","Write a program that reads two integers, divides the first by the second, and prints the result. If the divisor is zero, throw a custom exception and catch it to display an error message. Use a finally block to print a completion message.","For input ""10 2"" the program should output:
+5
+Operation completed
+For input ""7 0"" the program should output:
+Cannot divide by zero
+Operation completed","public class TempSolution {
+    static class MyDivisionException extends Exception {
+        public MyDivisionException(String message) {
+            super(message);
+        }
+    }
+
+    public static int divide(int a, int b) throws MyDivisionException {
+        if (b == 0) {
+            throw new MyDivisionException(""Division by zero"");
+        }
+        return a / b;
+    }
+
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        try {
+            int result = divide(a, b);
+            System.out.println(result);
+        } catch (MyDivisionException e) {
+            System.out.println(""Cannot divide by zero"");
+        } finally {
+            System.out.println(""Operation completed"");
+        }
+        sc.close();
+    }
+}","[{""input"":""10 2"",""output"":""5\nOperation completed"",""explanation"":""Divisor is non‑zero, so division succeeds and the result 5 is printed. The finally block then prints the completion message.""},{""input"":""7 0"",""output"":""Cannot divide by zero\nOperation completed"",""explanation"":""Divisor is zero, the method throws MyDivisionException, which is caught and an error message is printed. The finally block still runs.""}]","try contains risky code; catch handles specific exceptions; finally always executes (even after a return). Use throw to raise an exception manually, and throws in a method signature to propagate it.",true
+Exception Handling,Checked vs Unchecked Exceptions,"Checked exceptions must be declared or caught at compile time, whereas unchecked exceptions (runtime exceptions) do not need to be declared. This distinction influences how developers write error‑handling code.","Write a program that reads an integer, throws a custom checked exception for negative values, and handles division by zero as an unchecked exception.","If the input is a positive non‑zero integer, prints ""Result: <value>"". For a negative integer, prints ""Negative number not allowed"". For zero, prints ""Division by zero"".","public class TempSolution {
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        int n = sc.nextInt();
+        try {
+            validate(n);
+            int result = 100 / n;
+            System.out.println(""Result: "" + result);
+        } catch (MyCheckedException e) {
+            System.out.println(e.getMessage());
+        } catch (ArithmeticException e) {
+            System.out.println(""Division by zero"");
+        }
+    }
+
+    static void validate(int x) throws MyCheckedException {
+        if (x < 0) {
+            throw new MyCheckedException(""Negative number not allowed"");
+        }
+    }
+}
+
+class MyCheckedException extends Exception {
+    public MyCheckedException(String message) {
+        super(message);
+    }
+}","[{""input"":""-3"",""output"":""Negative number not allowed"",""explanation"":""The input is negative, so the method validate throws a custom checked exception which is caught and its message is printed.""},{""input"":""0"",""output"":""Division by zero"",""explanation"":""Zero causes an ArithmeticException when dividing 100 by the input; this unchecked exception is caught and a specific message is printed.""},{""input"":""4"",""output"":""Result: 25"",""explanation"":""The input is positive and non‑zero, so no exception occurs and the program prints the division result.""}]","Checked exceptions are enforced by the compiler and must be either caught or declared, while unchecked exceptions inherit from RuntimeException and can be left uncaught.",true
+Exception Handling,Multiple Catch Blocks,"Multiple catch blocks let you handle different exception types separately within a single try statement. The first catch clause whose exception type matches is executed, and the remaining catches are skipped.","Write a program that reads two integers a and b, computes a/b and prints the quotient. Use multiple catch blocks to handle invalid input and division by zero, printing appropriate messages for each case.",Quotient: 5,"import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int result = a / b;
+            System.out.println(""Quotient: "" + result);
+        } catch (InputMismatchException e) {
+            System.out.println(""Invalid input."");
+        } catch (ArithmeticException e) {
+            System.out.println(""Cannot divide by zero."");
+        }
+    }
+}","[{""input"":""10 2"",""output"":""Quotient: 5"",""explanation"":""Both inputs are valid integers and the divisor is non‑zero, so the division succeeds.""},{""input"":""8 0"",""output"":""Cannot divide by zero."",""explanation"":""The divisor is zero, triggering an ArithmeticException which is caught by the second catch block.""}]","Place the most specific exception types first; a generic catch (e.g., Exception) must appear after all specific catches.",true
+Exception Handling,Custom Exceptions,Custom Exceptions let you define your own exception types to represent specific error conditions in a program. They are created by extending the Exception class and can carry meaningful messages or data.,"Write a Java program that reads an integer, throws a custom exception if the number is negative, and otherwise prints the square of the number. If the exception is thrown, print its class name followed by the message.","For a positive input, the program prints ""Square: <value>"". For a negative input, it prints ""NegativeNumberException: Number cannot be negative"".","public class TempSolution {
+    static class NegativeNumberException extends Exception {
+        public NegativeNumberException(String message) {
+            super(message);
+        }
+    }
+
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        int n = sc.nextInt();
+        try {
+            if (n < 0) {
+                throw new NegativeNumberException(""Number cannot be negative"");
+            }
+            System.out.println(""Square: "" + (n * n));
+        } catch (NegativeNumberException e) {
+            System.out.println(e.getClass().getSimpleName() + "": "" + e.getMessage());
+        }
+    }
+}","[{""input"":""4"",""output"":""Square: 16"",""explanation"":""4 is non‑negative, so the program prints its square.""},{""input"":""-5"",""output"":""NegativeNumberException: Number cannot be negative"",""explanation"":""Since -5 is negative, the custom exception is thrown and caught, printing its class name and message.""}]",Custom exceptions improve code readability and allow precise error handling by encapsulating domain‑specific error information.,true
+Java Collections Framework (JCF),"List (ArrayList, LinkedList)","The List interface represents an ordered collection that may contain duplicate elements. ArrayList provides fast random access using a dynamic array, while LinkedList offers efficient insertions and deletions with a doubly‑linked node structure. Both implement List, allowing interchangeable use depending on performance needs.","Given N integers, store them in an ArrayList, copy them to a LinkedList, and print the LinkedList elements in reverse order separated by a single space.","The integers are printed in reverse order, separated by a single space.","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            arrayList.add(sc.nextInt());
+        }
+        LinkedList<Integer> linkedList = new LinkedList<>(arrayList);
+        StringBuilder sb = new StringBuilder();
+        ListIterator<Integer> it = linkedList.listIterator(linkedList.size());
+        while (it.hasPrevious()) {
+            sb.append(it.previous());
+            if (it.hasPrevious()) {
+                sb.append(' ');
+            }
+        }
+        System.out.println(sb.toString());
+    }
+}","[{""input"":""5\n10 20 30 40 50"",""output"":""50 40 30 20 10"",""explanation"":""The list [10,20,30,40,50] is stored, copied to a LinkedList, and then printed in reverse order.""},{""input"":""3\n1 2 3"",""output"":""3 2 1"",""explanation"":""The three numbers are reversed when output from the LinkedList.""}]",ArrayList is ideal for fast indexed access; LinkedList excels when you frequently add or remove elements at the beginning or middle of the list.,true
+Java Collections Framework (JCF),"Set (HashSet, TreeSet)","A Set stores unique elements; duplicate values are automatically ignored. HashSet provides constant‑time performance for basic operations but does not maintain any order, while TreeSet keeps elements sorted according to their natural order or a provided comparator.","Given an integer N followed by N integers, output the number of distinct values and then list those values in ascending order.","First line: the count of distinct integers. Second line: the distinct integers in ascending order, separated by a single space.","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int n = sc.nextInt();
+        TreeSet<Integer> set = new TreeSet<>();
+        for (int i = 0; i < n; i++) {
+            if (sc.hasNextInt()) {
+                set.add(sc.nextInt());
+            }
+        }
+        System.out.println(set.size());
+        StringBuilder sb = new StringBuilder();
+        for (int val : set) {
+            sb.append(val).append(' ');
+        }
+        // Remove trailing space if present
+        if (sb.length() > 0) sb.setLength(sb.length() - 1);
+        System.out.println(sb.toString());
+    }
+}","[{""input"":""7\n5 3 5 2 3 1 4\n"",""output"":""5\n1 2 3 4 5\n"",""explanation"":""The distinct numbers are {1,2,3,4,5}; count is 5 and they are printed in ascending order.""},{""input"":""5\n10 10 10 10 10\n"",""output"":""1\n10\n"",""explanation"":""All inputs are the same, so only one distinct value (10) remains.""}]",Use HashSet when order doesn't matter for faster operations; switch to TreeSet when you need the elements automatically sorted.,true
+Java Collections Framework (JCF),"Map (HashMap, TreeMap)","Map is an interface that stores key‑value pairs. HashMap offers constant‑time performance for basic operations but does not maintain any order, while TreeMap keeps the keys sorted according to their natural order or a provided comparator.","Read an integer N followed by N lines each containing an integer id and a name. Store the pairs in a HashMap, then transfer them to a TreeMap and print all entries sorted by id in the format id:name.","The program prints each id‑name pair on a separate line, sorted in ascending order of the integer id, using the format id:name.","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Map<Integer, String> hashMap = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            int id = sc.nextInt();
+            String name = sc.next();
+            hashMap.put(id, name); // later value overwrites earlier one for duplicate keys
+        }
+        // Transfer to TreeMap to obtain sorted order by key
+        TreeMap<Integer, String> treeMap = new TreeMap<>(hashMap);
+        for (Map.Entry<Integer, String> entry : treeMap.entrySet()) {
+            System.out.println(entry.getKey() + "":"" + entry.getValue());
+        }
+        sc.close();
+    }
+}","[{""input"":""3\n2 Alice\n1 Bob\n3 Charlie\n"",""output"":""1:Bob\n2:Alice\n3:Charlie\n"",""explanation"":""The three pairs are stored, then TreeMap sorts them by id, resulting in the order 1, 2, 3.""},{""input"":""5\n10 John\n5 Jane\n7 Mike\n5 Jake\n10 Jill\n"",""output"":""5:Jake\n7:Mike\n10:Jill\n"",""explanation"":""Duplicate keys overwrite previous values (id 5 becomes Jake, id 10 becomes Jill). TreeMap then prints the unique keys in sorted order.""}]","Use HashMap for fast, unordered access and TreeMap when you need the entries sorted by key; TreeMap operations run in O(log n) time.",true
+Java Collections Framework (JCF),"Queue (PriorityQueue, Deque)","The Queue interface in Java provides FIFO behavior, while PriorityQueue orders elements based on their natural ordering or a comparator, and Deque supports insertion and removal at both ends. These structures are useful for sorting data and implementing double‑ended queues.","Given a list of integers, first output them in ascending order using a PriorityQueue. Then process a series of Deque commands (addFirst, addLast, removeFirst, removeLast) and output the remaining elements from front to back, or ""Empty"" if the Deque is empty.","First line: the integers sorted in ascending order separated by a single space.
+Second line: the remaining Deque elements from front to back separated by a single space, or the word ""Empty"" if no elements remain.","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        // ----- Part 1: PriorityQueue sorting -----
+        int n = sc.nextInt();
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        for (int i = 0; i < n; i++) {
+            pq.add(sc.nextInt());
+        }
+        StringBuilder sorted = new StringBuilder();
+        while (!pq.isEmpty()) {
+            sorted.append(pq.poll());
+            if (!pq.isEmpty()) sorted.append(' ');
+        }
+        System.out.println(sorted.toString());
+        // ----- Part 2: Deque operations -----
+        int m = sc.nextInt();
+        Deque<Integer> deque = new ArrayDeque<>();
+        for (int i = 0; i < m; i++) {
+            String cmd = sc.next();
+            switch (cmd) {
+                case ""addFirst"":
+                    deque.addFirst(sc.nextInt());
+                    break;
+                case ""addLast"":
+                    deque.addLast(sc.nextInt());
+                    break;
+                case ""removeFirst"":
+                    if (!deque.isEmpty()) deque.removeFirst();
+                    break;
+                case ""removeLast"":
+                    if (!deque.isEmpty()) deque.removeLast();
+                    break;
+                default:
+                    // ignore unknown commands
+            }
+        }
+        if (deque.isEmpty()) {
+            System.out.println(""Empty"");
+        } else {
+            StringBuilder sb = new StringBuilder();
+            for (int val : deque) {
+                sb.append(val).append(' ');
+            }
+            // remove trailing space
+            sb.setLength(sb.length() - 1);
+            System.out.println(sb.toString());
+        }
+        sc.close();
+    }
+}","[{""input"":""5\n4 2 9 1 3\n6\naddFirst 10\naddLast 20\nremoveFirst\naddFirst 5\nremoveLast\naddLast 30\n"",""output"":""1 2 3 4 9\n5 30\n"",""explanation"":""The numbers are sorted as 1 2 3 4 9. After performing the deque commands, the remaining elements are 5 (front) and 30 (back).""},{""input"":""3\n7 7 5\n3\naddLast 1\nremoveFirst\nremoveLast\n"",""output"":""5 7 7\nEmpty\n"",""explanation"":""Sorted numbers become 5 7 7. The deque ends up empty after adding 1, removing it, and attempting to remove from an empty deque (which is ignored).""}]","PriorityQueue provides a min‑heap by default; use a custom Comparator for max‑heap behavior. ArrayDeque is the preferred Deque implementation for non‑blocking, high‑performance double‑ended queues.",true
+Java Collections Framework (JCF),Iterators,Iterators provide a uniform way to traverse and modify collections in the Java Collections Framework. They enable sequential access to elements and allow safe removal of elements during iteration without causing a ConcurrentModificationException.,"Write a program that reads an integer N followed by N integers, uses an Iterator to remove all even numbers from the list, and prints the remaining numbers in their original order separated by a single space. If no numbers remain, print ""Empty"".",1 3 5,"import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) {
+            return;
+        }
+        int n = sc.nextInt();
+        List<Integer> list = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (sc.hasNextInt()) {
+                list.add(sc.nextInt());
+            }
+        }
+        Iterator<Integer> it = list.iterator();
+        while (it.hasNext()) {
+            int val = it.next();
+            if (val % 2 == 0) {
+                it.remove();
+            }
+        }
+        if (list.isEmpty()) {
+            System.out.println(""Empty"");
+        } else {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < list.size(); i++) {
+                if (i > 0) sb.append(' ');
+                sb.append(list.get(i));
+            }
+            System.out.println(sb.toString());
+        }
+        sc.close();
+    }
+}","[{""input"":""5 1 2 3 4 5"",""output"":""1 3 5"",""explanation"":""The even numbers 2 and 4 are removed, leaving 1 3 5.""},{""input"":""3 2 4 6"",""output"":""Empty"",""explanation"":""All numbers are even, so after removal the list becomes empty.""}]",Iterators support safe removal of elements during traversal; a for‑each loop cannot remove elements without causing a ConcurrentModificationException.,true
+Java Collections Framework (JCF),"Collections Utility (sort, reverse, shuffle)","The Collections utility class provides static methods to manipulate collections. Using Collections.sort you can order elements, Collections.reverse flips the order, and Collections.shuffle randomly permutes the elements (optionally with a fixed seed for reproducibility).","Given an integer n followed by n integers, sort the numbers in ascending order, then display them in descending order, and finally output a shuffled version using a fixed random seed (42).","For input:
+1
+42
+the program should print:
+42
+42
+42","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        List<Integer> original = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            original.add(sc.nextInt());
+        }
+        // Sort ascending
+        List<Integer> asc = new ArrayList<>(original);
+        Collections.sort(asc);
+        System.out.println(join(asc));
+        // Reverse (descending)
+        List<Integer> desc = new ArrayList<>(asc);
+        Collections.reverse(desc);
+        System.out.println(join(desc));
+        // Shuffle with a fixed seed for deterministic output
+        List<Integer> shuffled = new ArrayList<>(original);
+        Collections.shuffle(shuffled, new Random(42));
+        System.out.println(join(shuffled));
+        sc.close();
+    }
+
+    private static String join(List<Integer> list) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < list.size(); i++) {
+            if (i > 0) sb.append(' ');
+            sb.append(list.get(i));
+        }
+        return sb.toString();
+    }
+}","[{""input"":""1\n42\n"",""output"":""42\n42\n42\n"",""explanation"":""A single element remains unchanged after sorting, reversing, and shuffling with a fixed seed.""},{""input"":""3\n10 5 7\n"",""output"":""5 7 10\n10 7 5\n5 7 10\n"",""explanation"":""Sorting yields 5 7 10, reversing gives 10 7 5, and shuffling a three‑element list with seed 42 happens to return the original order for this particular seed.""}]","Using Collections.shuffle with a specific Random seed makes the shuffled order repeatable, which is handy for testing or debugging.",false
+Strings,String Class,"The String class offers numerous methods for handling sequences of characters. In this task you will read two strings, concatenate them without any separator, and output the combined string along with its length.",Read two strings from standard input and print their concatenation (without any separator) followed by a space and the length of the concatenated string.,HelloWorld 10,"import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1 = sc.next();
+        String s2 = sc.next();
+        String combined = s1 + s2;
+        System.out.println(combined + "" "" + combined.length());
+    }
+}","[{""input"":""Hello World"",""output"":""HelloWorld 10"",""explanation"":""The input tokens are \""Hello\"" and \""World\"". Concatenating them yields \""HelloWorld\"", which contains 10 characters.""},{""input"":""Java Programming"",""output"":""JavaProgramming 15"",""explanation"":""The input tokens are \""Java\"" and \""Programming\"". Their concatenation is \""JavaProgramming\"", which has a length of 15.""}]",String objects are immutable; operations like concatenation create a new String instance rather than modifying the original.,true
+Strings,StringBuffer and StringBuilder,"StringBuffer and StringBuilder are mutable sequence classes for handling strings efficiently. StringBuilder is faster and not synchronized, while StringBuffer is thread‑safe due to internal synchronization.","Read a string S and an integer N from input, append N to S using StringBuilder, and print the resulting string.","The original string followed directly by the integer, e.g., if S is ""Hello"" and N is 123, output ""Hello123"".","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        int n = sc.nextInt();
+        StringBuilder sb = new StringBuilder(s);
+        sb.append(n);
+        System.out.println(sb.toString());
+        sc.close();
+    }
+}","[{""input"":""Hello\n123"",""output"":""Hello123"",""explanation"":""The program reads \""Hello\"" and 123, appends the integer to the string, and prints \""Hello123\"".""},{""input"":""Java\n0"",""output"":""Java0"",""explanation"":""Appending zero to \""Java\"" yields \""Java0\"".""}]",Use StringBuilder for single‑threaded scenarios for better performance; switch to StringBuffer only when multiple threads modify the same buffer.,true
+Strings,"String Methods (length, substring, indexOf, etc.)","String methods allow you to examine and manipulate text. This subtopic covers common operations such as obtaining the length, extracting substrings, and locating characters.","Given a string, two indices (start inclusive, end exclusive), and a character, print the string’s length, the substring defined by the indices, and the first index of the character.","10
+lloWo
+4","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        int start = sc.nextInt();
+        int end = sc.nextInt();
+        String chStr = sc.next();
+        char ch = chStr.charAt(0);
+        System.out.println(s.length());
+        System.out.println(s.substring(start, end));
+        System.out.println(s.indexOf(ch));
+    }
+}","[{""input"":""HelloWorld\n2\n7\no"",""output"":""10\nlloWo\n4"",""explanation"":""The string length is 10. Substring from index 2 (inclusive) to 7 (exclusive) is \""lloWo\"". The first occurrence of 'o' is at index 4.""},{""input"":""JavaProgramming\n0\n4\ng"",""output"":""15\nJava\n7"",""explanation"":""Length of \""JavaProgramming\"" is 15. Substring 0‑4 yields \""Java\"". The character 'g' first appears at position 7.""}]","All index values are zero‑based. substring(start, end) requires start ≤ end and end ≤ string length; indexOf returns -1 if the character is not found.",true
+Strings,"String Comparison (equals, compareTo)","The equals() method checks if two strings have exactly the same sequence of characters, respecting case. The compareTo() method performs a lexicographical comparison and returns an integer indicating the ordering: 0 if equal, a negative value if the first string precedes the second, and a positive value otherwise.","Read two strings from standard input and print ""Equal"" if they are identical using equals(), otherwise print ""Not Equal"". Then print the integer result of the first string's compareTo() with the second string.","Not Equal
+-1","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1 = sc.nextLine();
+        String s2 = sc.nextLine();
+        if (s1.equals(s2)) {
+            System.out.println(""Equal"");
+        } else {
+            System.out.println(""Not Equal"");
+        }
+        System.out.println(s1.compareTo(s2));
+        sc.close();
+    }
+}","[{""input"":""cat\ndog"",""output"":""Not Equal\n-1"",""explanation"":""The strings differ, so \""Not Equal\"" is printed. \""cat\"" comes before \""dog\"" lexicographically, so compareTo returns -1.""},{""input"":""hello\nhello"",""output"":""Equal\n0"",""explanation"":""Both strings are identical, resulting in \""Equal\"" and a compareTo value of 0.""}]",Use equals() for equality checks; compareTo() is useful for sorting or determining alphabetical order.,true
+Multithreading,Thread Class and Runnable Interface,"The Thread class can be extended to create a new thread, while the Runnable interface can be implemented and passed to a Thread object. Both approaches allow concurrent execution, but Runnable enables a class to inherit from another class as well.","Write a program that reads an integer N. Create one thread by extending the Thread class that prints numbers from 1 to N on one line, and another thread by implementing Runnable that prints numbers from N down to 1 on the next line. Ensure the ascending line appears before the descending line.","For input 5 the program should output:
+1 2 3 4 5
+5 4 3 2 1","import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Thread asc = new AscThread(n);
+        Thread desc = new Thread(new DescRunnable(n));
+        asc.start();
+        asc.join(); // wait for ascending thread to finish
+        desc.start();
+        desc.join(); // wait for descending thread to finish
+    }
+}
+
+class AscThread extends Thread {
+    private int n;
+    AscThread(int n) {
+        this.n = n;
+    }
+    @Override
+    public void run() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i <= n; i++) {
+            sb.append(i);
+            if (i < n) sb.append(' ');
+        }
+        System.out.println(sb.toString());
+    }
+}
+
+class DescRunnable implements Runnable {
+    private int n;
+    DescRunnable(int n) {
+        this.n = n;
+    }
+    @Override
+    public void run() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = n; i >= 1; i--) {
+            sb.append(i);
+            if (i > 1) sb.append(' ');
+        }
+        System.out.println(sb.toString());
+    }
+}","[{""input"":""5"",""output"":""1 2 3 4 5\n5 4 3 2 1"",""explanation"":""The first thread (Thread subclass) prints numbers 1 through 5. After it finishes, the second thread (Runnable) prints numbers from 5 down to 1.""},{""input"":""1"",""output"":""1\n1"",""explanation"":""With N=1 both threads output the single number 1 on separate lines.""}]","Extending Thread ties your class to a single inheritance hierarchy, whereas implementing Runnable lets you inherit from another class and is generally preferred for flexibility.",true
+Multithreading,Thread Lifecycle,"Thread lifecycle describes the various states a Java thread goes through from creation to termination. The main states are NEW, RUNNABLE, TIMED_WAITING, and TERMINATED, which can be observed using Thread.getState().","Write a program that creates a thread which sleeps for a given number of milliseconds and prints its state at creation, after start, after a short pause, and after it finishes.","State after creation: NEW
+State after start: RUNNABLE
+State after 10ms: TIMED_WAITING
+State after join: TERMINATED","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner(System.in);
+        long sleepTime = sc.nextLong();
+        Thread t = new Thread(() -> {
+            try {
+                Thread.sleep(sleepTime);
+            } catch (InterruptedException e) {
+                // ignore
+            }
+        });
+        System.out.println(""State after creation: "" + t.getState());
+        t.start();
+        System.out.println(""State after start: "" + t.getState());
+        // give the thread a moment to enter sleep
+        Thread.sleep(10);
+        System.out.println(""State after 10ms: "" + t.getState());
+        t.join();
+        System.out.println(""State after join: "" + t.getState());
+        sc.close();
+    }
+}","[{""input"":""100"",""output"":""State after creation: NEW\nState after start: RUNNABLE\nState after 10ms: TIMED_WAITING\nState after join: TERMINATED"",""explanation"":""The thread sleeps for 100 ms. After creation it is NEW, after start it is RUNNABLE, after a 10 ms pause it is still sleeping (TIMED_WAITING), and after join it has finished (TERMINATED).""},{""input"":""200"",""output"":""State after creation: NEW\nState after start: RUNNABLE\nState after 10ms: TIMED_WAITING\nState after join: TERMINATED"",""explanation"":""With a longer sleep (200 ms) the observed states are the same: NEW → RUNNABLE → TIMED_WAITING → TERMINATED.""}]","Thread.getState() returns an enum value; the exact state after start may vary slightly, but a short pause usually lets the thread enter TIMED_WAITING when it is sleeping.",true
+Multithreading,Synchronization,"Synchronization in Java ensures that only one thread can access a critical section of code at a time, preventing race conditions on shared resources. It is achieved using the synchronized keyword on methods or blocks, which acquires the object's intrinsic lock.","Write a program that reads an integer N, creates two threads that each increment a shared counter N times using synchronization, and prints the final counter value.","The final counter value, which equals 2 * N.","import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Counter counter = new Counter();
+
+        Thread t1 = new Thread(() -> {
+            for (int i = 0; i < n; i++) {
+                counter.increment();
+            }
+        });
+
+        Thread t2 = new Thread(() -> {
+            for (int i = 0; i < n; i++) {
+                counter.increment();
+            }
+        });
+
+        t1.start();
+        t2.start();
+        try {
+            t1.join();
+            t2.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        System.out.println(counter.getValue());
+        sc.close();
+    }
+
+    static class Counter {
+        private int value = 0;
+        public synchronized void increment() {
+            value++;
+        }
+        public int getValue() {
+            return value;
+        }
+    }
+}","[{""input"":""5"",""output"":""10"",""explanation"":""Each of the two threads increments the counter 5 times, so the final value is 5 + 5 = 10.""},{""input"":""1000"",""output"":""2000"",""explanation"":""Both threads perform 1000 increments; synchronization guarantees the final count is exactly 2000.""}]","Use synchronized methods or blocks to protect shared mutable state; without it, the result may be less than expected due to race conditions.",true
+Multithreading,Executor Framework,The Executor Framework simplifies running asynchronous tasks by managing a pool of worker threads. It provides high‑level interfaces like ExecutorService to submit Runnable or Callable tasks and retrieve results via Futures.,"Given an integer N followed by N numbers, use the Executor Framework to compute the square of each number concurrently and print each square on a separate line.","The squares of the input numbers, each printed on its own line in the order the numbers were provided.","import java.util.*;
+import java.util.concurrent.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        List<Integer> numbers = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            numbers.add(sc.nextInt());
+        }
+        ExecutorService executor = Executors.newFixedThreadPool(3);
+        List<Future<Integer>> futures = new ArrayList<>();
+        for (int num : numbers) {
+            futures.add(executor.submit(() -> num * num));
+        }
+        executor.shutdown();
+        for (Future<Integer> f : futures) {
+            try {
+                System.out.println(f.get());
+            } catch (InterruptedException | ExecutionException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+}","[{""input"":""5\n1 2 3 4 5\n"",""output"":""1\n4\n9\n16\n25\n"",""explanation"":""Squares of 1,2,3,4,5 are printed each on a new line.""},{""input"":""3\n10 0 -3\n"",""output"":""100\n0\n9\n"",""explanation"":""Squares of 10, 0 and -3 are 100, 0 and 9 respectively.""}]","Always shut down the ExecutorService to allow the JVM to exit cleanly, and use Callable when you need a result back from a task.",true
+File Handling and I/O,"BufferedReader, BufferedWriter","BufferedReader and BufferedWriter provide efficient character‑based I/O by buffering characters, reducing the number of native read/write calls. They are commonly used to read from or write to files or streams line by line.","Read a line of text from standard input, write it to a file named ""output.txt"" using BufferedWriter, and then print the same line to standard output.",The exact line that was entered as input.,"import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) throws IOException {
+        Scanner sc = new Scanner(System.in);
+        String line = sc.nextLine();
+        // Write the line to a file using BufferedWriter
+        BufferedWriter bw = new BufferedWriter(new FileWriter(""output.txt""));
+        bw.write(line);
+        bw.newLine();
+        bw.close();
+        // Print the line to standard output
+        System.out.println(line);
+        sc.close();
+    }
+}","[{""input"":""Hello World"",""output"":""Hello World"",""explanation"":""The program reads \""Hello World\"", writes it to output.txt, and prints the same text.""},{""input"":""Java IO"",""output"":""Java IO"",""explanation"":""The program reads \""Java IO\"", writes it to output.txt, and prints the same text.""}]","BufferedReader/Writer buffer data internally, which greatly improves performance for large files. Always close them (or use try‑with‑resources) to flush pending data.",true
+File Handling and I/O,Serialization and Deserialization,"Serialization converts a Java object into a sequence of bytes that can be saved to a file or transmitted, while deserialization restores the byte sequence back into a live object. This enables persistent storage and easy data exchange of complex objects.","Write a program that reads a person's name and age, serializes the object to a file, then deserializes it and prints the stored values.","Name: Alice, Age: 25","import java.io.*;
+import java.util.Scanner;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String name = scanner.nextLine();
+        int age = Integer.parseInt(scanner.nextLine().trim());
+        Person person = new Person(name, age);
+        // Serialize
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(""person.ser""))) {
+            oos.writeObject(person);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
+        // Deserialize
+        Person restored = null;
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(""person.ser""))) {
+            restored = (Person) ois.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return;
+        }
+        System.out.println(""Name: "" + restored.name + "", Age: "" + restored.age);
+    }
+
+    static class Person implements Serializable {
+        private static final long serialVersionUID = 1L;
+        String name;
+        int age;
+        Person(String name, int age) {
+            this.name = name;
+            this.age = age;
+        }
+    }
+}","[{""input"":""Alice\n25"",""output"":""Name: Alice, Age: 25"",""explanation"":""The program reads \""Alice\"" and 25, writes a Person object to disk, reads it back, and prints the stored fields.""},{""input"":""Bob\n40"",""output"":""Name: Bob, Age: 40"",""explanation"":""Similarly, the object for \""Bob\"" with age 40 is serialized and deserialized, producing the expected output.""}]",Ensure the class implements java.io.Serializable; the file used for serialization (person.ser) must be accessible for both writing and reading.,true
+File Handling and I/O,Java NIO Basics,"Java NIO (New I/O) provides non‑blocking, buffer‑oriented APIs for handling data. The core component is ByteBuffer, which lets you write bytes and then read them after flipping. Understanding how to allocate, put, flip, and get data from a ByteBuffer is essential for efficient I/O.","Write a program that reads a line of text from standard input, stores it in a ByteBuffer, and then prints the same line by reading it back from the buffer.",The program should output exactly the same line that was entered.,"import java.util.*;\nimport java.nio.*;\nimport java.nio.charset.*;\n\npublic class TempSolution {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLine()) return;\n        String line = sc.nextLine();\n        byte[] bytes = line.getBytes(StandardCharsets.UTF_8);\n        ByteBuffer buffer = ByteBuffer.allocate(bytes.length);\n        buffer.put(bytes);\n        buffer.flip();\n        byte[] outBytes = new byte[buffer.remaining()];\n        buffer.get(outBytes);\n        String result = new String(outBytes, StandardCharsets.UTF_8);\n        System.out.println(result);\n    }\n}","[{""input"":""OpenAI"",""output"":""OpenAI"",""explanation"":""The program reads the line, stores it in a ByteBuffer and prints it unchanged.""},{""input"":""Java NIO"",""output"":""Java NIO"",""explanation"":""Demonstrates that any UTF‑8 text can be round‑tripped through a ByteBuffer.""}]",ByteBuffer works with binary data; always call flip() after writing before reading.,true
+Advanced Topics,Generics,"Generics enable classes, interfaces, and methods to operate on objects of various types while providing compile-time type safety. They are implemented using type parameters and support bounded types, wildcards, and type inference.","Write a program that reads an integer N followed by N integers, uses a generic method to find the maximum element in the array, and prints that maximum.",The maximum integer among the N inputs.,"public class TempSolution {
+    public static <T extends Comparable<T>> T max(T[] arr) {
+        T max = arr[0];
+        for (T elem : arr) {
+            if (elem.compareTo(max) > 0) {
+                max = elem;
+            }
+        }
+        return max;
+    }
+
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        int n = sc.nextInt();
+        Integer[] data = new Integer[n];
+        for (int i = 0; i < n; i++) {
+            data[i] = sc.nextInt();
+        }
+        System.out.println(max(data));
+        sc.close();
+    }
+}","[{""input"":""5\n1 3 2 9 4"",""output"":""9"",""explanation"":""Among the numbers 1, 3, 2, 9, 4 the largest is 9.""},{""input"":""3\n-5 -2 -10"",""output"":""-2"",""explanation"":""The maximum of -5, -2 and -10 is -2.""}]","Generics are erased at runtime (type erasure), so you cannot use instanceof with a type parameter. Use bounded type parameters to restrict allowed types.",true
+Advanced Topics,Lambda Expressions,"Lambda expressions enable you to write concise inline implementations of functional interfaces, making code more readable and expressive. They are frequently used with collections, streams, and event handling to replace verbose anonymous inner classes.","Read an integer N followed by N strings, then print the strings sorted by their length in ascending order using a lambda expression.",kiwi apple orange banana strawberry,"import java.util.*;
+
+public class TempSolution {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+        String[] arr = new String[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = scanner.next();
+        }
+        // Sort by length using a lambda expression
+        Arrays.sort(arr, (a, b) -> Integer.compare(a.length(), b.length()));
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < arr.length; i++) {
+            sb.append(arr[i]);
+            if (i < arr.length - 1) sb.append(' ');
+        }
+        System.out.println(sb.toString());
+        scanner.close();
+    }
+}","[{""input"":""5\napple banana kiwi strawberry orange"",""output"":""kiwi apple orange banana strawberry"",""explanation"":""The strings are sorted by length: kiwi(4), apple(5), orange(6), banana(6), strawberry(10).""},{""input"":""3\ncat dog elephant"",""output"":""cat dog elephant"",""explanation"":""The input strings are already in non‑decreasing length order, so the output remains unchanged.""}]","A lambda expression can replace an anonymous class that implements a functional interface, e.g., Comparator<String>. It must match the single abstract method's signature.",false
+Advanced Topics,Streams API,"The Streams API provides a functional approach to processing collections of data. It enables operations like filtering, mapping, and aggregation to be performed concisely and efficiently.","Given N integers, use the Streams API to compute the sum of the squares of all even numbers.",The sum of the squares of the even numbers from the input.,"public class TempSolution {
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+        int sum = java.util.Arrays.stream(arr)
+                .filter(x -> x % 2 == 0)
+                .map(x -> x * x)
+                .sum();
+        System.out.println(sum);
+    }
+}","[{""input"":""5\n1 2 3 4 5"",""output"":""20"",""explanation"":""Even numbers are 2 and 4; their squares are 4 and 16. 4 + 16 = 20.""},{""input"":""3\n7 9 11"",""output"":""0"",""explanation"":""There are no even numbers, so the sum of squares is 0.""}]",Streams are lazy; intermediate operations are only executed when a terminal operation (like sum) is invoked. This allows efficient pipelines on large data sets.,true
+Advanced Topics,Annotations,"Annotations provide metadata about program elements and can be retained at runtime for reflection. By defining custom annotations, developers can embed additional information and influence program behavior without altering the core logic.","Create a custom annotation @Info with a value element, annotate a method with it, and write a program that reads a line of input, prints the line, and then prints the annotation's value using reflection.","The program prints the entered line followed by a line that shows the annotation value, e.g.,
+Hello
+Annotation: Sample method","import java.util.Scanner;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import java.lang.annotation.ElementType;
+import java.lang.reflect.Method;
+
+public class TempSolution {
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.METHOD)
+    public @interface Info {
+        String value();
+    }
+
+    @Info(""Sample method"")
+    public static void display(String text) {
+        System.out.println(text);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String input = scanner.nextLine();
+        display(input);
+        try {
+            Method m = TempSolution.class.getMethod(""display"", String.class);
+            Info annotation = m.getAnnotation(Info.class);
+            if (annotation != null) {
+                System.out.println(""Annotation: "" + annotation.value());
+            }
+        } catch (NoSuchMethodException e) {
+            // This should not happen
+        }
+        scanner.close();
+    }
+}","[{""input"":""Hello"",""output"":""Hello\nAnnotation: Sample method"",""explanation"":""The program reads \""Hello\"", prints it, then uses reflection to retrieve the @Info annotation on the display method and prints its value.""},{""input"":""Java"",""output"":""Java\nAnnotation: Sample method"",""explanation"":""Similarly, the input \""Java\"" is echoed, followed by the annotation value defined on the display method.""}]",Remember to set the annotation's retention policy to RUNTIME; otherwise it won't be accessible via reflection.,true
+Advanced Topics,Reflection,"Reflection allows a Java program to inspect and manipulate classes, methods, and fields at runtime. It is useful for building flexible frameworks, performing dynamic operations, and accessing hidden members. This subtopic covers basic usage of Class, Method, and Field objects.","Write a program that reads a fully qualified class name, a static method name that accepts two int parameters, and two integers. Use reflection to invoke the method and print the returned integer.",The integer result returned by the invoked static method.,"public class TempSolution {
+    public static void main(String[] args) throws Exception {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        String className = sc.nextLine().trim();
+        String methodName = sc.nextLine().trim();
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        Class<?> cls = Class.forName(className);
+        java.lang.reflect.Method method = cls.getMethod(methodName, int.class, int.class);
+        Object result = method.invoke(null, a, b);
+        System.out.println(result);
+    }
+}","[{""input"":""java.lang.Math\nmax\n5 10"",""output"":""10"",""explanation"":""Math.max(5, 10) returns the larger value, 10.""},{""input"":""java.lang.Math\nmin\n-3 7"",""output"":""-3"",""explanation"":""Math.min(-3, 7) returns the smaller value, -3.""}]","Reflection bypasses compile‑time checks, so use it cautiously. It can impact performance and break encapsulation, so prefer it for framework or tooling code.",true
