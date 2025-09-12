@@ -1,0 +1,78 @@
+S.No,Topic,Question,Pseudo Code Solution,Explanation
+1,Recursion: Sum of Natural Numbers Using Recursion,Write a recursive function that returns the sum of the first N natural numbers (1 to N). Assume N is a positive integer.,"""function sumNatural(N):
+    if N == 0:
+        return 0
+    else:
+        return N + sumNatural(N - 1)""","The base case is when N equals 0; the sum of no numbers is 0. For any N > 0, the function adds N to the result of the same function called with N‑1, thereby reducing the problem size until it reaches the base case."
+2,Recursion: Sum of Natural Numbers Using Recursion,"Create a recursive routine that computes the sum of natural numbers from 0 up to N, handling the case when N could be 0.","""function sumFromZero(N):
+    if N <= 0:
+        return 0
+    else:
+        return N + sumFromZero(N - 1)""","When N is 0 (or negative), the recursion stops and returns 0. For positive N, the routine adds N to the sum of the smaller range, recursively converging to the base case."
+3,Recursion: Sum of Natural Numbers Using Recursion,"Given N = 4, show the sequence of recursive calls and returns for a function that sums natural numbers using recursion.","""function sumNatural(N):
+    if N == 0:
+        return 0
+    else:
+        return N + sumNatural(N - 1)
+
+# Call sequence for N = 4
+# sumNatural(4) -> 4 + sumNatural(3)
+# sumNatural(3) -> 3 + sumNatural(2)
+# sumNatural(2) -> 2 + sumNatural(1)
+# sumNatural(1) -> 1 + sumNatural(0)
+# sumNatural(0) -> 0 (base case)
+# Unwinding:
+# sumNatural(1) = 1 + 0 = 1
+# sumNatural(2) = 2 + 1 = 3
+# sumNatural(3) = 3 + 3 = 6
+# sumNatural(4) = 4 + 6 = 10""","The function repeatedly calls itself with a decremented argument until it reaches 0. Each return adds the current N to the result of the smaller sub‑problem, producing the total sum of 1+2+3+4 = 10."
+4,Recursion: Sum of Natural Numbers Using Recursion,Rewrite the recursive sum of natural numbers as a tail‑recursive function.,"""function sumTail(N, accumulator):
+    if N == 0:
+        return accumulator
+    else:
+        return sumTail(N - 1, accumulator + N)
+
+# Initial call
+# result = sumTail(N, 0)""","Tail recursion carries the running total in an extra parameter called `accumulator`. The recursive call is the last operation, allowing some languages or compilers to optimize it into an iterative loop. When N reaches 0, the accumulator holds the final sum."
+5,Recursion: Sum of Natural Numbers Using Recursion,Design a recursive function that validates the input N (must be a non‑negative integer) before computing the sum of natural numbers up to N.,"""function sumValidated(N):
+    if N < 0:
+        error """"N must be non‑negative""""
+    elif N == 0:
+        return 0
+    else:
+        return N + sumValidated(N - 1)""","The function first checks whether N is negative; if so, it signals an error. Otherwise it proceeds with the same logic as the basic recursive sum, using 0 as the base case. This ensures the function only operates on valid inputs."
+6,Stack/Queue: Check if Empty,"Given a stack S, write pseudo code to determine if it is empty and output ""Empty"" or ""Not Empty"".","""Procedure CheckEmptyStack(S)
+    if S.top == null then
+        Print """"Empty""""
+    else
+        Print """"Not Empty""""
+    end if
+End Procedure""",A stack is empty when its top reference (or pointer) is null (or a size counter is 0). The code checks this condition and prints the appropriate message.
+7,Stack/Queue: Check if Empty,"For a queue Q that stores its front and rear indices, write pseudo code to test whether the queue is empty.","""Procedure IsQueueEmpty(Q)
+    if Q.front == -1 and Q.rear == -1 then
+        Return true
+    else
+        Return false
+    end if
+End Procedure""","In an array‑based queue, a common convention is to set both front and rear to -1 when the queue has no elements. The procedure returns true only when this condition holds."
+8,Stack/Queue: Check if Empty,Implement a function that receives a stack implemented with a size variable and returns true if the stack is empty.,"""Function StackIsEmpty(stack)
+    if stack.size == 0 then
+        Return true
+    else
+        Return false
+    end if
+End Function""","When a stack keeps a count of its elements, it is empty exactly when the size equals zero. The function evaluates this and returns a Boolean value."
+9,Stack/Queue: Check if Empty,"Write pseudo code to check if a linked‑list based queue is empty, assuming the queue has a pointer named front.","""Procedure CheckEmptyLinkedQueue(Q)
+    if Q.front == null then
+        Print """"Queue is empty""""
+    else
+        Print """"Queue has elements""""
+    end if
+End Procedure""","In a linked‑list queue, the front pointer is null when there are no nodes. The procedure inspects the front pointer and prints the appropriate message."
+10,Stack/Queue: Check if Empty,"Create pseudo code that repeatedly dequeues elements from a queue until it becomes empty, printing each removed element.","""Procedure DequeueUntilEmpty(Q)
+    while Q.front != null do
+        element <- Q.dequeue()
+        Print element
+    end while
+    Print """"Queue is now empty""""
+End Procedure""","The loop continues as long as the front pointer is not null (i.e., the queue still contains elements). Each iteration removes the front element and prints it; when the loop ends, the queue is empty."

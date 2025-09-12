@@ -1,0 +1,109 @@
+S.No,Topic,Question,Options (JSON),Correct Option,Pseudo Code Solution,Explanation
+1,Math: Find GCD/LCM,What is the greatest common divisor (GCD) of 48 and 18 using the Euclidean algorithm?,"[""6"",""12"",""3"",""9""]",1,"""function GCD(a, b)
+    while b ≠ 0 do
+        temp ← b
+        b ← a mod b
+        a ← temp
+    end while
+    return a
+end function""","Applying the Euclidean algorithm: 48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0. The last non‑zero remainder is 6, so GCD(48,18)=6."
+2,Math: Find GCD/LCM,"Find the least common multiple (LCM) of 4 and 6 using the relation LCM = (a × b) / GCD(a,b).","[""12"",""24"",""8"",""10""]",1,"""function LCM(a, b)
+    g ← GCD(a, b)
+    return (a * b) / g
+end function
+
+function GCD(a, b)
+    while b ≠ 0 do
+        temp ← b
+        b ← a mod b
+        a ← temp
+    end while
+    return a
+end function""","First compute GCD(4,6)=2. Then LCM = (4×6)/2 = 24/2 = 12."
+3,Math: Find GCD/LCM,"What is the GCD of the three numbers 24, 36, and 60?","[""12"",""6"",""4"",""2""]",1,"""function GCD3(x, y, z)
+    g1 ← GCD(x, y)
+    g2 ← GCD(g1, z)
+    return g2
+end function
+
+function GCD(a, b)
+    while b ≠ 0 do
+        temp ← b
+        b ← a mod b
+        a ← temp
+    end while
+    return a
+end function""","GCD(24,36)=12. Then GCD(12,60)=12. Hence the GCD of all three numbers is 12."
+4,Math: Find GCD/LCM,Find the LCM of the prime numbers 5 and 7.,"[""35"",""12"",""5"",""7""]",1,"""function LCM(a, b)
+    g ← GCD(a, b)
+    return (a * b) / g
+end function
+
+function GCD(a, b)
+    while b ≠ 0 do
+        temp ← b
+        b ← a mod b
+        a ← temp
+    end while
+    return a
+end function""","Since 5 and 7 are co‑prime, GCD(5,7)=1. LCM = (5×7)/1 = 35."
+5,Math: Find GCD/LCM,What is the GCD of 0 and 15?,"[""0"",""15"",""1"",""undefined""]",2,"""function GCD(a, b)
+    if a = 0 then
+        return b
+    else if b = 0 then
+        return a
+    end if
+    while b ≠ 0 do
+        temp ← b
+        b ← a mod b
+        a ← temp
+    end while
+    return a
+end function""","By definition, GCD(0, b) = |b|. Therefore GCD(0,15)=15."
+6,Recursion: Factorial Using Recursion,"What is the output of the following pseudo code when the function is called with n = 4?
+
+function factorial(n)
+    if n == 0 then
+        return 1
+    else
+        return n * factorial(n-1)
+    end if
+end function","[""24"",""12"",""6"",""4""]",1,"""function factorial(n)
+    if n == 0 then
+        return 1
+    else
+        return n * factorial(n-1)
+    end if
+end function""",The factorial of 4 is 4 × 3 × 2 × 1 = 24. The recursive calls evaluate as follows: factorial(4) → 4*factorial(3) → 4*3*factorial(2) → 4*3*2*factorial(1) → 4*3*2*1*factorial(0) → 4*3*2*1*1 = 24.
+7,Recursion: Factorial Using Recursion,"In the recursive factorial pseudo code, which condition is the base case that stops further recursion?","[""n == 1"",""n == 0"",""n < 0"",""n > 0""]",2,"""function factorial(n)
+    if n == 0 then
+        return 1   // base case
+    else
+        return n * factorial(n-1)
+    end if
+end function""","The base case for the factorial function is when n equals 0, because 0! is defined as 1. When this condition is met the function returns 1 and no further recursive calls are made."
+8,Recursion: Factorial Using Recursion,Which line in the pseudo code below causes the recursive call?,"[""return 1"",""return n * factorial(n-1)"",""if n == 0 then"",""end function""]",2,"""function factorial(n)
+    if n == 0 then
+        return 1
+    else
+        return n * factorial(n-1)   // <-- recursive call
+    end if
+end function""",The statement `return n * factorial(n-1)` invokes the function `factorial` again with a smaller argument (n‑1). This is the recursive step; the other lines either return a value or control flow.
+9,Recursion: Factorial Using Recursion,What is the time complexity of the recursive factorial algorithm shown below?,"[""O(n)"",""O(n²)"",""O(log n)"",""O(1)""]",1,"""function factorial(n)
+    if n == 0 then
+        return 1
+    else
+        return n * factorial(n-1)
+    end if
+end function""","The function makes exactly one recursive call for each integer from n down to 0, performing a constant amount of work per call. Therefore the total work grows linearly with n, giving a time complexity of O(n)."
+10,Recursion: Factorial Using Recursion,"If the function is called with a negative integer (e.g., n = -3), which of the following is the most appropriate way to handle the input in the pseudo code?","[""Return -6"",""Return 1"",""Display an error message and stop"",""Return 0""]",3,"""function factorial(n)
+    if n < 0 then
+        print """"Error: factorial is undefined for negative numbers""""
+        return
+    end if
+    if n == 0 then
+        return 1
+    else
+        return n * factorial(n-1)
+    end if
+end function""","Factorial is defined only for non‑negative integers. The best practice is to detect a negative argument, inform the user of the error, and stop the recursion. Returning a numeric value would give an incorrect result."

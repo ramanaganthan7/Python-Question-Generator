@@ -1,0 +1,196 @@
+S.No,Topic,Question (with Pseudo Code),Options (JSON),Correct Option,Solution (Output),Explanation
+1,Recursion: Sum of Natural Numbers Using Recursion,"""Consider the following pseudo-code that computes the sum of the first n natural numbers using recursion:
+
+
+Function SumN(n)
+    if n == 0 then
+        return 0
+    else
+        return n + SumN(n - 1)
+    end if
+End Function
+
+Print SumN(5)
+
+What will be printed when this pseudo-code is executed?""","[""10"",""15"",""20"",""5""]",2,"""15""","The function SumN adds the current value of n to the result of SumN(n‑1). The recursion stops when n equals 0, returning 0. The calls unfold as follows: SumN(5) = 5 + SumN(4), SumN(4) = 4 + SumN(3), …, SumN(1) = 1 + SumN(0) = 1. Adding them together gives 5 + 4 + 3 + 2 + 1 = 15. Therefore, the printed output is 15."
+2,Queue: Enqueue and Dequeue Operations,"""Consider the following pseudo‑code that uses a queue with standard Enqueue and Dequeue operations:
+
+
+Initialize an empty queue Q
+Enqueue(Q, 10)
+Enqueue(Q, 20)
+Enqueue(Q, 30)
+Dequeue(Q)        // removes the front element
+Enqueue(Q, 40)
+Dequeue(Q)        // removes the new front element
+Print Front(Q)    // prints the element at the front of the queue
+
+What value is printed by the last statement?""","[""10"",""20"",""30"",""40""]",3,"""30""","The queue evolves as follows:
+1. After three enqueues: Q = [10, 20, 30]
+2. First Dequeue removes 10 → Q = [20, 30]
+3. Enqueue 40 → Q = [20, 30, 40]
+4. Second Dequeue removes 20 → Q = [30, 40]
+The front element now is 30, so `Print Front(Q)` outputs 30."
+3,Misc: Find Power of a Number,"""Consider the following pseudo‑code that computes the power of a number:
+
+
+Algorithm Power
+Input: base, exponent
+Output: result
+Begin
+   result ← 1
+   i ← 0
+   While i < exponent Do
+       result ← result * base
+       i ← i + 1
+   End While
+   Print result
+End
+
+
+If `base = 3` and `exponent = 4`, what will be printed by the algorithm?""","[""12"",""64"",""81"",""9""]",3,"""81""","The algorithm multiplies `result` by `base` exactly `exponent` times. Starting with `result = 1`:
+1️⃣ i=0 → result = 1 × 3 = 3
+2️⃣ i=1 → result = 3 × 3 = 9
+3️⃣ i=2 → result = 9 × 3 = 27
+4️⃣ i=3 → result = 27 × 3 = 81
+After 4 iterations (i = 0 to 3) the loop stops and the algorithm prints 81, which is 3⁴."
+4,Recursion: Reverse Number Using Recursion,"""Consider the following pseudo‑code that reverses an integer using recursion:
+
+
+function reverseNumber(num, rev)
+    if num == 0 then
+        return rev
+    else
+        rev = rev * 10 + (num % 10)
+        return reverseNumber(num / 10, rev)   // integer division
+    end if
+end function
+
+// Execution
+print reverseNumber(1234, 0)
+
+What will be printed on the screen?""","[""1234"",""4321"",""3214"",""2143""]",2,"""4321""","The function builds the reversed number digit by digit. Starting with (num=1234, rev=0):
+1. rev = 0*10 + 4 = 4, call reverseNumber(123,4)
+2. rev = 4*10 + 3 = 43, call reverseNumber(12,43)
+3. rev = 43*10 + 2 = 432, call reverseNumber(1,432)
+4. rev = 432*10 + 1 = 4321, call reverseNumber(0,4321)
+When num becomes 0, the function returns rev = 4321, which is printed. Hence option 2 is correct."
+5,Linked List: Delete Node,"""Consider the following pseudo-code for deleting a node with a given key from a singly linked list and then printing the list:
+
+
+procedure DeleteNode(head, key)
+    if head == NULL
+        return head
+    if head.data == key
+        head = head.next
+        return head
+    current = head
+    while current.next != NULL and current.next.data != key
+        current = current.next
+    if current.next != NULL
+        current.next = current.next.next
+    return head
+
+procedure PrintList(head)
+    node = head
+    while node != NULL
+        output node.data + """" """"
+        node = node.next
+    output """"\n""""
+
+// Create list: 10 -> 20 -> 30 -> 40 -> NULL
+head = Node(10)
+head.next = Node(20)
+head.next.next = Node(30)
+head.next.next.next = Node(40)
+
+head = DeleteNode(head, 30)
+PrintList(head)
+""","[""10 20 30 40"",""10 20 40"",""20 30 40"",""10 30 40""]",2,"""10 20 40""","The list initially is 10→20→30→40. The DeleteNode procedure searches for the node with value 30. It finds it as the third node, updates the `next` pointer of the node with value 20 to point to the node with value 40, effectively removing the node 30. The resulting list is 10→20→40, and PrintList outputs `10 20 40`."
+6,Sorting: Bubble Sort,"""Consider the following pseudo‑code that implements Bubble Sort and prints the sorted list:
+
+Procedure BubbleSort(A)
+    n ← length(A)
+    for i ← 1 to n-1
+        for j ← 1 to n-i
+            if A[j] > A[j+1] then
+                temp ← A[j]
+                A[j] ← A[j+1]
+                A[j+1] ← temp
+            end if
+        end for
+    end for
+    return A
+End Procedure
+
+Begin
+    List ← [5, 2, 9, 1, 5]
+    SortedList ← BubbleSort(List)
+    Print SortedList
+End
+ 
+What is the output printed by this program?""","[""[1, 2, 5, 5, 9]"",""[5, 5, 2, 1, 9]"",""[9, 5, 5, 2, 1]"",""[1, 2, 5, 9, 5]""]",1,"""[1, 2, 5, 5, 9]""","Bubble Sort repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order. After the first pass the largest element (9) moves to the end. Subsequent passes move the next largest elements to their correct positions. After all n‑1 passes the list becomes sorted in non‑decreasing order: [1, 2, 5, 5, 9]. Hence the program prints this array."
+7,Searching: Linear Search,"""Consider the following pseudo‑code for Linear Search (1‑based indexing):
+
+
+Algorithm LinearSearch(A, n, key)
+    for i ← 1 to n do
+        if A[i] = key then
+            return i
+    return -1
+
+
+Given the array A = [34, 7, 23, 5, 19] (so n = 5) and the search key = 5, what value will the algorithm return?""","[""2"",""4"",""-1"",""5""]",2,"""4""","The algorithm scans the array from the first element to the last. It compares each element with the key (5). The comparisons are:
+- A[1] = 34 ≠ 5
+- A[2] = 7  ≠ 5
+- A[3] = 23 ≠ 5
+- A[4] = 5  = 5 → match found, return index 4.
+Thus the correct output is 4, which corresponds to option 2."
+8,Math: Sum of Digits,"""Consider the following pseudo‑code that computes the sum of the digits of a given integer:
+
+
+Algorithm SumDigits
+Input: integer N = 1234
+sum ← 0
+while N > 0 do
+    digit ← N mod 10
+    sum ← sum + digit
+    N ← N div 10
+end while
+output sum
+
+What will be printed when this pseudo‑code is executed?""","[""10"",""12"",""9"",""7""]",1,"""10""","The algorithm extracts each digit from right to left using `N mod 10` and adds it to `sum`. For N = 1234 the digits are 4, 3, 2, and 1. Their sum is 4 + 3 + 2 + 1 = 10, which is the value output by the program."
+9,Loops: Multiplication Table,"""Consider the following pseudo‑code that prints the multiplication table of 3 from 1 to 5. What is the exact output produced?
+
+
+SET n ← 3
+FOR i ← 1 TO 5 DO
+    SET product ← n * i
+    PRINT n, """" x """", i, """" = """", product
+END FOR
+""","[""3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15"",""3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12"",""5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25"",""3 x 5 = 15\n3 x 4 = 12\n3 x 3 = 9\n3 x 2 = 6\n3 x 1 = 3""]",1,"""3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+3 x 4 = 12
+3 x 5 = 15""","The FOR loop runs with i taking the values 1, 2, 3, 4, and 5. For each iteration it computes product = 3 * i and prints the formatted line. Therefore the output consists of five lines in ascending order from 1 to 5, exactly as shown in option 1."
+10,Array: Check if Sorted,"""Consider the following pseudo‑code that checks if an array is sorted in non‑decreasing order. What will be printed when the program is executed with the given array?
+
+
+PROCEDURE IsSorted(A, n)
+    FOR i ← 1 TO n-1 DO
+        IF A[i] > A[i+1] THEN
+            RETURN FALSE
+        END IF
+    END FOR
+    RETURN TRUE
+END PROCEDURE
+
+BEGIN
+    ARRAY arr ← [3, 5, 7, 9, 12]
+    IF IsSorted(arr, 5) THEN
+        PRINT """"Sorted""""
+    ELSE
+        PRINT """"Not Sorted""""
+    END IF
+END
+""","[""Sorted"",""Not Sorted"",""Error"",""Empty""]",1,"""Sorted""","The procedure `IsSorted` scans the array from the first element to the second‑last element. For each adjacent pair it checks whether the left element is greater than the right one. In the array `[3, 5, 7, 9, 12]` every element is less than or equal to the next element, so the loop never triggers the `RETURN FALSE`. After the loop finishes, the procedure returns `TRUE`. The calling code therefore executes the `PRINT ""Sorted""` branch, producing the output **Sorted**."

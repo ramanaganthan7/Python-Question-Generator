@@ -1,0 +1,87 @@
+S.No,Topic,Question,Options (JSON),Correct Option,Pseudo Code Solution,Explanation
+1,Sorting: Selection Sort,"What is the final array after executing the following Selection Sort pseudo code on the input array [64, 25, 12, 22, 11]?","[""[11, 12, 22, 25, 64]"",""[64, 25, 12, 22, 11]"",""[11, 25, 12, 22, 64]"",""[12, 11, 22, 25, 64]""]",1,"""procedure selectionSort(A)
+    n = length(A)
+    for i = 0 to n-2
+        minIndex = i
+        for j = i+1 to n-1
+            if A[j] < A[minIndex]
+                minIndex = j
+        if minIndex != i
+            temp = A[i]
+            A[i] = A[minIndex]
+            A[minIndex] = temp""","Selection Sort repeatedly finds the smallest element in the unsorted portion of the array and swaps it with the first unsorted element. Starting with [64, 25, 12, 22, 11]:
+1. Minimum is 11 → swap with index 0 → [11, 25, 12, 22, 64]
+2. Minimum in remaining part is 12 → swap with index 1 → [11, 12, 25, 22, 64]
+3. Minimum is 22 → swap with index 2 → [11, 12, 22, 25, 64]
+4. Remaining elements are already in order. The final sorted array is [11, 12, 22, 25, 64], which corresponds to option 1."
+2,String: Reverse String,"Given the string ""hello"", what will be printed by the following pseudo code that reverses a string?","[""olleh"",""hello"",""hlleo"",""ehllo""]",1,"""Algorithm ReverseString(s)
+    result ← """"""""
+    for i ← length(s) downto 1 do
+        result ← result + s[i]
+    end for
+    print result
+End Algorithm""","The algorithm starts with an empty result string. It iterates over the input string from the last character (index length(s)) down to the first character (index 1), appending each character to result. For ""hello"", the characters are added in order: 'o', 'l', 'l', 'e', 'h', producing ""olleh"", which is then printed."
+3,Stack/Queue: Check if Empty,"Which pseudo code correctly checks whether a stack S is empty and prints ""Empty"" if it is, otherwise prints ""Not Empty""?","[""if S.top == null then\n    print \""Empty\""\nelse\n    print \""Not Empty\"""",""if isEmpty(S) then\n    print \""Empty\""\nelse\n    print \""Not Empty\"""",""if S.size > 0 then\n    print \""Empty\""\nelse\n    print \""Not Empty\"""",""while not isEmpty(S) do\n    pop(S)\nprint \""Empty\""""]",2,"""if isEmpty(S) then
+    print """"Empty""""
+else
+    print """"Not Empty""""""","The function isEmpty(S) returns true when the stack has no elements. Option 2 uses this function correctly. Option 1 relies on a specific implementation detail (a null top pointer) that may not exist. Option 3 reverses the condition, printing ""Empty"" when the stack actually has elements. Option 4 empties the stack before printing, which changes the data structure rather than merely checking its state."
+4,Misc: Largest of Three Numbers,"Which of the following pseudo code snippets correctly finds the largest of three input numbers a, b, and c?","[""Read a, b, c\nIf a > b and a > c then\n    largest ← a\nElse if b > c then\n    largest ← b\nElse\n    largest ← c"",""Read a, b, c\nlargest ← a\nIf b > largest then\n    largest ← b\nIf c > largest then\n    largest ← c"",""Read a, b, c\nIf a > b then\n    If a > c then\n        largest ← a\n    Else\n        largest ← c\nElse\n    If b > c then\n        largest ← b\n    Else\n        largest ← c"",""Read a, b, c\nlargest ← (a + b + c) / 3""]",2,"""Read a, b, c
+largest ← a
+If b > largest then
+    largest ← b
+If c > largest then
+    largest ← c""","The algorithm starts by assuming the first number (a) is the largest. It then compares b with the current largest; if b is greater, it updates largest to b. Next, it compares c with the current largest and updates if necessary. After these two comparisons, 'largest' holds the maximum of the three numbers. This approach works for any values of a, b, and c and is simpler than nested if‑else structures."
+5,Stack: Implement Stack,Which of the following pseudo code snippets correctly implements the **push** operation for a stack using an array and a top pointer?,"[""Procedure PUSH(stack, top, value)\n    if top = stack.size then\n        print \""Stack Overflow\""\n    else\n        stack[top] = value\n        top = top + 1\n    end if\nEnd Procedure"",""Procedure PUSH(stack, top, value)\n    if top = stack.size - 1 then\n        print \""Stack Overflow\""\n    else\n        top = top + 1\n        stack[top] = value\n    end if\nEnd Procedure"",""Procedure PUSH(stack, top, value)\n    if top = -1 then\n        stack[0] = value\n    else\n        stack[top] = value\n    end if\n    top = top + 1\nEnd Procedure"",""Procedure PUSH(stack, top, value)\n    while top < stack.size do\n        top = top + 1\n        stack[top] = value\n    end while\nEnd Procedure""]",2,"""Procedure PUSH(stack, top, value)
+    if top = stack.size - 1 then
+        print """"Stack Overflow""""
+    else
+        top = top + 1
+        stack[top] = value
+    end if
+End Procedure""","The correct push operation must first check whether the stack is full. For an array‑based stack, the last valid index is `size‑1`. If `top` already equals `size‑1`, the stack is full and we report overflow. Otherwise we increment `top` and store the new `value` at `stack[top]`. Option 2 follows this logic exactly. The other options either update `top` in the wrong order, use an incorrect overflow condition, or misuse a loop for a single push."
+6,Linked List: Insert Node,Which of the following pseudo code snippets correctly inserts a new node with value X after the first node containing value Y in a singly linked list?,"[""function insertAfter(head, Y, X):\n    current = head\n    while current != null and current.data != Y:\n        current = current.next\n    newNode = Node(X)\n    newNode.next = current.next\n    current.next = newNode\n    return head"",""function insertAfter(head, Y, X):\n    current = head\n    while current != null and current.data != Y:\n        current = current.next\n    if current == null:\n        return head   // Y not found\n    newNode = Node(X)\n    newNode.next = current.next\n    current.next = newNode\n    return head"",""function insertAfter(head, Y, X):\n    current = head\n    while current != null:\n        if current.data == Y:\n            newNode = Node(X)\n            current.next = newNode\n            newNode.next = current.next\n            break\n        current = current.next\n    return head"",""function insertAfter(head, Y, X):\n    newNode = Node(X)\n    newNode.next = head\n    head = newNode\n    return head""]",2,"""function insertAfter(head, Y, X):
+    current = head
+    while current != null and current.data != Y:
+        current = current.next
+    if current == null:
+        return head   // Y not found
+    newNode = Node(X)
+    newNode.next = current.next
+    current.next = newNode
+    return head""","The correct algorithm first traverses the list to locate the node with value Y. If Y is not found, the list is unchanged. When Y is found, a new node with value X is created, its next pointer is set to the original next of the Y node, and then the Y node's next pointer is updated to point to the new node. This preserves the list order and correctly inserts the node after Y. Options 1 and 3 miss the null‑check for Y or assign pointers in the wrong order, and option 4 inserts at the head instead of after Y."
+7,Loops: Print Star Patterns,What will be the output of the following pseudo code that prints a star pattern using nested loops?,"[""*\n**\n***\n****"",""****\n***\n**\n*"",""* * * *"",""****\n****\n****\n****""]",1,"""FOR i = 1 TO 4
+    FOR j = 1 TO i
+        PRINT """"*""""
+    END FOR
+    PRINT NEWLINE
+END FOR""","The outer loop runs 4 times. For each iteration i, the inner loop prints i asterisks on the same line, then a newline is printed. This produces a right‑angled triangle with 1 star on the first line, 2 on the second, up to 4 on the fourth line."
+8,Linked List: Search Element,"Given a singly linked list whose head pointer is `head`, which of the following pseudo code snippets correctly searches for an integer `key` and returns the index (starting from 0) of the first occurrence, or -1 if the key is not present?","[""Initialize `pos` to 0; while `head` is not NULL: if `head.data` equals `key` return `pos`; else set `head = head.next` and increment `pos`; after loop return -1."",""Initialize `pos` to 0; while `head` is not NULL: if `head.data` equals `key` break; else set `head = head.next` and increment `pos`; after loop return `pos`."",""Initialize `pos` to -1; while `head` is not NULL: if `head.data` equals `key` set `pos = pos + 1` and break; else set `head = head.next`; after loop return `pos`."",""Initialize `pos` to 0; while `head` is not NULL: if `head.data` equals `key` return `pos`; else set `head = head.next` and increment `pos`; after loop return `-1`.""]",4,"""function searchLinkedList(head, key):
+    index ← 0
+    current ← head
+    while current ≠ NULL do
+        if current.data = key then
+            return index
+        end if
+        current ← current.next
+        index ← index + 1
+    end while
+    return -1""","The algorithm starts at the head of the list and traverses node by node, keeping a counter `index`. If the current node's data matches the `key`, the current `index` is returned. If the end of the list is reached without a match, -1 is returned. Option 4 matches this logic; the other options either return the wrong value when the key is absent or modify the index incorrectly."
+9,Misc: Check Leap Year,Which of the following pseudo‑code fragments correctly determines whether a given year is a leap year?,"[""Read year\nIf (year % 4 == 0) then\n    Print \""Leap Year\""\nElse\n    Print \""Not Leap Year\"""",""Read year\nIf (year % 100 == 0) then\n    Print \""Leap Year\""\nElse if (year % 4 == 0) then\n    Print \""Leap Year\""\nElse\n    Print \""Not Leap Year\"""",""Read year\nIf (year % 400 == 0) then\n    Print \""Leap Year\""\nElse if (year % 100 == 0) then\n    Print \""Not Leap Year\""\nElse if (year % 4 == 0) then\n    Print \""Leap Year\""\nElse\n    Print \""Not Leap Year\"""",""Read year\nIf (year % 4 == 0 OR year % 400 == 0) then\n    Print \""Leap Year\""\nElse\n    Print \""Not Leap Year\""""]",3,"""Read year
+If (year % 400 == 0) then
+    Print """"Leap Year""""
+Else if (year % 100 == 0) then
+    Print """"Not Leap Year""""
+Else if (year % 4 == 0) then
+    Print """"Leap Year""""
+Else
+    Print """"Not Leap Year""""""","A year is a leap year if it is divisible by 400, or if it is divisible by 4 but not by 100. The correct sequence checks the most restrictive condition first (divisible by 400), then eliminates centuries not divisible by 400, and finally checks the regular 4‑year rule. Option 3 follows this logic, while the other options miss one of the required checks or use an incorrect logical condition."
+10,Loops: Print Even/Odd Numbers,Which of the following pseudo code snippets correctly prints all odd numbers from 1 to N inclusive?,"[""BEGIN\n    INPUT N\n    SET i = 2\n    WHILE i <= N DO\n        IF i % 2 == 1 THEN\n            PRINT i\n        ENDIF\n        SET i = i + 2\n    ENDWHILE\nEND"",""BEGIN\n    INPUT N\n    SET i = 1\n    WHILE i <= N DO\n        IF i % 2 != 0 THEN\n            PRINT i\n        ENDIF\n        SET i = i + 1\n    ENDWHILE\nEND"",""BEGIN\n    INPUT N\n    FOR i FROM 1 TO N STEP 2 DO\n        PRINT i\n    ENDFOR\nEND"",""BEGIN\n    INPUT N\n    SET i = 1\n    WHILE i <= N DO\n        IF i % 2 == 0 THEN\n            PRINT i\n        ENDIF\n        SET i = i + 1\n    ENDWHILE\nEND""]",2,"""BEGIN
+    INPUT N
+    SET i = 1
+    WHILE i <= N DO
+        IF i % 2 != 0 THEN
+            PRINT i
+        ENDIF
+        SET i = i + 1
+    ENDWHILE
+END""","The algorithm starts with i = 1 and loops while i is less than or equal to N. Inside the loop it checks if i is not divisible by 2 (i % 2 != 0), which means i is odd, and prints it. After each iteration i is incremented by 1. This prints all odd numbers from 1 up to N inclusive. The other options either start from an even number, use a step that skips numbers incorrectly, or print even numbers."
